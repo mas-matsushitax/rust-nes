@@ -10,6 +10,7 @@ pub struct CPU {
 #[derive(Debug)]
 #[allow(non_camel_case_types)]
 pub enum AddressingMode {
+    Implied,
     Immediate,
     ZeroPage,
     ZeroPage_X,
@@ -35,8 +36,12 @@ impl CPU {
         }
     }
 
-    fn get_operand_address(&mut self, mode: &AddressingMode, addr: u16) -> u16 {
+    fn get_operand_address(&mut self, mode: &AddressingMode) -> u16 {
+        let addr = self.program_counter;
         match mode {
+            AddressingMode::Implied => {
+                panic!("mode {:?} should not be called.", mode);
+            }
             AddressingMode::Immediate => addr,
             AddressingMode::ZeroPage => self.mem_read(addr) as u16,
             AddressingMode::ZeroPage_X => {
@@ -68,7 +73,7 @@ impl CPU {
                 self.mem_read_u16(ptr as u16)
             }
             AddressingMode::NoneAddressing => {
-                panic!("mode {:?} is not supported", mode);
+                panic!("mode {:?} should not be called.", mode);
             }
         }
     }
@@ -136,9 +141,9 @@ impl CPU {
                     self.program_counter += 1;
                 }
                 // TAX
-                0xAA => self.tax(),
+                0xAA => self.tax(&AddressingMode::Implied),
                 // INX
-                0xE8 => self.inx(),
+                0xE8 => self.inx(&AddressingMode::Implied),
                 // BRK
                 0x00 => return,
 
@@ -148,22 +153,22 @@ impl CPU {
     }
 
     fn lda(&mut self, mode: &AddressingMode) {
-        let addr = self.get_operand_address(mode, self.program_counter);
+        let addr = self.get_operand_address(mode);
         self.register_a = self.mem_read(addr);
         self.update_zero_and_negative_flags(self.register_a);
     }
 
     fn sta(&mut self, mode: &AddressingMode) {
-        let addr = self.get_operand_address(mode, self.program_counter);
+        let addr = self.get_operand_address(mode);
         self.mem_write(addr, self.register_a);
     }
 
-    fn tax(&mut self) {
+    fn tax(&mut self, _mode: &AddressingMode) {
         self.register_x = self.register_a;
         self.update_zero_and_negative_flags(self.register_x);
     }
 
-    fn inx(&mut self) {
+    fn inx(&mut self, _mode: &AddressingMode) {
         self.register_x += 1;
         self.update_zero_and_negative_flags(self.register_x);
     }
