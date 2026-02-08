@@ -113,26 +113,26 @@ impl CPU {
 
     pub fn run(&mut self) {
         loop {
-            let code = self.mem_read(self.program_counter);
+            let opcode = self.mem_read(self.program_counter);
             self.program_counter += 1;
             
-            match code {
+            match opcode {
                 // LAD
                 0xA9 => {
-                    self.lda(&AddressingMode::Immediate, self.program_counter);
+                    self.lda(&AddressingMode::Immediate);
                     self.program_counter += 1;
                 }
                 0xA5 => {
-                    self.lda(&AddressingMode::ZeroPage, self.program_counter);
+                    self.lda(&AddressingMode::ZeroPage);
                     self.program_counter += 1;
                 }
                 // STA
                 0x85 => {
-                    self.sta(&AddressingMode::ZeroPage, self.program_counter);
+                    self.sta(&AddressingMode::ZeroPage);
                     self.program_counter += 1;
                 }
                 0x95 => {
-                    self.sta(&AddressingMode::ZeroPage_X, self.program_counter);
+                    self.sta(&AddressingMode::ZeroPage_X);
                     self.program_counter += 1;
                 }
                 // TAX
@@ -147,14 +147,14 @@ impl CPU {
         }
     }
 
-    fn lda(&mut self, mode: &AddressingMode, addr: u16) {
-        let addr = self.get_operand_address(mode, addr);
+    fn lda(&mut self, mode: &AddressingMode) {
+        let addr = self.get_operand_address(mode, self.program_counter);
         self.register_a = self.mem_read(addr);
         self.update_zero_and_negative_flags(self.register_a);
     }
 
-    fn sta(&mut self, mode: &AddressingMode, addr: u16) {
-        let addr = self.get_operand_address(mode, addr);
+    fn sta(&mut self, mode: &AddressingMode) {
+        let addr = self.get_operand_address(mode, self.program_counter);
         self.mem_write(addr, self.register_a);
     }
 
@@ -202,9 +202,9 @@ mod test {
         assert_eq!(cpu.register_a, 0x00);
         assert!(cpu.status & 0b0000_0010 == 0b10);
         assert!(cpu.status & 0b1000_0000 == 0);
-        cpu.load(INIT_LOAD_ADDR, vec![0xa9, 255, 0x00]);
+        cpu.load(INIT_LOAD_ADDR, vec![0xa9, 0xF0, 0x00]);
         cpu.run();
-        assert_eq!(cpu.register_a, 255);
+        assert_eq!(cpu.register_a, 0xF0);
         assert!(cpu.status & 0b0000_0010 == 0b00);
         assert!(cpu.status & 0b1000_0000 == 0b1000_0000);
     }
