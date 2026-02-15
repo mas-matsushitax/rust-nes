@@ -27,54 +27,97 @@ const parseUndocumentedOps = async () => {
     "(Indirect),Y": "Indirect_Y",
   }
   const defs = []
-  let found = false
-  let l = []
-  let op = ""
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i] === "=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D") {
-      if (found && op) {
-        const m = op.match(/\((.+)\)/)
-        const name = m[1];
+  let currentLines = []
+  let opNameLine = ""
 
-        const s = l.findIndex((v) => v.startsWith("------------"))
-        l = l.slice(s + 1)
-        const e = l.findIndex((v) => v === "")
-        l = l.slice(0, e)
-        defs.push([name, l])
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim()
+
+    if (line === "=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D") {
+      // 次のセクション開始時に前のセクションを確定
+      if (opNameLine && currentLines.length > 0) {
+        processSection(opNameLine, currentLines, defs, keyMap)
       }
-      op = lines[i - 1]
-      l = [];
-      found = true;
+      opNameLine = lines[i - 1] // セパレータの1行上が名前
+      currentLines = []
     }
-    if (found) {
-      l.push(lines[i])
+    currentLines.push(lines[i])
+  }
+
+  // 最後のセクションを処理
+  if (opNameLine && currentLines.length > 0) {
+    processSection(opNameLine, currentLines, defs, keyMap)
+  }
+
+  return defs.flat()
+}
+
+// セクションごとの解析処理
+const processSection = (opLine, l, defs, keyMap) => {
+  const m = opLine.match(/\((.+)\)/)
+  if (!m) return
+  const name = m[1]
+
+  // --- descriptionの抽出 ---
+  const sepIdx = l.findIndex(v => v.includes("=3D=3D=3D=3D=3D"))
+  let description = ""
+  
+  if (sepIdx !== -1) {
+    // セパレータ（===）より後の行を取得し、空行を除外して一旦結合
+    const rawContent = l.slice(sepIdx + 1)
+      .map(v => v.trim())
+      .filter(v => v !== "")
+      .join(" ")
+
+    // "Status flags:" が現れる直前までを抽出
+    if (rawContent.includes("Status flags:")) {
+      description = rawContent.split("Status flags:")[0].trim()
+    } else {
+      // Status flagsが見つからない場合はテーブル開始点（---）までを探す
+      const tableMarker = "------------"
+      const contentStr = l.slice(sepIdx + 1).join(" ")
+      const tableStartIdx = contentStr.indexOf(tableMarker)
+      description = tableStartIdx !== -1 
+        ? contentStr.substring(0, tableStartIdx).trim() 
+        : rawContent.trim()
     }
   }
 
-  const m = op.match(/\((.+)\)/)
-  const name = m[1];
+  // --- 命令テーブルの抽出 ---
+  const s = l.findIndex(v => v.startsWith("------------"))
+  if (s === -1) return
 
-  const s = l.findIndex((v) => v.startsWith("------------"))
-  l = l.slice(s + 1)
-  const e = l.findIndex((v) => v === "")
-  l = l.slice(0, e)
-  defs.push([name, l])
+  const tableLines = l.slice(s + 1)
+  const e = tableLines.findIndex(v => v.trim() === "")
+  const validTableLines = e === -1 ? tableLines : tableLines.slice(0, e)
 
-  return defs.map(([name, lines]) => {
-    return lines.map((v) => {
-      const s = v.split("|").map((v) => v.trim())
-      const mode = keyMap[s[0]]
-      const code = s[2].replace("$", "")
-      const bytes = s[3]
-      let cycleCalcMode = "None"
-      if (s[4].match(/\*/)) {
-        cycleCalcMode = "Page"
-      }
-      const cycles = s[4].replace(/ |\*/g, "").replace("-", "0")
-      return {name, title: "", description: "", 
-        undocumented: true, opcode: `0x${code}`, bytes: parseInt(bytes), cycles: parseInt(cycles), cycleCalcMode, addressingMode: mode}
-    })
-  }).flat()
+  const opcodes = validTableLines.map((v) => {
+    const cols = v.split("|").map(c => c.trim())
+    if (cols.length < 5) return null
+
+    const mode = keyMap[cols[0]]
+    const code = cols[2].replace("$", "")
+    const bytes = cols[3]
+    let cycleCalcMode = "None"
+    if (cols[4].match(/\*/)) {
+      cycleCalcMode = "Page"
+    }
+    const cycles = cols[4].replace(/ |\*/g, "").replace("-", "0")
+
+    return {
+      name,
+      title: name, // nameとtitleを同一にする
+      description, // 抽出した説明文を格納
+      undocumented: true,
+      opcode: `0x${code}`,
+      bytes: parseInt(bytes),
+      cycles: parseInt(cycles),
+      cycleCalcMode,
+      addressingMode: mode
+    }
+  }).filter(v => v !== null)
+
+  defs.push(opcodes)
 }
 
 const getOpsInfo = (dom) => {
