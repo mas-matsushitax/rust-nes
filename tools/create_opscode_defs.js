@@ -71,26 +71,51 @@ const parseUndocumentedOps = async () => {
         cycleCalcMode = "Page"
       }
       const cycles = s[4].replace(/ |\*/g, "").replace("-", "0")
-      return {name, title: "", undocumented: true, opcode: `0x${code}`, bytes: parseInt(bytes), cycles: parseInt(cycles), cycleCalcMode, addressingMode: mode}
+      return {name, title: "", description: "", 
+        undocumented: true, opcode: `0x${code}`, bytes: parseInt(bytes), cycles: parseInt(cycles), cycleCalcMode, addressingMode: mode}
     })
   }).flat()
+}
+
+const getOpsInfo = (dom) => {
+  return Array.from(dom.window.document.querySelectorAll("h3")).map((h3) => {
+    const anchor = h3.querySelector("a")
+    
+    // descriptionの収集
+    const descriptions = []
+    let nextEl = h3.nextElementSibling
+
+    while (nextEl && nextEl.tagName !== "H3") {
+      const text = nextEl.textContent.trim()
+      
+      // 中断条件: "Processor Status after use:" を含むか、内部に table タグを持つ p タグが来たら終了
+      if (nextEl.tagName === "P" && (text.includes("Processor Status after use:") || nextEl.querySelector("table"))) {
+        break
+      }
+
+      // pタグであれば配列に追加
+      if (nextEl.tagName === "P") {
+        // 改行コードを半角空白に置換
+        const cleanText = text.replace(/\r?\n/g, " ")
+        descriptions.push(cleanText)
+      }
+      
+      nextEl = nextEl.nextElementSibling
+    }
+
+    return {
+      name: anchor.getAttribute("name"),
+      title: h3.textContent.trim(),
+      description: descriptions.join("\n") // 改行コードで連結
+    }
+  })
 }
 
 const parseDocumentedOps = async () => {
   const text = await readFile("./refs/reference.html", "utf-8")
   const dom = new jsdom.JSDOM(text)
 
-  const opsInfo = Array.from(dom.window.document.querySelectorAll("h3")).map((h3) => {
-    const anchor = h3.querySelector("a")
-    return {
-      name: anchor.getAttribute("name"), // aタグのname属性
-      title: h3.textContent.trim() // h3全体のテキスト
-    }
-  })
-
-  // const opsNames = Array.from(dom.window.document.querySelectorAll("h3 > a")).map((o) => {
-  //   return o.getAttribute("name")
-  // })
+  const opsInfo = getOpsInfo(dom)
 
   const tables = Array.from(dom.window.document.querySelectorAll("table")).splice(1)
   const psTables = tables.filter((_, i) => i % 2 == 0)
@@ -132,7 +157,8 @@ const parseDocumentedOps = async () => {
       } else if (v.cyclesComment) {
         cycleCalcMode = "Branch"
       }
-      return {name: info.name, title: info.title, undocumented: false, opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
+      return {name: info.name, title: info.title, description: info.description, 
+        undocumented: false, opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
     })
   }).flat()
 }
