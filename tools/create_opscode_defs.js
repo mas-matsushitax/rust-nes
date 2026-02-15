@@ -71,7 +71,7 @@ const processSection = (opLine, l, defs, keyMap) => {
 
     // "Status flags:" が現れる直前までを抽出
     if (rawContent.includes("Status flags:")) {
-      description = rawContent.split("Status flags:")[0].trim().replace(/\. /g, ".\n")
+      description = rawContent.split("Status flags:")[0].trim().replace(/\. /g, ".\n").replace(/\n=$/, "")
     } else {
       // Status flagsが見つからない場合はテーブル開始点（---）までを探す
       const tableMarker = "------------"

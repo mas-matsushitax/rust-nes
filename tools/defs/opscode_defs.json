@@ -2543,7 +2543,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x07",
     "bytes": 2,
@@ -2554,7 +2554,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x17",
     "bytes": 2,
@@ -2565,7 +2565,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x0F",
     "bytes": 3,
@@ -2576,7 +2576,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x1F",
     "bytes": 3,
@@ -2587,7 +2587,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x1B",
     "bytes": 3,
@@ -2598,7 +2598,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x03",
     "bytes": 2,
@@ -2609,7 +2609,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.",
     "undocumented": true,
     "opcode": "0x13",
     "bytes": 2,
