@@ -124,21 +124,21 @@ const getOpsInfo = (dom) => {
   return Array.from(dom.window.document.querySelectorAll("h3")).map((h3) => {
     const anchor = h3.querySelector("a")
     
-    // descriptionの収集
     const descriptions = []
+    let affectedFlags = {}
     let nextEl = h3.nextElementSibling
 
+    // 1. description の収集
     while (nextEl && nextEl.tagName !== "H3") {
       const text = nextEl.textContent.trim()
-      
-      // 中断条件: "Processor Status after use:" を含むか、内部に table タグを持つ p タグが来たら終了
-      if (nextEl.tagName === "P" && (text.includes("Processor Status after use:") || nextEl.querySelector("table"))) {
+      const hasTable = nextEl.querySelector("table")
+
+      // 中断条件: "Processor Status after use:" というテキスト、もしくは table を含む p タグが来たら収集停止
+      if (nextEl.tagName === "P" && (text === "Processor Status after use:" || hasTable)) {
         break
       }
 
-      // pタグであれば配列に追加
       if (nextEl.tagName === "P") {
-        // 改行コードを半角空白に置換
         const cleanText = text.replace(/\r?\n/g, " ").replace(/\. /g, ".\n")
         descriptions.push(cleanText)
       }
@@ -146,10 +146,34 @@ const getOpsInfo = (dom) => {
       nextEl = nextEl.nextElementSibling
     }
 
+    // 2. affectedFlags の収集 (h3の下にある最初のtableを探す)
+    // nextEl は上記ループで停止した位置から再開、または改めて走査
+    let tableSearchEl = h3.nextElementSibling
+    while (tableSearchEl && tableSearchEl.tagName !== "H3") {
+      const table = tableSearchEl.querySelector("table")
+      if (table) {
+        const rows = Array.from(table.querySelectorAll("tr"))
+        rows.forEach(row => {
+          const cols = row.querySelectorAll("td")
+          if (cols.length >= 3) {
+            const flagKey = cols[0].textContent.trim() // C, Z, N など
+            const statusText = cols[2].textContent.trim()            // 説明文
+            
+            if (statusText !== "Not affected") {
+              affectedFlags[flagKey] = statusText
+            }
+          }
+        })
+        break // 最初のテーブルを見つけたら終了
+      }
+      tableSearchEl = tableSearchEl.nextElementSibling
+    }
+
     return {
-      name: anchor.getAttribute("name"),
+      name: anchor ? anchor.getAttribute("name") : null,
       title: h3.textContent.trim(),
-      description: descriptions.join("\n") // 改行コードで連結
+      description: descriptions.join("\n").replace(/\n=$/, ""),
+      affectedFlags
     }
   })
 }
@@ -200,8 +224,8 @@ const parseDocumentedOps = async () => {
       } else if (v.cyclesComment) {
         cycleCalcMode = "Branch"
       }
-      return {name: info.name, title: info.title, description: info.description, 
-        undocumented: false, opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
+      return {name: info.name, title: info.title, description: info.description, affectedFlags: info.affectedFlags, undocumented: false, 
+        opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
     })
   }).flat()
 }

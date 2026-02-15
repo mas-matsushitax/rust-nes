@@ -3,6 +3,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x69",
     "bytes": 2,
@@ -14,6 +20,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x65",
     "bytes": 2,
@@ -25,6 +37,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x75",
     "bytes": 2,
@@ -36,6 +54,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x6D",
     "bytes": 3,
@@ -47,6 +71,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x7D",
     "bytes": 3,
@@ -58,6 +88,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x79",
     "bytes": 3,
@@ -69,6 +105,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x61",
     "bytes": 2,
@@ -80,6 +122,12 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "affectedFlags": {
+      "C": "Set if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x71",
     "bytes": 2,
@@ -91,6 +139,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x29",
     "bytes": 2,
@@ -102,6 +154,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x25",
     "bytes": 2,
@@ -113,6 +169,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x35",
     "bytes": 2,
@@ -124,6 +184,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x2D",
     "bytes": 3,
@@ -135,6 +199,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x3D",
     "bytes": 3,
@@ -146,6 +214,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x39",
     "bytes": 3,
@@ -157,6 +229,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x21",
     "bytes": 2,
@@ -168,6 +244,10 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x31",
     "bytes": 2,
@@ -179,6 +259,11 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x0A",
     "bytes": 1,
@@ -190,6 +275,11 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x06",
     "bytes": 2,
@@ -201,6 +291,11 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x16",
     "bytes": 2,
@@ -212,6 +307,11 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x0E",
     "bytes": 3,
@@ -223,6 +323,11 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x1E",
     "bytes": 3,
@@ -234,6 +339,7 @@
     "name": "BCC",
     "title": "BCC - Branch if Carry Clear",
     "description": "If the carry flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x90",
     "bytes": 2,
@@ -245,6 +351,7 @@
     "name": "BCS",
     "title": "BCS - Branch if Carry Set",
     "description": "If the carry flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xB0",
     "bytes": 2,
@@ -256,6 +363,7 @@
     "name": "BEQ",
     "title": "BEQ - Branch if Equal",
     "description": "If the zero flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xF0",
     "bytes": 2,
@@ -267,6 +375,11 @@
     "name": "BIT",
     "title": "BIT - Bit Test",
     "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location.\nThe mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.\nBits 7 and 6 of the value from memory are copied into the N and V flags.",
+    "affectedFlags": {
+      "Z": "Set if the result if the AND is zero",
+      "V": "Set to bit 6 of the memory value",
+      "N": "Set to bit 7 of the memory value"
+    },
     "undocumented": false,
     "opcode": "0x24",
     "bytes": 2,
@@ -278,6 +391,11 @@
     "name": "BIT",
     "title": "BIT - Bit Test",
     "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location.\nThe mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.\nBits 7 and 6 of the value from memory are copied into the N and V flags.",
+    "affectedFlags": {
+      "Z": "Set if the result if the AND is zero",
+      "V": "Set to bit 6 of the memory value",
+      "N": "Set to bit 7 of the memory value"
+    },
     "undocumented": false,
     "opcode": "0x2C",
     "bytes": 3,
@@ -289,6 +407,7 @@
     "name": "BMI",
     "title": "BMI - Branch if Minus",
     "description": "If the negative flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x30",
     "bytes": 2,
@@ -300,6 +419,7 @@
     "name": "BNE",
     "title": "BNE - Branch if Not Equal",
     "description": "If the zero flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xD0",
     "bytes": 2,
@@ -311,6 +431,7 @@
     "name": "BPL",
     "title": "BPL - Branch if Positive",
     "description": "If the negative flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x10",
     "bytes": 2,
@@ -322,6 +443,9 @@
     "name": "BRK",
     "title": "BRK - Force Interrupt",
     "description": "The BRK instruction forces the generation of an interrupt request.\nThe program counter and processor status are pushed on the stack then the IRQ interrupt vector at $FFFE/F is loaded into the PC and the break flag in the status set to one.",
+    "affectedFlags": {
+      "B": "Set to 1"
+    },
     "undocumented": false,
     "opcode": "0x00",
     "bytes": 1,
@@ -333,6 +457,7 @@
     "name": "BVC",
     "title": "BVC - Branch if Overflow Clear",
     "description": "If the overflow flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x50",
     "bytes": 2,
@@ -344,6 +469,7 @@
     "name": "BVS",
     "title": "BVS - Branch if Overflow Set",
     "description": "If the overflow flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x70",
     "bytes": 2,
@@ -355,6 +481,9 @@
     "name": "CLC",
     "title": "CLC - Clear Carry Flag",
     "description": "C = 0\nSet the carry flag to zero.",
+    "affectedFlags": {
+      "C": "Set to 0"
+    },
     "undocumented": false,
     "opcode": "0x18",
     "bytes": 1,
@@ -366,6 +495,9 @@
     "name": "CLD",
     "title": "CLD - Clear Decimal Mode",
     "description": "D = 0\nSets the decimal mode flag to zero.",
+    "affectedFlags": {
+      "D": "Set to 0"
+    },
     "undocumented": false,
     "opcode": "0xD8",
     "bytes": 1,
@@ -377,6 +509,9 @@
     "name": "CLI",
     "title": "CLI - Clear Interrupt Disable",
     "description": "I = 0\nClears the interrupt disable flag allowing normal interrupt requests to be serviced.",
+    "affectedFlags": {
+      "I": "Set to 0"
+    },
     "undocumented": false,
     "opcode": "0x58",
     "bytes": 1,
@@ -388,6 +523,9 @@
     "name": "CLV",
     "title": "CLV - Clear Overflow Flag",
     "description": "V = 0\nClears the overflow flag.",
+    "affectedFlags": {
+      "V": "Set to 0"
+    },
     "undocumented": false,
     "opcode": "0xB8",
     "bytes": 1,
@@ -399,6 +537,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xC9",
     "bytes": 2,
@@ -410,6 +553,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xC5",
     "bytes": 2,
@@ -421,6 +569,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xD5",
     "bytes": 2,
@@ -432,6 +585,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xCD",
     "bytes": 3,
@@ -443,6 +601,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xDD",
     "bytes": 3,
@@ -454,6 +617,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xD9",
     "bytes": 3,
@@ -465,6 +633,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xC1",
     "bytes": 2,
@@ -476,6 +649,11 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if A >= M",
+      "Z": "Set if A = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xD1",
     "bytes": 2,
@@ -487,6 +665,11 @@
     "name": "CPX",
     "title": "CPX - Compare X Register",
     "description": "Z,C,N = X-M\nThis instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if X >= M",
+      "Z": "Set if X = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xE0",
     "bytes": 2,
@@ -498,6 +681,11 @@
     "name": "CPX",
     "title": "CPX - Compare X Register",
     "description": "Z,C,N = X-M\nThis instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if X >= M",
+      "Z": "Set if X = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xE4",
     "bytes": 2,
@@ -509,6 +697,11 @@
     "name": "CPX",
     "title": "CPX - Compare X Register",
     "description": "Z,C,N = X-M\nThis instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if X >= M",
+      "Z": "Set if X = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xEC",
     "bytes": 3,
@@ -520,6 +713,11 @@
     "name": "CPY",
     "title": "CPY - Compare Y Register",
     "description": "Z,C,N = Y-M\nThis instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if Y >= M",
+      "Z": "Set if Y = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xC0",
     "bytes": 2,
@@ -531,6 +729,11 @@
     "name": "CPY",
     "title": "CPY - Compare Y Register",
     "description": "Z,C,N = Y-M\nThis instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if Y >= M",
+      "Z": "Set if Y = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xC4",
     "bytes": 2,
@@ -542,6 +745,11 @@
     "name": "CPY",
     "title": "CPY - Compare Y Register",
     "description": "Z,C,N = Y-M\nThis instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.",
+    "affectedFlags": {
+      "C": "Set if Y >= M",
+      "Z": "Set if Y = M",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xCC",
     "bytes": 3,
@@ -553,6 +761,10 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xC6",
     "bytes": 2,
@@ -564,6 +776,10 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xD6",
     "bytes": 2,
@@ -575,6 +791,10 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xCE",
     "bytes": 3,
@@ -586,6 +806,10 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xDE",
     "bytes": 3,
@@ -597,6 +821,10 @@
     "name": "DEX",
     "title": "DEX - Decrement X Register",
     "description": "X,Z,N = X-1\nSubtracts one from the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X is zero",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xCA",
     "bytes": 1,
@@ -608,6 +836,10 @@
     "name": "DEY",
     "title": "DEY - Decrement Y Register",
     "description": "Y,Z,N = Y-1\nSubtracts one from the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y is zero",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0x88",
     "bytes": 1,
@@ -619,6 +851,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x49",
     "bytes": 2,
@@ -630,6 +866,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x45",
     "bytes": 2,
@@ -641,6 +881,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x55",
     "bytes": 2,
@@ -652,6 +896,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x4D",
     "bytes": 3,
@@ -663,6 +911,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x5D",
     "bytes": 3,
@@ -674,6 +926,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x59",
     "bytes": 3,
@@ -685,6 +941,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x41",
     "bytes": 2,
@@ -696,6 +956,10 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x51",
     "bytes": 2,
@@ -707,6 +971,10 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xE6",
     "bytes": 2,
@@ -718,6 +986,10 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xF6",
     "bytes": 2,
@@ -729,6 +1001,10 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xEE",
     "bytes": 3,
@@ -740,6 +1016,10 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if result is zero",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0xFE",
     "bytes": 3,
@@ -751,6 +1031,10 @@
     "name": "INX",
     "title": "INX - Increment X Register",
     "description": "X,Z,N = X+1\nAdds one to the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X is zero",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xE8",
     "bytes": 1,
@@ -762,6 +1046,10 @@
     "name": "INY",
     "title": "INY - Increment Y Register",
     "description": "Y,Z,N = Y+1\nAdds one to the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y is zero",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xC8",
     "bytes": 1,
@@ -773,6 +1061,7 @@
     "name": "JMP",
     "title": "JMP - Jump",
     "description": "Sets the program counter to the address specified by the operand.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x4C",
     "bytes": 3,
@@ -784,6 +1073,7 @@
     "name": "JMP",
     "title": "JMP - Jump",
     "description": "Sets the program counter to the address specified by the operand.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x6C",
     "bytes": 3,
@@ -795,6 +1085,7 @@
     "name": "JSR",
     "title": "JSR - Jump to Subroutine",
     "description": "The JSR instruction pushes the address (minus one) of the return point on to the stack and then sets the program counter to the target memory address.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x20",
     "bytes": 3,
@@ -806,6 +1097,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xA9",
     "bytes": 2,
@@ -817,6 +1112,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xA5",
     "bytes": 2,
@@ -828,6 +1127,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xB5",
     "bytes": 2,
@@ -839,6 +1142,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xAD",
     "bytes": 3,
@@ -850,6 +1157,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xBD",
     "bytes": 3,
@@ -861,6 +1172,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xB9",
     "bytes": 3,
@@ -872,6 +1187,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xA1",
     "bytes": 2,
@@ -883,6 +1202,10 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0xB1",
     "bytes": 2,
@@ -894,6 +1217,10 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xA2",
     "bytes": 2,
@@ -905,6 +1232,10 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xA6",
     "bytes": 2,
@@ -916,6 +1247,10 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xB6",
     "bytes": 2,
@@ -927,6 +1262,10 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xAE",
     "bytes": 3,
@@ -938,6 +1277,10 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xBE",
     "bytes": 3,
@@ -949,6 +1292,10 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y = 0",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xA0",
     "bytes": 2,
@@ -960,6 +1307,10 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y = 0",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xA4",
     "bytes": 2,
@@ -971,6 +1322,10 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y = 0",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xB4",
     "bytes": 2,
@@ -982,6 +1337,10 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y = 0",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xAC",
     "bytes": 3,
@@ -993,6 +1352,10 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y = 0",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xBC",
     "bytes": 3,
@@ -1004,6 +1367,11 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if result = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x4A",
     "bytes": 1,
@@ -1015,6 +1383,11 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if result = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x46",
     "bytes": 2,
@@ -1026,6 +1399,11 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if result = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x56",
     "bytes": 2,
@@ -1037,6 +1415,11 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if result = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x4E",
     "bytes": 3,
@@ -1048,6 +1431,11 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if result = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x5E",
     "bytes": 3,
@@ -1059,6 +1447,7 @@
     "name": "NOP",
     "title": "NOP - No Operation",
     "description": "The NOP instruction causes no changes to the processor other than the normal incrementing of the program counter to the next instruction.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xEA",
     "bytes": 1,
@@ -1070,6 +1459,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x09",
     "bytes": 2,
@@ -1081,6 +1474,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x05",
     "bytes": 2,
@@ -1092,6 +1489,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x15",
     "bytes": 2,
@@ -1103,6 +1504,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x0D",
     "bytes": 3,
@@ -1114,6 +1519,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x1D",
     "bytes": 3,
@@ -1125,6 +1534,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x19",
     "bytes": 3,
@@ -1136,6 +1549,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x01",
     "bytes": 2,
@@ -1147,6 +1564,10 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0x11",
     "bytes": 2,
@@ -1158,6 +1579,7 @@
     "name": "PHA",
     "title": "PHA - Push Accumulator",
     "description": "Pushes a copy of the accumulator on to the stack.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x48",
     "bytes": 1,
@@ -1169,6 +1591,7 @@
     "name": "PHP",
     "title": "PHP - Push Processor Status",
     "description": "Pushes a copy of the status flags on to the stack.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x08",
     "bytes": 1,
@@ -1180,6 +1603,10 @@
     "name": "PLA",
     "title": "PLA - Pull Accumulator",
     "description": "Pulls an 8 bit value from the stack and into the accumulator.\nThe zero and negative flags are set as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0x68",
     "bytes": 1,
@@ -1191,6 +1618,15 @@
     "name": "PLP",
     "title": "PLP - Pull Processor Status",
     "description": "Pulls an 8 bit value from the stack and into the processor flags.\nThe flags will take on new states as determined by the value pulled.",
+    "affectedFlags": {
+      "C": "Set from stack",
+      "Z": "Set from stack",
+      "I": "Set from stack",
+      "D": "Set from stack",
+      "B": "Set from stack",
+      "V": "Set from stack",
+      "N": "Set from stack"
+    },
     "undocumented": false,
     "opcode": "0x28",
     "bytes": 1,
@@ -1202,6 +1638,11 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x2A",
     "bytes": 1,
@@ -1213,6 +1654,11 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x26",
     "bytes": 2,
@@ -1224,6 +1670,11 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x36",
     "bytes": 2,
@@ -1235,6 +1686,11 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x2E",
     "bytes": 3,
@@ -1246,6 +1702,11 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 7",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x3E",
     "bytes": 3,
@@ -1257,6 +1718,11 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x6A",
     "bytes": 1,
@@ -1268,6 +1734,11 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x66",
     "bytes": 2,
@@ -1279,6 +1750,11 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x76",
     "bytes": 2,
@@ -1290,6 +1766,11 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x6E",
     "bytes": 3,
@@ -1301,6 +1782,11 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "affectedFlags": {
+      "C": "Set to contents of old bit 0",
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of the result is set"
+    },
     "undocumented": false,
     "opcode": "0x7E",
     "bytes": 3,
@@ -1312,6 +1798,15 @@
     "name": "RTI",
     "title": "RTI - Return from Interrupt",
     "description": "The RTI instruction is used at the end of an interrupt processing routine.\nIt pulls the processor flags from the stack followed by the program counter.",
+    "affectedFlags": {
+      "C": "Set from stack",
+      "Z": "Set from stack",
+      "I": "Set from stack",
+      "D": "Set from stack",
+      "B": "Set from stack",
+      "V": "Set from stack",
+      "N": "Set from stack"
+    },
     "undocumented": false,
     "opcode": "0x40",
     "bytes": 1,
@@ -1323,6 +1818,7 @@
     "name": "RTS",
     "title": "RTS - Return from Subroutine",
     "description": "The RTS instruction is used at the end of a subroutine to return to the calling routine.\nIt pulls the program counter (minus one) from the stack.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x60",
     "bytes": 1,
@@ -1334,6 +1830,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xE9",
     "bytes": 2,
@@ -1345,6 +1847,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xE5",
     "bytes": 2,
@@ -1356,6 +1864,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xF5",
     "bytes": 2,
@@ -1367,6 +1881,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xED",
     "bytes": 3,
@@ -1378,6 +1898,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xFD",
     "bytes": 3,
@@ -1389,6 +1915,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xF9",
     "bytes": 3,
@@ -1400,6 +1932,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xE1",
     "bytes": 2,
@@ -1411,6 +1949,12 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "affectedFlags": {
+      "C": "Clear if overflow in bit 7",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
+    },
     "undocumented": false,
     "opcode": "0xF1",
     "bytes": 2,
@@ -1422,6 +1966,9 @@
     "name": "SEC",
     "title": "SEC - Set Carry Flag",
     "description": "C = 1\nSet the carry flag to one.",
+    "affectedFlags": {
+      "C": "Set to 1"
+    },
     "undocumented": false,
     "opcode": "0x38",
     "bytes": 1,
@@ -1433,6 +1980,9 @@
     "name": "SED",
     "title": "SED - Set Decimal Flag",
     "description": "D = 1\nSet the decimal mode flag to one.",
+    "affectedFlags": {
+      "D": "Set to 1"
+    },
     "undocumented": false,
     "opcode": "0xF8",
     "bytes": 1,
@@ -1444,6 +1994,9 @@
     "name": "SEI",
     "title": "SEI - Set Interrupt Disable",
     "description": "I = 1\nSet the interrupt disable flag to one.",
+    "affectedFlags": {
+      "I": "Set to 1"
+    },
     "undocumented": false,
     "opcode": "0x78",
     "bytes": 1,
@@ -1455,6 +2008,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x85",
     "bytes": 2,
@@ -1466,6 +2020,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x95",
     "bytes": 2,
@@ -1477,6 +2032,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x8D",
     "bytes": 3,
@@ -1488,6 +2044,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x9D",
     "bytes": 3,
@@ -1499,6 +2056,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x99",
     "bytes": 3,
@@ -1510,6 +2068,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x81",
     "bytes": 2,
@@ -1521,6 +2080,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x91",
     "bytes": 2,
@@ -1532,6 +2092,7 @@
     "name": "STX",
     "title": "STX - Store X Register",
     "description": "M = X\nStores the contents of the X register into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x86",
     "bytes": 2,
@@ -1543,6 +2104,7 @@
     "name": "STX",
     "title": "STX - Store X Register",
     "description": "M = X\nStores the contents of the X register into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x96",
     "bytes": 2,
@@ -1554,6 +2116,7 @@
     "name": "STX",
     "title": "STX - Store X Register",
     "description": "M = X\nStores the contents of the X register into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x8E",
     "bytes": 3,
@@ -1565,6 +2128,7 @@
     "name": "STY",
     "title": "STY - Store Y Register",
     "description": "M = Y\nStores the contents of the Y register into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x84",
     "bytes": 2,
@@ -1576,6 +2140,7 @@
     "name": "STY",
     "title": "STY - Store Y Register",
     "description": "M = Y\nStores the contents of the Y register into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x94",
     "bytes": 2,
@@ -1587,6 +2152,7 @@
     "name": "STY",
     "title": "STY - Store Y Register",
     "description": "M = Y\nStores the contents of the Y register into memory.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x8C",
     "bytes": 3,
@@ -1598,6 +2164,10 @@
     "name": "TAX",
     "title": "TAX - Transfer Accumulator to X",
     "description": "X = A\nCopies the current contents of the accumulator into the X register and sets the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xAA",
     "bytes": 1,
@@ -1609,6 +2179,10 @@
     "name": "TAY",
     "title": "TAY - Transfer Accumulator to Y",
     "description": "Y = A\nCopies the current contents of the accumulator into the Y register and sets the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if Y = 0",
+      "N": "Set if bit 7 of Y is set"
+    },
     "undocumented": false,
     "opcode": "0xA8",
     "bytes": 1,
@@ -1620,6 +2194,10 @@
     "name": "TSX",
     "title": "TSX - Transfer Stack Pointer to X",
     "description": "X = S\nCopies the current contents of the stack register into the X register and sets the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if X = 0",
+      "N": "Set if bit 7 of X is set"
+    },
     "undocumented": false,
     "opcode": "0xBA",
     "bytes": 1,
@@ -1631,6 +2209,10 @@
     "name": "TXA",
     "title": "TXA - Transfer X to Accumulator",
     "description": "A = X\nCopies the current contents of the X register into the accumulator and sets the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0x8A",
     "bytes": 1,
@@ -1642,6 +2224,7 @@
     "name": "TXS",
     "title": "TXS - Transfer X to Stack Pointer",
     "description": "S = X\nCopies the current contents of the X register into the stack register.",
+    "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x9A",
     "bytes": 1,
@@ -1653,6 +2236,10 @@
     "name": "TYA",
     "title": "TYA - Transfer Y to Accumulator",
     "description": "A = Y\nCopies the current contents of the Y register into the accumulator and sets the zero and negative flags as appropriate.",
+    "affectedFlags": {
+      "Z": "Set if A = 0",
+      "N": "Set if bit 7 of A is set"
+    },
     "undocumented": false,
     "opcode": "0x98",
     "bytes": 1,
