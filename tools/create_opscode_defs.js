@@ -1,10 +1,7 @@
-import axios from "axios"
 import jsdom from "jsdom"
-import * as fs from "node:fs"
 import * as path from "node:path"
-import * as url from "node:url";
-
-const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
+import * as url from "node:url"
+import { readFile, writeFile } from 'node:fs/promises'
 
 const zip = (a, b, c) => {
   const res = []
@@ -14,14 +11,9 @@ const zip = (a, b, c) => {
   return res
 }
 
-const indent = (code, n) => {
-  const space = Array.from({ length: n }, (_, k) => k).map(() => "  ").join("")
-  return code.split("\n").map(l => `${space}${l}`).join("\n")
-}
-
-const fetchUnofficialOps = async () => {
-  const res = await axios.get("http://localhost/6502/undocumented_opcodes.txt")
-  const lines = [...res.data.split("\n"), ""]
+const parseUndocumentedOps = async () => {
+  const text = await readFile("./refs/undocumented_opcodes.txt", "utf-8")
+  const lines = [...text.split("\n"), ""]
   const keyMap = {
     "Implied": "Implied",
     "Immediate": "Immediate",
@@ -68,26 +60,25 @@ const fetchUnofficialOps = async () => {
   l = l.slice(0, e)
   defs.push([name, l])
 
-  const codes = defs.map(([name, lines]) => {
+  return defs.map(([name, lines]) => {
     return lines.map((v) => {
       const s = v.split("|").map((v) => v.trim())
       const mode = keyMap[s[0]]
       const code = s[2].replace("$", "")
       const bytes = s[3]
-      let cmode = "None"
+      let cycleCalcMode = "None"
       if (s[4].match(/\*/)) {
-        cmode = "Page"
+        cycleCalcMode = "Page"
       }
       const cycles = s[4].replace(/ |\*/g, "").replace("-", "0")
-      return `m.insert(0x${code}, OpCode::new(0x${code}, "*${name}", ${bytes}, ${cycles}, CycleCalcMode::${cmode}, AddressingMode::${mode}));`
-    });
-  }).flat();
-  return [defs.map((v) => v[0]), codes];
+      return {name, undocumented: true, opcode: `0x${code}`, bytes: parseInt(bytes), cycles: parseInt(cycles), cycleCalcMode, addressingMode: mode}
+    })
+  }).flat()
 }
 
-const main = async () => {
-  const res = await axios.get("http://localhost/6502/6502%20Reference.html")
-  const dom = new jsdom.JSDOM(res.data)
+const parseDocumentedOps = async () => {
+  const text = await readFile("./refs/reference.html", "utf-8")
+  const dom = new jsdom.JSDOM(text)
 
   const opsNames = Array.from(dom.window.document.querySelectorAll("h3 > a")).map((o) => {
     return o.getAttribute("name")
@@ -126,59 +117,40 @@ const main = async () => {
 
   // console.log(amVariations)
 
-  const opcodes = zip(opsNames, psEffects, amVariations).map(([name, effects, variations]) => {
+  return zip(opsNames, psEffects, amVariations).map(([name, effects, variations]) => {
     return variations.map((v) => {
-      let mode = "None"
+      let cycleCalcMode = "None"
       if (v.cyclesComment == "(+1 if page crossed)") {
-        mode = "Page"
+        cycleCalcMode = "Page"
       } else if (v.cyclesComment) {
-        mode = "Branch"
+        cycleCalcMode = "Branch"
       }
-      return `m.insert(0x${v.opcode}, OpCode::new(0x${v.opcode}, "${name}", ${v.bytes}, ${v.cycles}, CycleCalcMode::${mode}, AddressingMode::${v.mode}));`
+      return {name, undocumented: false, opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
     })
-  }).flat().join("\n")
+  }).flat()
+}
 
-  const [unofficialNames, unofficialOps] = await fetchUnofficialOps();
-  const unofficialOpsCode = unofficialOps.join("\n")
+const main = async () => {
+  const defs = await parseDocumentedOps()
+  // console.log(defs)
 
-  unofficialNames.forEach((name) => {
-    if (!opsNames.includes(name)) {
-      opsNames.push(name)
-    }
-  })
+  const undocDefs = await parseUndocumentedOps();
+  // console.log(undocDefs)
 
-  const header = `
-use std::{collections::HashMap, sync::Mutex};
-use once_cell::sync::Lazy;
-use crate::cpu::{AddressingMode, CycleCalcMode, OpCode, CPU};
-`.trim()
+  const mergedDefs = [...defs, ...undocDefs];
 
-  const code = `
-pub static CPU_OPS_CODES: Lazy<HashMap<u8, OpCode>> = Lazy::new(|| {
-  let mut m = HashMap::new();
+  // nameでソート
+  mergedDefs.sort((a, b) => {
+    if (a.name < b.name) return -1;
+    if (a.name > b.name) return 1;
+    return 0;
+  });
 
-${indent(opcodes, 1)}
+  const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
+  const filePath = path.join(__dirname, "defs", "opscode_defs.json")
+  const jsonString = JSON.stringify(mergedDefs, null, 2)
+  await writeFile(filePath, jsonString, "utf-8")
 
-${indent(unofficialOpsCode, 1)}
-  m
-});
-`
-  const callCode = `
-pub fn call(cpu: &mut CPU, op: &OpCode) {
-  match op.name.replace("*", "").as_str() {
-${opsNames.map((name) => `
-    "${name}" => {
-      cpu.${name.toLowerCase()}(&op.addressing_mode);
-      cpu.program_counter += op.bytes - 1
-    }
-`).join("")}
-    _ => {
-        todo!()
-    }
-  }
-}`
-
-  fs.writeFileSync(path.join(__dirname, "..", "..", "nesemu", "src", "opscodes.rs"), `${header}\n${code}\n${callCode}`)
   console.log("done.")
 }
 
