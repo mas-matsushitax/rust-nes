@@ -71,7 +71,7 @@ const processSection = (opLine, l, defs, keyMap) => {
 
     // "Status flags:" が現れる直前までを抽出
     if (rawContent.includes("Status flags:")) {
-      description = rawContent.split("Status flags:")[0].trim()
+      description = rawContent.split("Status flags:")[0].trim().replace(/\. /g, ".\n")
     } else {
       // Status flagsが見つからない場合はテーブル開始点（---）までを探す
       const tableMarker = "------------"
@@ -139,7 +139,7 @@ const getOpsInfo = (dom) => {
       // pタグであれば配列に追加
       if (nextEl.tagName === "P") {
         // 改行コードを半角空白に置換
-        const cleanText = text.replace(/\r?\n/g, " ")
+        const cleanText = text.replace(/\r?\n/g, " ").replace(/\. /g, ".\n")
         descriptions.push(cleanText)
       }
       

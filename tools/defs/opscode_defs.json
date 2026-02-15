@@ -2,7 +2,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x69",
     "bytes": 2,
@@ -13,7 +13,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x65",
     "bytes": 2,
@@ -24,7 +24,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x75",
     "bytes": 2,
@@ -35,7 +35,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x6D",
     "bytes": 3,
@@ -46,7 +46,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x7D",
     "bytes": 3,
@@ -57,7 +57,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x79",
     "bytes": 3,
@@ -68,7 +68,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x61",
     "bytes": 2,
@@ -79,7 +79,7 @@
   {
     "name": "ADC",
     "title": "ADC - Add with Carry",
-    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit. If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
     "undocumented": false,
     "opcode": "0x71",
     "bytes": 2,
@@ -178,7 +178,7 @@
   {
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
-    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left. Bit 0 is set to 0 and bit 7 is placed in the carry flag. The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
     "undocumented": false,
     "opcode": "0x0A",
     "bytes": 1,
@@ -189,7 +189,7 @@
   {
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
-    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left. Bit 0 is set to 0 and bit 7 is placed in the carry flag. The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
     "undocumented": false,
     "opcode": "0x06",
     "bytes": 2,
@@ -200,7 +200,7 @@
   {
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
-    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left. Bit 0 is set to 0 and bit 7 is placed in the carry flag. The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
     "undocumented": false,
     "opcode": "0x16",
     "bytes": 2,
@@ -211,7 +211,7 @@
   {
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
-    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left. Bit 0 is set to 0 and bit 7 is placed in the carry flag. The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
     "undocumented": false,
     "opcode": "0x0E",
     "bytes": 3,
@@ -222,7 +222,7 @@
   {
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
-    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left. Bit 0 is set to 0 and bit 7 is placed in the carry flag. The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
     "undocumented": false,
     "opcode": "0x1E",
     "bytes": 3,
@@ -266,7 +266,7 @@
   {
     "name": "BIT",
     "title": "BIT - Bit Test",
-    "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location. The mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept. Bits 7 and 6 of the value from memory are copied into the N and V flags.",
+    "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location.\nThe mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.\nBits 7 and 6 of the value from memory are copied into the N and V flags.",
     "undocumented": false,
     "opcode": "0x24",
     "bytes": 2,
@@ -277,7 +277,7 @@
   {
     "name": "BIT",
     "title": "BIT - Bit Test",
-    "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location. The mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept. Bits 7 and 6 of the value from memory are copied into the N and V flags.",
+    "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location.\nThe mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.\nBits 7 and 6 of the value from memory are copied into the N and V flags.",
     "undocumented": false,
     "opcode": "0x2C",
     "bytes": 3,
@@ -321,7 +321,7 @@
   {
     "name": "BRK",
     "title": "BRK - Force Interrupt",
-    "description": "The BRK instruction forces the generation of an interrupt request. The program counter and processor status are pushed on the stack then the IRQ interrupt vector at $FFFE/F is loaded into the PC and the break flag in the status set to one.",
+    "description": "The BRK instruction forces the generation of an interrupt request.\nThe program counter and processor status are pushed on the stack then the IRQ interrupt vector at $FFFE/F is loaded into the PC and the break flag in the status set to one.",
     "undocumented": false,
     "opcode": "0x00",
     "bytes": 1,
@@ -1003,7 +1003,7 @@
   {
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
-    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right. The bit that was in bit 0 is shifted into the carry flag. Bit 7 is set to zero.",
+    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
     "undocumented": false,
     "opcode": "0x4A",
     "bytes": 1,
@@ -1014,7 +1014,7 @@
   {
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
-    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right. The bit that was in bit 0 is shifted into the carry flag. Bit 7 is set to zero.",
+    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
     "undocumented": false,
     "opcode": "0x46",
     "bytes": 2,
@@ -1025,7 +1025,7 @@
   {
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
-    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right. The bit that was in bit 0 is shifted into the carry flag. Bit 7 is set to zero.",
+    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
     "undocumented": false,
     "opcode": "0x56",
     "bytes": 2,
@@ -1036,7 +1036,7 @@
   {
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
-    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right. The bit that was in bit 0 is shifted into the carry flag. Bit 7 is set to zero.",
+    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
     "undocumented": false,
     "opcode": "0x4E",
     "bytes": 3,
@@ -1047,7 +1047,7 @@
   {
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
-    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right. The bit that was in bit 0 is shifted into the carry flag. Bit 7 is set to zero.",
+    "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
     "undocumented": false,
     "opcode": "0x5E",
     "bytes": 3,
@@ -1179,7 +1179,7 @@
   {
     "name": "PLA",
     "title": "PLA - Pull Accumulator",
-    "description": "Pulls an 8 bit value from the stack and into the accumulator. The zero and negative flags are set as appropriate.",
+    "description": "Pulls an 8 bit value from the stack and into the accumulator.\nThe zero and negative flags are set as appropriate.",
     "undocumented": false,
     "opcode": "0x68",
     "bytes": 1,
@@ -1190,7 +1190,7 @@
   {
     "name": "PLP",
     "title": "PLP - Pull Processor Status",
-    "description": "Pulls an 8 bit value from the stack and into the processor flags. The flags will take on new states as determined by the value pulled.",
+    "description": "Pulls an 8 bit value from the stack and into the processor flags.\nThe flags will take on new states as determined by the value pulled.",
     "undocumented": false,
     "opcode": "0x28",
     "bytes": 1,
@@ -1201,7 +1201,7 @@
   {
     "name": "ROL",
     "title": "ROL - Rotate Left",
-    "description": "Move each of the bits in either A or M one place to the left. Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x2A",
     "bytes": 1,
@@ -1212,7 +1212,7 @@
   {
     "name": "ROL",
     "title": "ROL - Rotate Left",
-    "description": "Move each of the bits in either A or M one place to the left. Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x26",
     "bytes": 2,
@@ -1223,7 +1223,7 @@
   {
     "name": "ROL",
     "title": "ROL - Rotate Left",
-    "description": "Move each of the bits in either A or M one place to the left. Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x36",
     "bytes": 2,
@@ -1234,7 +1234,7 @@
   {
     "name": "ROL",
     "title": "ROL - Rotate Left",
-    "description": "Move each of the bits in either A or M one place to the left. Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x2E",
     "bytes": 3,
@@ -1245,7 +1245,7 @@
   {
     "name": "ROL",
     "title": "ROL - Rotate Left",
-    "description": "Move each of the bits in either A or M one place to the left. Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x3E",
     "bytes": 3,
@@ -1256,7 +1256,7 @@
   {
     "name": "ROR",
     "title": "ROR - Rotate Right",
-    "description": "Move each of the bits in either A or M one place to the right. Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x6A",
     "bytes": 1,
@@ -1267,7 +1267,7 @@
   {
     "name": "ROR",
     "title": "ROR - Rotate Right",
-    "description": "Move each of the bits in either A or M one place to the right. Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x66",
     "bytes": 2,
@@ -1278,7 +1278,7 @@
   {
     "name": "ROR",
     "title": "ROR - Rotate Right",
-    "description": "Move each of the bits in either A or M one place to the right. Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x76",
     "bytes": 2,
@@ -1289,7 +1289,7 @@
   {
     "name": "ROR",
     "title": "ROR - Rotate Right",
-    "description": "Move each of the bits in either A or M one place to the right. Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x6E",
     "bytes": 3,
@@ -1300,7 +1300,7 @@
   {
     "name": "ROR",
     "title": "ROR - Rotate Right",
-    "description": "Move each of the bits in either A or M one place to the right. Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
     "undocumented": false,
     "opcode": "0x7E",
     "bytes": 3,
@@ -1311,7 +1311,7 @@
   {
     "name": "RTI",
     "title": "RTI - Return from Interrupt",
-    "description": "The RTI instruction is used at the end of an interrupt processing routine. It pulls the processor flags from the stack followed by the program counter.",
+    "description": "The RTI instruction is used at the end of an interrupt processing routine.\nIt pulls the processor flags from the stack followed by the program counter.",
     "undocumented": false,
     "opcode": "0x40",
     "bytes": 1,
@@ -1322,7 +1322,7 @@
   {
     "name": "RTS",
     "title": "RTS - Return from Subroutine",
-    "description": "The RTS instruction is used at the end of a subroutine to return to the calling routine. It pulls the program counter (minus one) from the stack.",
+    "description": "The RTS instruction is used at the end of a subroutine to return to the calling routine.\nIt pulls the program counter (minus one) from the stack.",
     "undocumented": false,
     "opcode": "0x60",
     "bytes": 1,
@@ -1333,7 +1333,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xE9",
     "bytes": 2,
@@ -1344,7 +1344,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xE5",
     "bytes": 2,
@@ -1355,7 +1355,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xF5",
     "bytes": 2,
@@ -1366,7 +1366,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xED",
     "bytes": 3,
@@ -1377,7 +1377,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xFD",
     "bytes": 3,
@@ -1388,7 +1388,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xF9",
     "bytes": 3,
@@ -1399,7 +1399,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xE1",
     "bytes": 2,
@@ -1410,7 +1410,7 @@
   {
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
-    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit. If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
     "undocumented": false,
     "opcode": "0xF1",
     "bytes": 2,
@@ -1663,7 +1663,7 @@
   {
     "name": "ANC",
     "title": "ANC",
-    "description": "AND byte with accumulator. If result is negative then carry is set.",
+    "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
     "undocumented": true,
     "opcode": "0x0B",
     "bytes": 2,
@@ -1674,7 +1674,7 @@
   {
     "name": "ANC",
     "title": "ANC",
-    "description": "AND byte with accumulator. If result is negative then carry is set.",
+    "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
     "undocumented": true,
     "opcode": "0x2B",
     "bytes": 2,
@@ -1729,7 +1729,7 @@
   {
     "name": "ARR",
     "title": "ARR",
-    "description": "AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V. If both bits are 0: clear C and V. If only bit 5 is 1: set V, clear C. If only bit 6 is 1: set C and V.",
+    "description": "AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V.\nIf both bits are 0: clear C and V.\nIf only bit 5 is 1: set V, clear C.\nIf only bit 6 is 1: set C and V.",
     "undocumented": true,
     "opcode": "0x6B",
     "bytes": 2,
@@ -1872,7 +1872,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x04",
     "bytes": 2,
@@ -1883,7 +1883,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x14",
     "bytes": 2,
@@ -1894,7 +1894,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x34",
     "bytes": 2,
@@ -1905,7 +1905,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x44",
     "bytes": 2,
@@ -1916,7 +1916,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x54",
     "bytes": 2,
@@ -1927,7 +1927,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x64",
     "bytes": 2,
@@ -1938,7 +1938,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x74",
     "bytes": 2,
@@ -1949,7 +1949,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x80",
     "bytes": 2,
@@ -1960,7 +1960,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x82",
     "bytes": 2,
@@ -1971,7 +1971,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x89",
     "bytes": 2,
@@ -1982,7 +1982,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0xC2",
     "bytes": 2,
@@ -1993,7 +1993,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0xD4",
     "bytes": 2,
@@ -2004,7 +2004,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0xE2",
     "bytes": 2,
@@ -2015,7 +2015,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP). The argument has no signifi-cance.",
+    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0xF4",
     "bytes": 2,
@@ -2543,7 +2543,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x07",
     "bytes": 2,
@@ -2554,7 +2554,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x17",
     "bytes": 2,
@@ -2565,7 +2565,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x0F",
     "bytes": 3,
@@ -2576,7 +2576,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x1F",
     "bytes": 3,
@@ -2587,7 +2587,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x1B",
     "bytes": 3,
@@ -2598,7 +2598,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x03",
     "bytes": 2,
@@ -2609,7 +2609,7 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory. =",
+    "description": "Shift left one bit in memory, then OR accumulator with memory.\n=",
     "undocumented": true,
     "opcode": "0x13",
     "bytes": 2,
@@ -2697,7 +2697,7 @@
   {
     "name": "SHX",
     "title": "SHX",
-    "description": "AND X register with the high byte of the target address of the argument + 1. Store the result in memory. M =3D X AND HIGH(arg) + 1",
+    "description": "AND X register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D X AND HIGH(arg) + 1",
     "undocumented": true,
     "opcode": "0x9E",
     "bytes": 3,
@@ -2708,7 +2708,7 @@
   {
     "name": "SHY",
     "title": "SHY",
-    "description": "AND Y register with the high byte of the target address of the argument + 1. Store the result in memory. M =3D Y AND HIGH(arg) + 1",
+    "description": "AND Y register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D Y AND HIGH(arg) + 1",
     "undocumented": true,
     "opcode": "0x9C",
     "bytes": 3,
@@ -2719,7 +2719,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x0C",
     "bytes": 3,
@@ -2730,7 +2730,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x1C",
     "bytes": 3,
@@ -2741,7 +2741,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x3C",
     "bytes": 3,
@@ -2752,7 +2752,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x5C",
     "bytes": 3,
@@ -2763,7 +2763,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0x7C",
     "bytes": 3,
@@ -2774,7 +2774,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0xDC",
     "bytes": 3,
@@ -2785,7 +2785,7 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP). The argument has no signifi-cance.",
+    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
     "undocumented": true,
     "opcode": "0xFC",
     "bytes": 3,
@@ -2807,7 +2807,7 @@
   {
     "name": "SHS",
     "title": "SHS",
-    "description": "AND X register with accumulator and store result in stack pointer, then AND stack pointer with the high byte of the target address of the argument + 1. Store result in memory. S =3D X AND A, M =3D S AND HIGH(arg) + 1",
+    "description": "AND X register with accumulator and store result in stack pointer, then AND stack pointer with the high byte of the target address of the argument + 1.\nStore result in memory.\nS =3D X AND A, M =3D S AND HIGH(arg) + 1",
     "undocumented": true,
     "opcode": "0x9B",
     "bytes": 3,
