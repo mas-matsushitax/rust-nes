@@ -71,7 +71,7 @@ const parseUndocumentedOps = async () => {
         cycleCalcMode = "Page"
       }
       const cycles = s[4].replace(/ |\*/g, "").replace("-", "0")
-      return {name, undocumented: true, opcode: `0x${code}`, bytes: parseInt(bytes), cycles: parseInt(cycles), cycleCalcMode, addressingMode: mode}
+      return {name, title: "", undocumented: true, opcode: `0x${code}`, bytes: parseInt(bytes), cycles: parseInt(cycles), cycleCalcMode, addressingMode: mode}
     })
   }).flat()
 }
@@ -80,10 +80,17 @@ const parseDocumentedOps = async () => {
   const text = await readFile("./refs/reference.html", "utf-8")
   const dom = new jsdom.JSDOM(text)
 
-  const opsNames = Array.from(dom.window.document.querySelectorAll("h3 > a")).map((o) => {
-    return o.getAttribute("name")
+  const opsInfo = Array.from(dom.window.document.querySelectorAll("h3")).map((h3) => {
+    const anchor = h3.querySelector("a")
+    return {
+      name: anchor.getAttribute("name"), // aタグのname属性
+      title: h3.textContent.trim() // h3全体のテキスト
+    }
   })
-  // console.log(opsNames)
+
+  // const opsNames = Array.from(dom.window.document.querySelectorAll("h3 > a")).map((o) => {
+  //   return o.getAttribute("name")
+  // })
 
   const tables = Array.from(dom.window.document.querySelectorAll("table")).splice(1)
   const psTables = tables.filter((_, i) => i % 2 == 0)
@@ -117,7 +124,7 @@ const parseDocumentedOps = async () => {
 
   // console.log(amVariations)
 
-  return zip(opsNames, psEffects, amVariations).map(([name, effects, variations]) => {
+  return zip(opsInfo, psEffects, amVariations).map(([info, effects, variations]) => {
     return variations.map((v) => {
       let cycleCalcMode = "None"
       if (v.cyclesComment == "(+1 if page crossed)") {
@@ -125,7 +132,7 @@ const parseDocumentedOps = async () => {
       } else if (v.cyclesComment) {
         cycleCalcMode = "Branch"
       }
-      return {name, undocumented: false, opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
+      return {name: info.name, title: info.title, undocumented: false, opcode: `0x${v.opcode}`, bytes: parseInt(v.bytes), cycles: parseInt(v.cycles), cycleCalcMode, addressingMode: v.mode}
     })
   }).flat()
 }
@@ -140,11 +147,11 @@ const main = async () => {
   const mergedDefs = [...defs, ...undocDefs];
 
   // nameでソート
-  mergedDefs.sort((a, b) => {
-    if (a.name < b.name) return -1;
-    if (a.name > b.name) return 1;
-    return 0;
-  });
+  // mergedDefs.sort((a, b) => {
+  //   if (a.name < b.name) return -1;
+  //   if (a.name > b.name) return 1;
+  //   return 0;
+  // });
 
   const __dirname = url.fileURLToPath(new URL('.', import.meta.url));
   const filePath = path.join(__dirname, "defs", "opscode_defs.json")

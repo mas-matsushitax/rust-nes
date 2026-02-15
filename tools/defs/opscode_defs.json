@@ -1,6 +1,7 @@
 [
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x69",
     "bytes": 2,
@@ -10,6 +11,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x65",
     "bytes": 2,
@@ -19,6 +21,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x75",
     "bytes": 2,
@@ -28,6 +31,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x6D",
     "bytes": 3,
@@ -37,6 +41,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x7D",
     "bytes": 3,
@@ -46,6 +51,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x79",
     "bytes": 3,
@@ -55,6 +61,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x61",
     "bytes": 2,
@@ -64,6 +71,7 @@
   },
   {
     "name": "ADC",
+    "title": "ADC - Add with Carry",
     "undocumented": false,
     "opcode": "0x71",
     "bytes": 2,
@@ -72,25 +80,8 @@
     "addressingMode": "Indirect_Y"
   },
   {
-    "name": "ANC",
-    "undocumented": true,
-    "opcode": "0x0B",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "ANC",
-    "undocumented": true,
-    "opcode": "0x2B",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x29",
     "bytes": 2,
@@ -100,6 +91,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x25",
     "bytes": 2,
@@ -109,6 +101,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x35",
     "bytes": 2,
@@ -118,6 +111,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x2D",
     "bytes": 3,
@@ -127,6 +121,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x3D",
     "bytes": 3,
@@ -136,6 +131,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x39",
     "bytes": 3,
@@ -145,6 +141,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x21",
     "bytes": 2,
@@ -154,6 +151,7 @@
   },
   {
     "name": "AND",
+    "title": "AND - Logical AND",
     "undocumented": false,
     "opcode": "0x31",
     "bytes": 2,
@@ -162,25 +160,8 @@
     "addressingMode": "Indirect_Y"
   },
   {
-    "name": "ANE",
-    "undocumented": true,
-    "opcode": "0x8B",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "ARR",
-    "undocumented": true,
-    "opcode": "0x6B",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
     "name": "ASL",
+    "title": "ASL - Arithmetic Shift Left",
     "undocumented": false,
     "opcode": "0x0A",
     "bytes": 1,
@@ -190,6 +171,7 @@
   },
   {
     "name": "ASL",
+    "title": "ASL - Arithmetic Shift Left",
     "undocumented": false,
     "opcode": "0x06",
     "bytes": 2,
@@ -199,6 +181,7 @@
   },
   {
     "name": "ASL",
+    "title": "ASL - Arithmetic Shift Left",
     "undocumented": false,
     "opcode": "0x16",
     "bytes": 2,
@@ -208,6 +191,7 @@
   },
   {
     "name": "ASL",
+    "title": "ASL - Arithmetic Shift Left",
     "undocumented": false,
     "opcode": "0x0E",
     "bytes": 3,
@@ -217,6 +201,7 @@
   },
   {
     "name": "ASL",
+    "title": "ASL - Arithmetic Shift Left",
     "undocumented": false,
     "opcode": "0x1E",
     "bytes": 3,
@@ -225,16 +210,8 @@
     "addressingMode": "Absolute_X"
   },
   {
-    "name": "ASR",
-    "undocumented": true,
-    "opcode": "0x4B",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
     "name": "BCC",
+    "title": "BCC - Branch if Carry Clear",
     "undocumented": false,
     "opcode": "0x90",
     "bytes": 2,
@@ -244,6 +221,7 @@
   },
   {
     "name": "BCS",
+    "title": "BCS - Branch if Carry Set",
     "undocumented": false,
     "opcode": "0xB0",
     "bytes": 2,
@@ -253,6 +231,7 @@
   },
   {
     "name": "BEQ",
+    "title": "BEQ - Branch if Equal",
     "undocumented": false,
     "opcode": "0xF0",
     "bytes": 2,
@@ -262,6 +241,7 @@
   },
   {
     "name": "BIT",
+    "title": "BIT - Bit Test",
     "undocumented": false,
     "opcode": "0x24",
     "bytes": 2,
@@ -271,6 +251,7 @@
   },
   {
     "name": "BIT",
+    "title": "BIT - Bit Test",
     "undocumented": false,
     "opcode": "0x2C",
     "bytes": 3,
@@ -280,6 +261,7 @@
   },
   {
     "name": "BMI",
+    "title": "BMI - Branch if Minus",
     "undocumented": false,
     "opcode": "0x30",
     "bytes": 2,
@@ -289,6 +271,7 @@
   },
   {
     "name": "BNE",
+    "title": "BNE - Branch if Not Equal",
     "undocumented": false,
     "opcode": "0xD0",
     "bytes": 2,
@@ -298,6 +281,7 @@
   },
   {
     "name": "BPL",
+    "title": "BPL - Branch if Positive",
     "undocumented": false,
     "opcode": "0x10",
     "bytes": 2,
@@ -307,6 +291,7 @@
   },
   {
     "name": "BRK",
+    "title": "BRK - Force Interrupt",
     "undocumented": false,
     "opcode": "0x00",
     "bytes": 1,
@@ -316,6 +301,7 @@
   },
   {
     "name": "BVC",
+    "title": "BVC - Branch if Overflow Clear",
     "undocumented": false,
     "opcode": "0x50",
     "bytes": 2,
@@ -325,6 +311,7 @@
   },
   {
     "name": "BVS",
+    "title": "BVS - Branch if Overflow Set",
     "undocumented": false,
     "opcode": "0x70",
     "bytes": 2,
@@ -334,6 +321,7 @@
   },
   {
     "name": "CLC",
+    "title": "CLC - Clear Carry Flag",
     "undocumented": false,
     "opcode": "0x18",
     "bytes": 1,
@@ -343,6 +331,7 @@
   },
   {
     "name": "CLD",
+    "title": "CLD - Clear Decimal Mode",
     "undocumented": false,
     "opcode": "0xD8",
     "bytes": 1,
@@ -352,6 +341,7 @@
   },
   {
     "name": "CLI",
+    "title": "CLI - Clear Interrupt Disable",
     "undocumented": false,
     "opcode": "0x58",
     "bytes": 1,
@@ -361,6 +351,7 @@
   },
   {
     "name": "CLV",
+    "title": "CLV - Clear Overflow Flag",
     "undocumented": false,
     "opcode": "0xB8",
     "bytes": 1,
@@ -370,6 +361,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xC9",
     "bytes": 2,
@@ -379,6 +371,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xC5",
     "bytes": 2,
@@ -388,6 +381,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xD5",
     "bytes": 2,
@@ -397,6 +391,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xCD",
     "bytes": 3,
@@ -406,6 +401,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xDD",
     "bytes": 3,
@@ -415,6 +411,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xD9",
     "bytes": 3,
@@ -424,6 +421,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xC1",
     "bytes": 2,
@@ -433,6 +431,7 @@
   },
   {
     "name": "CMP",
+    "title": "CMP - Compare",
     "undocumented": false,
     "opcode": "0xD1",
     "bytes": 2,
@@ -442,6 +441,7 @@
   },
   {
     "name": "CPX",
+    "title": "CPX - Compare X Register",
     "undocumented": false,
     "opcode": "0xE0",
     "bytes": 2,
@@ -451,6 +451,7 @@
   },
   {
     "name": "CPX",
+    "title": "CPX - Compare X Register",
     "undocumented": false,
     "opcode": "0xE4",
     "bytes": 2,
@@ -460,6 +461,7 @@
   },
   {
     "name": "CPX",
+    "title": "CPX - Compare X Register",
     "undocumented": false,
     "opcode": "0xEC",
     "bytes": 3,
@@ -469,6 +471,7 @@
   },
   {
     "name": "CPY",
+    "title": "CPY - Compare Y Register",
     "undocumented": false,
     "opcode": "0xC0",
     "bytes": 2,
@@ -478,6 +481,7 @@
   },
   {
     "name": "CPY",
+    "title": "CPY - Compare Y Register",
     "undocumented": false,
     "opcode": "0xC4",
     "bytes": 2,
@@ -487,6 +491,7 @@
   },
   {
     "name": "CPY",
+    "title": "CPY - Compare Y Register",
     "undocumented": false,
     "opcode": "0xCC",
     "bytes": 3,
@@ -495,70 +500,8 @@
     "addressingMode": "Absolute"
   },
   {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xC7",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xD7",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xCF",
-    "bytes": 3,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xDF",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xDB",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xC3",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "DCP",
-    "undocumented": true,
-    "opcode": "0xD3",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
     "name": "DEC",
+    "title": "DEC - Decrement Memory",
     "undocumented": false,
     "opcode": "0xC6",
     "bytes": 2,
@@ -568,6 +511,7 @@
   },
   {
     "name": "DEC",
+    "title": "DEC - Decrement Memory",
     "undocumented": false,
     "opcode": "0xD6",
     "bytes": 2,
@@ -577,6 +521,7 @@
   },
   {
     "name": "DEC",
+    "title": "DEC - Decrement Memory",
     "undocumented": false,
     "opcode": "0xCE",
     "bytes": 3,
@@ -586,6 +531,7 @@
   },
   {
     "name": "DEC",
+    "title": "DEC - Decrement Memory",
     "undocumented": false,
     "opcode": "0xDE",
     "bytes": 3,
@@ -595,6 +541,7 @@
   },
   {
     "name": "DEX",
+    "title": "DEX - Decrement X Register",
     "undocumented": false,
     "opcode": "0xCA",
     "bytes": 1,
@@ -604,6 +551,7 @@
   },
   {
     "name": "DEY",
+    "title": "DEY - Decrement Y Register",
     "undocumented": false,
     "opcode": "0x88",
     "bytes": 1,
@@ -613,6 +561,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x49",
     "bytes": 2,
@@ -622,6 +571,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x45",
     "bytes": 2,
@@ -631,6 +581,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x55",
     "bytes": 2,
@@ -640,6 +591,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x4D",
     "bytes": 3,
@@ -649,6 +601,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x5D",
     "bytes": 3,
@@ -658,6 +611,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x59",
     "bytes": 3,
@@ -667,6 +621,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x41",
     "bytes": 2,
@@ -676,6 +631,7 @@
   },
   {
     "name": "EOR",
+    "title": "EOR - Exclusive OR",
     "undocumented": false,
     "opcode": "0x51",
     "bytes": 2,
@@ -685,6 +641,7 @@
   },
   {
     "name": "INC",
+    "title": "INC - Increment Memory",
     "undocumented": false,
     "opcode": "0xE6",
     "bytes": 2,
@@ -694,6 +651,7 @@
   },
   {
     "name": "INC",
+    "title": "INC - Increment Memory",
     "undocumented": false,
     "opcode": "0xF6",
     "bytes": 2,
@@ -703,6 +661,7 @@
   },
   {
     "name": "INC",
+    "title": "INC - Increment Memory",
     "undocumented": false,
     "opcode": "0xEE",
     "bytes": 3,
@@ -712,6 +671,7 @@
   },
   {
     "name": "INC",
+    "title": "INC - Increment Memory",
     "undocumented": false,
     "opcode": "0xFE",
     "bytes": 3,
@@ -721,6 +681,7 @@
   },
   {
     "name": "INX",
+    "title": "INX - Increment X Register",
     "undocumented": false,
     "opcode": "0xE8",
     "bytes": 1,
@@ -730,6 +691,7 @@
   },
   {
     "name": "INY",
+    "title": "INY - Increment Y Register",
     "undocumented": false,
     "opcode": "0xC8",
     "bytes": 1,
@@ -738,178 +700,8 @@
     "addressingMode": "Implied"
   },
   {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xE7",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xF7",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xEF",
-    "bytes": 3,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xFF",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xFB",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xE3",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "ISB",
-    "undocumented": true,
-    "opcode": "0xF3",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x02",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x12",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x22",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x32",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x42",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x52",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x62",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x72",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0x92",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0xB2",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0xD2",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "JAM",
-    "undocumented": true,
-    "opcode": "0xF2",
-    "bytes": 1,
-    "cycles": 0,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
     "name": "JMP",
+    "title": "JMP - Jump",
     "undocumented": false,
     "opcode": "0x4C",
     "bytes": 3,
@@ -919,6 +711,7 @@
   },
   {
     "name": "JMP",
+    "title": "JMP - Jump",
     "undocumented": false,
     "opcode": "0x6C",
     "bytes": 3,
@@ -928,6 +721,7 @@
   },
   {
     "name": "JSR",
+    "title": "JSR - Jump to Subroutine",
     "undocumented": false,
     "opcode": "0x20",
     "bytes": 3,
@@ -936,70 +730,8 @@
     "addressingMode": "Absolute"
   },
   {
-    "name": "LAE",
-    "undocumented": true,
-    "opcode": "0xBB",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "LAX",
-    "undocumented": true,
-    "opcode": "0xA7",
-    "bytes": 2,
-    "cycles": 3,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "LAX",
-    "undocumented": true,
-    "opcode": "0xB7",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_Y"
-  },
-  {
-    "name": "LAX",
-    "undocumented": true,
-    "opcode": "0xAF",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "LAX",
-    "undocumented": true,
-    "opcode": "0xBF",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "LAX",
-    "undocumented": true,
-    "opcode": "0xA3",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "LAX",
-    "undocumented": true,
-    "opcode": "0xB3",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Indirect_Y"
-  },
-  {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xA9",
     "bytes": 2,
@@ -1009,6 +741,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xA5",
     "bytes": 2,
@@ -1018,6 +751,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xB5",
     "bytes": 2,
@@ -1027,6 +761,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xAD",
     "bytes": 3,
@@ -1036,6 +771,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xBD",
     "bytes": 3,
@@ -1045,6 +781,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xB9",
     "bytes": 3,
@@ -1054,6 +791,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xA1",
     "bytes": 2,
@@ -1063,6 +801,7 @@
   },
   {
     "name": "LDA",
+    "title": "LDA - Load Accumulator",
     "undocumented": false,
     "opcode": "0xB1",
     "bytes": 2,
@@ -1072,6 +811,7 @@
   },
   {
     "name": "LDX",
+    "title": "LDX - Load X Register",
     "undocumented": false,
     "opcode": "0xA2",
     "bytes": 2,
@@ -1081,6 +821,7 @@
   },
   {
     "name": "LDX",
+    "title": "LDX - Load X Register",
     "undocumented": false,
     "opcode": "0xA6",
     "bytes": 2,
@@ -1090,6 +831,7 @@
   },
   {
     "name": "LDX",
+    "title": "LDX - Load X Register",
     "undocumented": false,
     "opcode": "0xB6",
     "bytes": 2,
@@ -1099,6 +841,7 @@
   },
   {
     "name": "LDX",
+    "title": "LDX - Load X Register",
     "undocumented": false,
     "opcode": "0xAE",
     "bytes": 3,
@@ -1108,6 +851,7 @@
   },
   {
     "name": "LDX",
+    "title": "LDX - Load X Register",
     "undocumented": false,
     "opcode": "0xBE",
     "bytes": 3,
@@ -1117,6 +861,7 @@
   },
   {
     "name": "LDY",
+    "title": "LDY - Load Y Register",
     "undocumented": false,
     "opcode": "0xA0",
     "bytes": 2,
@@ -1126,6 +871,7 @@
   },
   {
     "name": "LDY",
+    "title": "LDY - Load Y Register",
     "undocumented": false,
     "opcode": "0xA4",
     "bytes": 2,
@@ -1135,6 +881,7 @@
   },
   {
     "name": "LDY",
+    "title": "LDY - Load Y Register",
     "undocumented": false,
     "opcode": "0xB4",
     "bytes": 2,
@@ -1144,6 +891,7 @@
   },
   {
     "name": "LDY",
+    "title": "LDY - Load Y Register",
     "undocumented": false,
     "opcode": "0xAC",
     "bytes": 3,
@@ -1153,6 +901,7 @@
   },
   {
     "name": "LDY",
+    "title": "LDY - Load Y Register",
     "undocumented": false,
     "opcode": "0xBC",
     "bytes": 3,
@@ -1162,6 +911,7 @@
   },
   {
     "name": "LSR",
+    "title": "LSR - Logical Shift Right",
     "undocumented": false,
     "opcode": "0x4A",
     "bytes": 1,
@@ -1171,6 +921,7 @@
   },
   {
     "name": "LSR",
+    "title": "LSR - Logical Shift Right",
     "undocumented": false,
     "opcode": "0x46",
     "bytes": 2,
@@ -1180,6 +931,7 @@
   },
   {
     "name": "LSR",
+    "title": "LSR - Logical Shift Right",
     "undocumented": false,
     "opcode": "0x56",
     "bytes": 2,
@@ -1189,6 +941,7 @@
   },
   {
     "name": "LSR",
+    "title": "LSR - Logical Shift Right",
     "undocumented": false,
     "opcode": "0x4E",
     "bytes": 3,
@@ -1198,6 +951,7 @@
   },
   {
     "name": "LSR",
+    "title": "LSR - Logical Shift Right",
     "undocumented": false,
     "opcode": "0x5E",
     "bytes": 3,
@@ -1206,16 +960,8 @@
     "addressingMode": "Absolute_X"
   },
   {
-    "name": "LXA",
-    "undocumented": true,
-    "opcode": "0xAB",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
     "name": "NOP",
+    "title": "NOP - No Operation",
     "undocumented": false,
     "opcode": "0xEA",
     "bytes": 1,
@@ -1224,250 +970,8 @@
     "addressingMode": "Implied"
   },
   {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x04",
-    "bytes": 2,
-    "cycles": 3,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x14",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x34",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x44",
-    "bytes": 2,
-    "cycles": 3,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x54",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x64",
-    "bytes": 2,
-    "cycles": 3,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x74",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x80",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x82",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x89",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xC2",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xD4",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xE2",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xF4",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x1A",
-    "bytes": 1,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x3A",
-    "bytes": 1,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x5A",
-    "bytes": 1,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x7A",
-    "bytes": 1,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xDA",
-    "bytes": 1,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xFA",
-    "bytes": 1,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Implied"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x0C",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x1C",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x3C",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x5C",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0x7C",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xDC",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "NOP",
-    "undocumented": true,
-    "opcode": "0xFC",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "Page",
-    "addressingMode": "Absolute_X"
-  },
-  {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x09",
     "bytes": 2,
@@ -1477,6 +981,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x05",
     "bytes": 2,
@@ -1486,6 +991,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x15",
     "bytes": 2,
@@ -1495,6 +1001,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x0D",
     "bytes": 3,
@@ -1504,6 +1011,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x1D",
     "bytes": 3,
@@ -1513,6 +1021,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x19",
     "bytes": 3,
@@ -1522,6 +1031,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x01",
     "bytes": 2,
@@ -1531,6 +1041,7 @@
   },
   {
     "name": "ORA",
+    "title": "ORA - Logical Inclusive OR",
     "undocumented": false,
     "opcode": "0x11",
     "bytes": 2,
@@ -1540,6 +1051,7 @@
   },
   {
     "name": "PHA",
+    "title": "PHA - Push Accumulator",
     "undocumented": false,
     "opcode": "0x48",
     "bytes": 1,
@@ -1549,6 +1061,7 @@
   },
   {
     "name": "PHP",
+    "title": "PHP - Push Processor Status",
     "undocumented": false,
     "opcode": "0x08",
     "bytes": 1,
@@ -1558,6 +1071,7 @@
   },
   {
     "name": "PLA",
+    "title": "PLA - Pull Accumulator",
     "undocumented": false,
     "opcode": "0x68",
     "bytes": 1,
@@ -1567,6 +1081,7 @@
   },
   {
     "name": "PLP",
+    "title": "PLP - Pull Processor Status",
     "undocumented": false,
     "opcode": "0x28",
     "bytes": 1,
@@ -1575,70 +1090,8 @@
     "addressingMode": "Implied"
   },
   {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x27",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x37",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x2F",
-    "bytes": 3,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x3F",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x3B",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x23",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "RLA",
-    "undocumented": true,
-    "opcode": "0x33",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
     "name": "ROL",
+    "title": "ROL - Rotate Left",
     "undocumented": false,
     "opcode": "0x2A",
     "bytes": 1,
@@ -1648,6 +1101,7 @@
   },
   {
     "name": "ROL",
+    "title": "ROL - Rotate Left",
     "undocumented": false,
     "opcode": "0x26",
     "bytes": 2,
@@ -1657,6 +1111,7 @@
   },
   {
     "name": "ROL",
+    "title": "ROL - Rotate Left",
     "undocumented": false,
     "opcode": "0x36",
     "bytes": 2,
@@ -1666,6 +1121,7 @@
   },
   {
     "name": "ROL",
+    "title": "ROL - Rotate Left",
     "undocumented": false,
     "opcode": "0x2E",
     "bytes": 3,
@@ -1675,6 +1131,7 @@
   },
   {
     "name": "ROL",
+    "title": "ROL - Rotate Left",
     "undocumented": false,
     "opcode": "0x3E",
     "bytes": 3,
@@ -1684,6 +1141,7 @@
   },
   {
     "name": "ROR",
+    "title": "ROR - Rotate Right",
     "undocumented": false,
     "opcode": "0x6A",
     "bytes": 1,
@@ -1693,6 +1151,7 @@
   },
   {
     "name": "ROR",
+    "title": "ROR - Rotate Right",
     "undocumented": false,
     "opcode": "0x66",
     "bytes": 2,
@@ -1702,6 +1161,7 @@
   },
   {
     "name": "ROR",
+    "title": "ROR - Rotate Right",
     "undocumented": false,
     "opcode": "0x76",
     "bytes": 2,
@@ -1711,6 +1171,7 @@
   },
   {
     "name": "ROR",
+    "title": "ROR - Rotate Right",
     "undocumented": false,
     "opcode": "0x6E",
     "bytes": 3,
@@ -1720,6 +1181,7 @@
   },
   {
     "name": "ROR",
+    "title": "ROR - Rotate Right",
     "undocumented": false,
     "opcode": "0x7E",
     "bytes": 3,
@@ -1728,70 +1190,8 @@
     "addressingMode": "Absolute_X"
   },
   {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x67",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x77",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x6F",
-    "bytes": 3,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x7F",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x7B",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x63",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "RRA",
-    "undocumented": true,
-    "opcode": "0x73",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
     "name": "RTI",
+    "title": "RTI - Return from Interrupt",
     "undocumented": false,
     "opcode": "0x40",
     "bytes": 1,
@@ -1801,6 +1201,7 @@
   },
   {
     "name": "RTS",
+    "title": "RTS - Return from Subroutine",
     "undocumented": false,
     "opcode": "0x60",
     "bytes": 1,
@@ -1809,43 +1210,8 @@
     "addressingMode": "Implied"
   },
   {
-    "name": "SAX",
-    "undocumented": true,
-    "opcode": "0x87",
-    "bytes": 2,
-    "cycles": 3,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "SAX",
-    "undocumented": true,
-    "opcode": "0x97",
-    "bytes": 2,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_Y"
-  },
-  {
-    "name": "SAX",
-    "undocumented": true,
-    "opcode": "0x83",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "SAX",
-    "undocumented": true,
-    "opcode": "0x8F",
-    "bytes": 3,
-    "cycles": 4,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xE9",
     "bytes": 2,
@@ -1855,6 +1221,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xE5",
     "bytes": 2,
@@ -1864,6 +1231,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xF5",
     "bytes": 2,
@@ -1873,6 +1241,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xED",
     "bytes": 3,
@@ -1882,6 +1251,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xFD",
     "bytes": 3,
@@ -1891,6 +1261,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xF9",
     "bytes": 3,
@@ -1900,6 +1271,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xE1",
     "bytes": 2,
@@ -1909,6 +1281,7 @@
   },
   {
     "name": "SBC",
+    "title": "SBC - Subtract with Carry",
     "undocumented": false,
     "opcode": "0xF1",
     "bytes": 2,
@@ -1917,25 +1290,8 @@
     "addressingMode": "Indirect_Y"
   },
   {
-    "name": "SBC",
-    "undocumented": true,
-    "opcode": "0xEB",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
-    "name": "SBX",
-    "undocumented": true,
-    "opcode": "0xCB",
-    "bytes": 2,
-    "cycles": 2,
-    "cycleCalcMode": "None",
-    "addressingMode": "Immediate"
-  },
-  {
     "name": "SEC",
+    "title": "SEC - Set Carry Flag",
     "undocumented": false,
     "opcode": "0x38",
     "bytes": 1,
@@ -1945,6 +1301,7 @@
   },
   {
     "name": "SED",
+    "title": "SED - Set Decimal Flag",
     "undocumented": false,
     "opcode": "0xF8",
     "bytes": 1,
@@ -1954,6 +1311,7 @@
   },
   {
     "name": "SEI",
+    "title": "SEI - Set Interrupt Disable",
     "undocumented": false,
     "opcode": "0x78",
     "bytes": 1,
@@ -1962,178 +1320,8 @@
     "addressingMode": "Implied"
   },
   {
-    "name": "SHA",
-    "undocumented": true,
-    "opcode": "0x9F",
-    "bytes": 3,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "SHA",
-    "undocumented": true,
-    "opcode": "0x93",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
-    "name": "SHS",
-    "undocumented": true,
-    "opcode": "0x9B",
-    "bytes": 3,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "SHX",
-    "undocumented": true,
-    "opcode": "0x9E",
-    "bytes": 3,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "SHY",
-    "undocumented": true,
-    "opcode": "0x9C",
-    "bytes": 3,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x07",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x17",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x0F",
-    "bytes": 3,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x1F",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x1B",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x03",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "SLO",
-    "undocumented": true,
-    "opcode": "0x13",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x47",
-    "bytes": 2,
-    "cycles": 5,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x57",
-    "bytes": 2,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "ZeroPage_X"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x4F",
-    "bytes": 3,
-    "cycles": 6,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x5F",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_X"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x5B",
-    "bytes": 3,
-    "cycles": 7,
-    "cycleCalcMode": "None",
-    "addressingMode": "Absolute_Y"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x43",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_X"
-  },
-  {
-    "name": "SRE",
-    "undocumented": true,
-    "opcode": "0x53",
-    "bytes": 2,
-    "cycles": 8,
-    "cycleCalcMode": "None",
-    "addressingMode": "Indirect_Y"
-  },
-  {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x85",
     "bytes": 2,
@@ -2143,6 +1331,7 @@
   },
   {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x95",
     "bytes": 2,
@@ -2152,6 +1341,7 @@
   },
   {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x8D",
     "bytes": 3,
@@ -2161,6 +1351,7 @@
   },
   {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x9D",
     "bytes": 3,
@@ -2170,6 +1361,7 @@
   },
   {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x99",
     "bytes": 3,
@@ -2179,6 +1371,7 @@
   },
   {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x81",
     "bytes": 2,
@@ -2188,6 +1381,7 @@
   },
   {
     "name": "STA",
+    "title": "STA - Store Accumulator",
     "undocumented": false,
     "opcode": "0x91",
     "bytes": 2,
@@ -2197,6 +1391,7 @@
   },
   {
     "name": "STX",
+    "title": "STX - Store X Register",
     "undocumented": false,
     "opcode": "0x86",
     "bytes": 2,
@@ -2206,6 +1401,7 @@
   },
   {
     "name": "STX",
+    "title": "STX - Store X Register",
     "undocumented": false,
     "opcode": "0x96",
     "bytes": 2,
@@ -2215,6 +1411,7 @@
   },
   {
     "name": "STX",
+    "title": "STX - Store X Register",
     "undocumented": false,
     "opcode": "0x8E",
     "bytes": 3,
@@ -2224,6 +1421,7 @@
   },
   {
     "name": "STY",
+    "title": "STY - Store Y Register",
     "undocumented": false,
     "opcode": "0x84",
     "bytes": 2,
@@ -2233,6 +1431,7 @@
   },
   {
     "name": "STY",
+    "title": "STY - Store Y Register",
     "undocumented": false,
     "opcode": "0x94",
     "bytes": 2,
@@ -2242,6 +1441,7 @@
   },
   {
     "name": "STY",
+    "title": "STY - Store Y Register",
     "undocumented": false,
     "opcode": "0x8C",
     "bytes": 3,
@@ -2251,6 +1451,7 @@
   },
   {
     "name": "TAX",
+    "title": "TAX - Transfer Accumulator to X",
     "undocumented": false,
     "opcode": "0xAA",
     "bytes": 1,
@@ -2260,6 +1461,7 @@
   },
   {
     "name": "TAY",
+    "title": "TAY - Transfer Accumulator to Y",
     "undocumented": false,
     "opcode": "0xA8",
     "bytes": 1,
@@ -2269,6 +1471,7 @@
   },
   {
     "name": "TSX",
+    "title": "TSX - Transfer Stack Pointer to X",
     "undocumented": false,
     "opcode": "0xBA",
     "bytes": 1,
@@ -2278,6 +1481,7 @@
   },
   {
     "name": "TXA",
+    "title": "TXA - Transfer X to Accumulator",
     "undocumented": false,
     "opcode": "0x8A",
     "bytes": 1,
@@ -2287,6 +1491,7 @@
   },
   {
     "name": "TXS",
+    "title": "TXS - Transfer X to Stack Pointer",
     "undocumented": false,
     "opcode": "0x9A",
     "bytes": 1,
@@ -2296,11 +1501,1062 @@
   },
   {
     "name": "TYA",
+    "title": "TYA - Transfer Y to Accumulator",
     "undocumented": false,
     "opcode": "0x98",
     "bytes": 1,
     "cycles": 2,
     "cycleCalcMode": "None",
     "addressingMode": "Implied"
+  },
+  {
+    "name": "ANC",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x0B",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "ANC",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x2B",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "SAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x87",
+    "bytes": 2,
+    "cycles": 3,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "SAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x97",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_Y"
+  },
+  {
+    "name": "SAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x83",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "SAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x8F",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "ARR",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x6B",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "ASR",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x4B",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "LXA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xAB",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "SHA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x9F",
+    "bytes": 3,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "SHA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x93",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "SBX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xCB",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xC7",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xD7",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xCF",
+    "bytes": 3,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xDF",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xDB",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xC3",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "DCP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xD3",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x04",
+    "bytes": 2,
+    "cycles": 3,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x14",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x34",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x44",
+    "bytes": 2,
+    "cycles": 3,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x54",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x64",
+    "bytes": 2,
+    "cycles": 3,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x74",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x80",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x82",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x89",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xC2",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xD4",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xE2",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xF4",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xE7",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xF7",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xEF",
+    "bytes": 3,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xFF",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xFB",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xE3",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "ISB",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xF3",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x02",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x12",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x22",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x32",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x42",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x52",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x62",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x72",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x92",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xB2",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xD2",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "JAM",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xF2",
+    "bytes": 1,
+    "cycles": 0,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "LAE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xBB",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "LAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xA7",
+    "bytes": 2,
+    "cycles": 3,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "LAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xB7",
+    "bytes": 2,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_Y"
+  },
+  {
+    "name": "LAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xAF",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "LAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xBF",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "LAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xA3",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "LAX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xB3",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x1A",
+    "bytes": 1,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x3A",
+    "bytes": 1,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x5A",
+    "bytes": 1,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x7A",
+    "bytes": 1,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xDA",
+    "bytes": 1,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xFA",
+    "bytes": 1,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Implied"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x27",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x37",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x2F",
+    "bytes": 3,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x3F",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x3B",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x23",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "RLA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x33",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x67",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x77",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x6F",
+    "bytes": 3,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x7F",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x7B",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x63",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "RRA",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x73",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "SBC",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xEB",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x07",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x17",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x0F",
+    "bytes": 3,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x1F",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x1B",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x03",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "SLO",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x13",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x47",
+    "bytes": 2,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x57",
+    "bytes": 2,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "ZeroPage_X"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x4F",
+    "bytes": 3,
+    "cycles": 6,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x5F",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x5B",
+    "bytes": 3,
+    "cycles": 7,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x43",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_X"
+  },
+  {
+    "name": "SRE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x53",
+    "bytes": 2,
+    "cycles": 8,
+    "cycleCalcMode": "None",
+    "addressingMode": "Indirect_Y"
+  },
+  {
+    "name": "SHX",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x9E",
+    "bytes": 3,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
+  },
+  {
+    "name": "SHY",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x9C",
+    "bytes": 3,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x0C",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x1C",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x3C",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x5C",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x7C",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xDC",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "NOP",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0xFC",
+    "bytes": 3,
+    "cycles": 4,
+    "cycleCalcMode": "Page",
+    "addressingMode": "Absolute_X"
+  },
+  {
+    "name": "ANE",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x8B",
+    "bytes": 2,
+    "cycles": 2,
+    "cycleCalcMode": "None",
+    "addressingMode": "Immediate"
+  },
+  {
+    "name": "SHS",
+    "title": "",
+    "undocumented": true,
+    "opcode": "0x9B",
+    "bytes": 3,
+    "cycles": 5,
+    "cycleCalcMode": "None",
+    "addressingMode": "Absolute_Y"
   }
 ]

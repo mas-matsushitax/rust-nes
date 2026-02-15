@@ -33,6 +33,6 @@ C:\Users\Administrator\.rustup\toolchains\stable-x86_64-pc-windows-msvc\lib\rust
 ## プロジェクトフォルダを作成する
 
 ```shell
-# プロジェクト名のフォルダを作成する（.gitフォルダは作らない）
-cargo new {プロジェクト名} --vcs none
+# プロジェクト名のフォルダを作成する
+cargo new {プロジェクト名}
 ```
