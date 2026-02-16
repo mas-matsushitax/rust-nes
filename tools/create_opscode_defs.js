@@ -58,29 +58,44 @@ const processSection = (opLine, l, defs, keyMap) => {
   if (!m) return
   const name = m[1]
 
-  // --- descriptionの抽出 ---
+  // --- データの準備：セパレータ以降を結合して扱いやすくする ---
   const sepIdx = l.findIndex(v => v.includes("=3D=3D=3D=3D=3D"))
-  let description = ""
-  
-  if (sepIdx !== -1) {
-    // セパレータ（===）より後の行を取得し、空行を除外して一旦結合
-    const rawContent = l.slice(sepIdx + 1)
-      .map(v => v.trim())
-      .filter(v => v !== "")
-      .join(" ")
+  if (sepIdx === -1) return
 
-    // "Status flags:" が現れる直前までを抽出
-    if (rawContent.includes("Status flags:")) {
-      description = rawContent.split("Status flags:")[0].trim().replace(/\. /g, ".\n").replace(/\n=$/, "")
-    } else {
-      // Status flagsが見つからない場合はテーブル開始点（---）までを探す
-      const tableMarker = "------------"
-      const contentStr = l.slice(sepIdx + 1).join(" ")
-      const tableStartIdx = contentStr.indexOf(tableMarker)
-      description = tableStartIdx !== -1 
-        ? contentStr.substring(0, tableStartIdx).trim() 
-        : rawContent.trim()
+  // 空行を除外して一行に結合（行を跨ぐ Status flags: に対応するため）
+  const rawContent = l.slice(sepIdx + 1)
+    .map(v => v.trim())
+    .filter(v => v !== "")
+    .join(" ")
+
+  let description = ""
+  let affectedFlags = {}
+
+  // --- description と affectedFlags の抽出 ---
+  if (rawContent.includes("Status flags:")) {
+    const parts = rawContent.split("Status flags:")
+    // 前半が説明
+    description = parts[0].trim().replace(/\. /g, ".\n").replace(/\n=$/, "")
+    
+    // 後半からフラグを抽出（次のセクションやテーブル開始記号の手前まで）
+    const flagsPart = parts[1].split("Addressing")[0].split("---")[0].trim()
+    
+    if (flagsPart !== "-" && flagsPart !== "") {
+      // "N,Z,C" などを分割してオブジェクト化
+      flagsPart.split(",").forEach(f => {
+        const flag = f.trim()
+        if (flag) {
+          affectedFlags[flag] = "Undocumented"
+        }
+      })
     }
+  } else {
+    // Status flagsがない場合はテーブル開始点までをdescriptionとする
+    const tableMarker = "------------"
+    const tableStartIdx = rawContent.indexOf(tableMarker)
+    description = tableStartIdx !== -1 
+      ? rawContent.substring(0, tableStartIdx).trim().replace(/\. /g, ".\n")
+      : rawContent.trim()
   }
 
   // --- 命令テーブルの抽出 ---
@@ -106,8 +121,9 @@ const processSection = (opLine, l, defs, keyMap) => {
 
     return {
       name,
-      title: name, // nameとtitleを同一にする
-      description, // 抽出した説明文を格納
+      title: name,
+      description,
+      affectedFlags, // 解析したフラグを格納
       undocumented: true,
       opcode: `0x${code}`,
       bytes: parseInt(bytes),

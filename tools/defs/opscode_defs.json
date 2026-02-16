@@ -2251,6 +2251,11 @@
     "name": "ANC",
     "title": "ANC",
     "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x0B",
     "bytes": 2,
@@ -2262,6 +2267,11 @@
     "name": "ANC",
     "title": "ANC",
     "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x2B",
     "bytes": 2,
@@ -2273,6 +2283,10 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x87",
     "bytes": 2,
@@ -2284,6 +2298,10 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x97",
     "bytes": 2,
@@ -2295,6 +2313,10 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x83",
     "bytes": 2,
@@ -2306,6 +2328,10 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x8F",
     "bytes": 3,
@@ -2317,6 +2343,12 @@
     "name": "ARR",
     "title": "ARR",
     "description": "AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V.\nIf both bits are 0: clear C and V.\nIf only bit 5 is 1: set V, clear C.\nIf only bit 6 is 1: set C and V.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x6B",
     "bytes": 2,
@@ -2328,6 +2360,11 @@
     "name": "ASR",
     "title": "ASR",
     "description": "AND byte with accumulator, then shift right one bit in accumu-lator.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x4B",
     "bytes": 2,
@@ -2339,6 +2376,10 @@
     "name": "LXA",
     "title": "LXA",
     "description": "AND byte with accumulator, then transfer accumulator to X register.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xAB",
     "bytes": 2,
@@ -2350,6 +2391,7 @@
     "name": "SHA",
     "title": "SHA",
     "description": "AND X register with accumulator then AND result with 7 and store in memory.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9F",
     "bytes": 3,
@@ -2361,6 +2403,7 @@
     "name": "SHA",
     "title": "SHA",
     "description": "AND X register with accumulator then AND result with 7 and store in memory.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x93",
     "bytes": 2,
@@ -2372,6 +2415,11 @@
     "name": "SBX",
     "title": "SBX",
     "description": "AND X register with accumulator and store result in X regis-ter, then subtract byte from X register (without borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xCB",
     "bytes": 2,
@@ -2383,6 +2431,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xC7",
     "bytes": 2,
@@ -2394,6 +2445,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xD7",
     "bytes": 2,
@@ -2405,6 +2459,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xCF",
     "bytes": 3,
@@ -2416,6 +2473,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xDF",
     "bytes": 3,
@@ -2427,6 +2487,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xDB",
     "bytes": 3,
@@ -2438,6 +2501,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xC3",
     "bytes": 2,
@@ -2449,6 +2515,9 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "affectedFlags": {
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xD3",
     "bytes": 2,
@@ -2460,6 +2529,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x04",
     "bytes": 2,
@@ -2471,6 +2541,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x14",
     "bytes": 2,
@@ -2482,6 +2553,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x34",
     "bytes": 2,
@@ -2493,6 +2565,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x44",
     "bytes": 2,
@@ -2504,6 +2577,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x54",
     "bytes": 2,
@@ -2515,6 +2589,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x64",
     "bytes": 2,
@@ -2526,6 +2601,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x74",
     "bytes": 2,
@@ -2537,6 +2613,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x80",
     "bytes": 2,
@@ -2548,6 +2625,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x82",
     "bytes": 2,
@@ -2559,6 +2637,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x89",
     "bytes": 2,
@@ -2570,6 +2649,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xC2",
     "bytes": 2,
@@ -2581,6 +2661,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xD4",
     "bytes": 2,
@@ -2592,6 +2673,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xE2",
     "bytes": 2,
@@ -2603,6 +2685,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xF4",
     "bytes": 2,
@@ -2614,6 +2697,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xE7",
     "bytes": 2,
@@ -2625,6 +2714,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xF7",
     "bytes": 2,
@@ -2636,6 +2731,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xEF",
     "bytes": 3,
@@ -2647,6 +2748,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xFF",
     "bytes": 3,
@@ -2658,6 +2765,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xFB",
     "bytes": 3,
@@ -2669,6 +2782,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xE3",
     "bytes": 2,
@@ -2680,6 +2799,12 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xF3",
     "bytes": 2,
@@ -2691,6 +2816,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x02",
     "bytes": 1,
@@ -2702,6 +2828,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x12",
     "bytes": 1,
@@ -2713,6 +2840,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x22",
     "bytes": 1,
@@ -2724,6 +2852,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x32",
     "bytes": 1,
@@ -2735,6 +2864,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x42",
     "bytes": 1,
@@ -2746,6 +2876,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x52",
     "bytes": 1,
@@ -2757,6 +2888,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x62",
     "bytes": 1,
@@ -2768,6 +2900,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x72",
     "bytes": 1,
@@ -2779,6 +2912,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x92",
     "bytes": 1,
@@ -2790,6 +2924,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xB2",
     "bytes": 1,
@@ -2801,6 +2936,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xD2",
     "bytes": 1,
@@ -2812,6 +2948,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xF2",
     "bytes": 1,
@@ -2823,6 +2960,10 @@
     "name": "LAE",
     "title": "LAE",
     "description": "AND memory with stack pointer, transfer result to accu-mulator, X register and stack pointer.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xBB",
     "bytes": 3,
@@ -2834,6 +2975,10 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xA7",
     "bytes": 2,
@@ -2845,6 +2990,10 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xB7",
     "bytes": 2,
@@ -2856,6 +3005,10 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xAF",
     "bytes": 3,
@@ -2867,6 +3020,10 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xBF",
     "bytes": 3,
@@ -2878,6 +3035,10 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xA3",
     "bytes": 2,
@@ -2889,6 +3050,10 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xB3",
     "bytes": 2,
@@ -2900,6 +3065,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x1A",
     "bytes": 1,
@@ -2911,6 +3077,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x3A",
     "bytes": 1,
@@ -2922,6 +3089,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x5A",
     "bytes": 1,
@@ -2933,6 +3101,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x7A",
     "bytes": 1,
@@ -2944,6 +3113,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xDA",
     "bytes": 1,
@@ -2955,6 +3125,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xFA",
     "bytes": 1,
@@ -2966,6 +3137,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x27",
     "bytes": 2,
@@ -2977,6 +3153,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x37",
     "bytes": 2,
@@ -2988,6 +3169,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x2F",
     "bytes": 3,
@@ -2999,6 +3185,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x3F",
     "bytes": 3,
@@ -3010,6 +3201,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x3B",
     "bytes": 3,
@@ -3021,6 +3217,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x23",
     "bytes": 2,
@@ -3032,6 +3233,11 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x33",
     "bytes": 2,
@@ -3043,6 +3249,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x67",
     "bytes": 2,
@@ -3054,6 +3266,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x77",
     "bytes": 2,
@@ -3065,6 +3283,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x6F",
     "bytes": 3,
@@ -3076,6 +3300,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x7F",
     "bytes": 3,
@@ -3087,6 +3317,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x7B",
     "bytes": 3,
@@ -3098,6 +3334,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x63",
     "bytes": 2,
@@ -3109,6 +3351,12 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x73",
     "bytes": 2,
@@ -3120,6 +3368,12 @@
     "name": "SBC",
     "title": "SBC",
     "description": "The same as the legal opcode $E9 (SBC #byte)",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "V": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0xEB",
     "bytes": 2,
@@ -3131,6 +3385,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x07",
     "bytes": 2,
@@ -3142,6 +3401,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x17",
     "bytes": 2,
@@ -3153,6 +3417,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x0F",
     "bytes": 3,
@@ -3164,6 +3433,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x1F",
     "bytes": 3,
@@ -3175,6 +3449,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x1B",
     "bytes": 3,
@@ -3186,6 +3465,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x03",
     "bytes": 2,
@@ -3197,6 +3481,11 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x13",
     "bytes": 2,
@@ -3208,6 +3497,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x47",
     "bytes": 2,
@@ -3219,6 +3513,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x57",
     "bytes": 2,
@@ -3230,6 +3529,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x4F",
     "bytes": 3,
@@ -3241,6 +3545,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x5F",
     "bytes": 3,
@@ -3252,6 +3561,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x5B",
     "bytes": 3,
@@ -3263,6 +3577,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x43",
     "bytes": 2,
@@ -3274,6 +3593,11 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "affectedFlags": {
+      "N": "Undocumented",
+      "Z": "Undocumented",
+      "C": "Undocumented"
+    },
     "undocumented": true,
     "opcode": "0x53",
     "bytes": 2,
@@ -3285,6 +3609,7 @@
     "name": "SHX",
     "title": "SHX",
     "description": "AND X register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D X AND HIGH(arg) + 1",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9E",
     "bytes": 3,
@@ -3296,6 +3621,7 @@
     "name": "SHY",
     "title": "SHY",
     "description": "AND Y register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D Y AND HIGH(arg) + 1",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9C",
     "bytes": 3,
@@ -3307,6 +3633,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x0C",
     "bytes": 3,
@@ -3318,6 +3645,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x1C",
     "bytes": 3,
@@ -3329,6 +3657,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x3C",
     "bytes": 3,
@@ -3340,6 +3669,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x5C",
     "bytes": 3,
@@ -3351,6 +3681,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x7C",
     "bytes": 3,
@@ -3362,6 +3693,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xDC",
     "bytes": 3,
@@ -3373,6 +3705,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xFC",
     "bytes": 3,
@@ -3383,7 +3716,8 @@
   {
     "name": "ANE",
     "title": "ANE",
-    "description": "Exact operation unknown. Read the referenced documents for more information and observations.  Addressing  |Mnemonics  |Opc|Sz | n",
+    "description": "Exact operation unknown.\nRead the referenced documents for more information and observations.\nAddressing  |Mnemonics  |Opc|Sz | n",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x8B",
     "bytes": 2,
@@ -3395,6 +3729,7 @@
     "name": "SHS",
     "title": "SHS",
     "description": "AND X register with accumulator and store result in stack pointer, then AND stack pointer with the high byte of the target address of the argument + 1.\nStore result in memory.\nS =3D X AND A, M =3D S AND HIGH(arg) + 1",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9B",
     "bytes": 3,
