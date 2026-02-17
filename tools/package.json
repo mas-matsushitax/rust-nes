@@ -4,6 +4,7 @@
   "description": "",
   "type": "module",
   "scripts": {
+    "gen": "node generate_code.js",
     "def": "node create_opscode_defs.js"
   },
   "author": "",

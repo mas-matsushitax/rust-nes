@@ -29,9 +29,6 @@ impl CPU {
     fn get_operand_address(&mut self, mode: &AddressingMode) -> u16 {
         let addr = self.program_counter;
         match mode {
-            AddressingMode::Implied => {
-                panic!("mode {:?} should not be called.", mode);
-            }
             AddressingMode::Immediate => addr,
             AddressingMode::ZeroPage => self.mem_read(addr) as u16,
             AddressingMode::ZeroPage_X => {
@@ -61,6 +58,18 @@ impl CPU {
                 let base = self.mem_read(addr);
                 let ptr = (base as u8).wrapping_add(self.register_y);
                 self.mem_read_u16(ptr as u16)
+            }
+            AddressingMode::Accumulator => {
+                todo!();
+            }
+            AddressingMode::Relative => {
+                todo!();
+            }
+            AddressingMode::Indirect => {
+                todo!();
+            }
+            AddressingMode::Implied => {
+                panic!("mode {:?} should not be called.", mode);
             }
             AddressingMode::NoneAddressing => {
                 panic!("mode {:?} should not be called.", mode);
