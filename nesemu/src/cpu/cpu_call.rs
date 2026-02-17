@@ -969,7 +969,6 @@ impl CPU {
                 self.program_counter += 2;
             }
 
-            _ => todo!(),
         }
     }
 }

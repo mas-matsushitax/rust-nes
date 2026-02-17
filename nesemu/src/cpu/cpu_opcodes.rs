@@ -1,26 +1,1400 @@
+#![allow(unused_variables)]
+
 use crate::enums::AddressingMode;
 
 use super::CPU;
 
 impl CPU {
+    /// # ADC - Add with Carry
+    ///
+    /// A,Z,C,N = A+M+C
+    /// This instruction adds the contents of a memory location to the accumulator together with the carry bit.
+    /// If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set if overflow in bit 7
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Overflow Flag**: Set if sign bit is incorrect
+    /// - **Negative Flag**: Set if bit 7 set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x69 | 2 | 2 | Immediate | None |
+    /// | 0x65 | 2 | 3 | ZeroPage | None |
+    /// | 0x75 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x6D | 3 | 4 | Absolute | None |
+    /// | 0x7D | 3 | 4 | Absolute_X | Page |
+    /// | 0x79 | 3 | 4 | Absolute_Y | Page |
+    /// | 0x61 | 2 | 6 | Indirect_X | None |
+    /// | 0x71 | 2 | 5 | Indirect_Y | Page |
+    pub fn adc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # AND - Logical AND
+    ///
+    /// A,Z,N = A&M
+    /// A logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x29 | 2 | 2 | Immediate | None |
+    /// | 0x25 | 2 | 3 | ZeroPage | None |
+    /// | 0x35 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x2D | 3 | 4 | Absolute | None |
+    /// | 0x3D | 3 | 4 | Absolute_X | Page |
+    /// | 0x39 | 3 | 4 | Absolute_Y | Page |
+    /// | 0x21 | 2 | 6 | Indirect_X | None |
+    /// | 0x31 | 2 | 5 | Indirect_Y | Page |
+    pub fn and(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ASL - Arithmetic Shift Left
+    ///
+    /// A,Z,C,N = M*2 or M,Z,C,N = M*2
+    /// This operation shifts all the bits of the accumulator or memory contents one bit left.
+    /// Bit 0 is set to 0 and bit 7 is placed in the carry flag.
+    /// The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set to contents of old bit 7
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x0A | 1 | 2 | Accumulator | None |
+    /// | 0x06 | 2 | 5 | ZeroPage | None |
+    /// | 0x16 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x0E | 3 | 6 | Absolute | None |
+    /// | 0x1E | 3 | 7 | Absolute_X | None |
+    pub fn asl(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BCC - Branch if Carry Clear
+    ///
+    /// If the carry flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x90 | 2 | 2 | Relative | Branch |
+    pub fn bcc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BCS - Branch if Carry Set
+    ///
+    /// If the carry flag is set then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xB0 | 2 | 2 | Relative | Branch |
+    pub fn bcs(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BEQ - Branch if Equal
+    ///
+    /// If the zero flag is set then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xF0 | 2 | 2 | Relative | Branch |
+    pub fn beq(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BIT - Bit Test
+    ///
+    /// A & M, N = M7, V = M6
+    /// This instructions is used to test if one or more bits are set in a target memory location.
+    /// The mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.
+    /// Bits 7 and 6 of the value from memory are copied into the N and V flags.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if the result if the AND is zero
+    /// - **Overflow Flag**: Set to bit 6 of the memory value
+    /// - **Negative Flag**: Set to bit 7 of the memory value
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x24 | 2 | 3 | ZeroPage | None |
+    /// | 0x2C | 3 | 4 | Absolute | None |
+    pub fn bit(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BMI - Branch if Minus
+    ///
+    /// If the negative flag is set then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x30 | 2 | 2 | Relative | Branch |
+    pub fn bmi(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BNE - Branch if Not Equal
+    ///
+    /// If the zero flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xD0 | 2 | 2 | Relative | Branch |
+    pub fn bne(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BPL - Branch if Positive
+    ///
+    /// If the negative flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x10 | 2 | 2 | Relative | Branch |
+    pub fn bpl(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BRK - Force Interrupt
+    ///
+    /// The BRK instruction forces the generation of an interrupt request.
+    /// The program counter and processor status are pushed on the stack then the IRQ interrupt vector at $FFFE/F is loaded into the PC and the break flag in the status set to one.
+    ///
+    /// ## Affected Flags
+    /// - **Break Command**: Set to 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x00 | 1 | 7 | Implied | None |
+    pub fn brk(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BVC - Branch if Overflow Clear
+    ///
+    /// If the overflow flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x50 | 2 | 2 | Relative | Branch |
+    pub fn bvc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # BVS - Branch if Overflow Set
+    ///
+    /// If the overflow flag is set then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x70 | 2 | 2 | Relative | Branch |
+    pub fn bvs(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CLC - Clear Carry Flag
+    ///
+    /// C = 0
+    /// Set the carry flag to zero.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set to 0
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x18 | 1 | 2 | Implied | None |
+    pub fn clc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CLD - Clear Decimal Mode
+    ///
+    /// D = 0
+    /// Sets the decimal mode flag to zero.
+    ///
+    /// ## Affected Flags
+    /// - **Decimal Mode Flag**: Set to 0
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xD8 | 1 | 2 | Implied | None |
+    pub fn cld(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CLI - Clear Interrupt Disable
+    ///
+    /// I = 0
+    /// Clears the interrupt disable flag allowing normal interrupt requests to be serviced.
+    ///
+    /// ## Affected Flags
+    /// - **Interrupt Disable**: Set to 0
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x58 | 1 | 2 | Implied | None |
+    pub fn cli(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CLV - Clear Overflow Flag
+    ///
+    /// V = 0
+    /// Clears the overflow flag.
+    ///
+    /// ## Affected Flags
+    /// - **Overflow Flag**: Set to 0
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xB8 | 1 | 2 | Implied | None |
+    pub fn clv(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CMP - Compare
+    ///
+    /// Z,C,N = A-M
+    /// This instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set if A >= M
+    /// - **Zero Flag**: Set if A = M
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xC9 | 2 | 2 | Immediate | None |
+    /// | 0xC5 | 2 | 3 | ZeroPage | None |
+    /// | 0xD5 | 2 | 4 | ZeroPage_X | None |
+    /// | 0xCD | 3 | 4 | Absolute | None |
+    /// | 0xDD | 3 | 4 | Absolute_X | Page |
+    /// | 0xD9 | 3 | 4 | Absolute_Y | Page |
+    /// | 0xC1 | 2 | 6 | Indirect_X | None |
+    /// | 0xD1 | 2 | 5 | Indirect_Y | Page |
+    pub fn cmp(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CPX - Compare X Register
+    ///
+    /// Z,C,N = X-M
+    /// This instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set if X >= M
+    /// - **Zero Flag**: Set if X = M
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xE0 | 2 | 2 | Immediate | None |
+    /// | 0xE4 | 2 | 3 | ZeroPage | None |
+    /// | 0xEC | 3 | 4 | Absolute | None |
+    pub fn cpx(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # CPY - Compare Y Register
+    ///
+    /// Z,C,N = Y-M
+    /// This instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set if Y >= M
+    /// - **Zero Flag**: Set if Y = M
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xC0 | 2 | 2 | Immediate | None |
+    /// | 0xC4 | 2 | 3 | ZeroPage | None |
+    /// | 0xCC | 3 | 4 | Absolute | None |
+    pub fn cpy(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # DEC - Decrement Memory
+    ///
+    /// M,Z,N = M-1
+    /// Subtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xC6 | 2 | 5 | ZeroPage | None |
+    /// | 0xD6 | 2 | 6 | ZeroPage_X | None |
+    /// | 0xCE | 3 | 6 | Absolute | None |
+    /// | 0xDE | 3 | 7 | Absolute_X | None |
+    pub fn dec(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # DEX - Decrement X Register
+    ///
+    /// X,Z,N = X-1
+    /// Subtracts one from the X register setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if X is zero
+    /// - **Negative Flag**: Set if bit 7 of X is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xCA | 1 | 2 | Implied | None |
+    pub fn dex(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # DEY - Decrement Y Register
+    ///
+    /// Y,Z,N = Y-1
+    /// Subtracts one from the Y register setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if Y is zero
+    /// - **Negative Flag**: Set if bit 7 of Y is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x88 | 1 | 2 | Implied | None |
+    pub fn dey(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # EOR - Exclusive OR
+    ///
+    /// A,Z,N = A^M
+    /// An exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x49 | 2 | 2 | Immediate | None |
+    /// | 0x45 | 2 | 3 | ZeroPage | None |
+    /// | 0x55 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x4D | 3 | 4 | Absolute | None |
+    /// | 0x5D | 3 | 4 | Absolute_X | Page |
+    /// | 0x59 | 3 | 4 | Absolute_Y | Page |
+    /// | 0x41 | 2 | 6 | Indirect_X | None |
+    /// | 0x51 | 2 | 5 | Indirect_Y | Page |
+    pub fn eor(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # INC - Increment Memory
+    ///
+    /// M,Z,N = M+1
+    /// Adds one to the value held at a specified memory location setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xE6 | 2 | 5 | ZeroPage | None |
+    /// | 0xF6 | 2 | 6 | ZeroPage_X | None |
+    /// | 0xEE | 3 | 6 | Absolute | None |
+    /// | 0xFE | 3 | 7 | Absolute_X | None |
+    pub fn inc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # INX - Increment X Register
+    ///
+    /// X,Z,N = X+1
+    /// Adds one to the X register setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if X is zero
+    /// - **Negative Flag**: Set if bit 7 of X is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xE8 | 1 | 2 | Implied | None |
+    pub fn inx(&mut self, mode: &AddressingMode) {
+        self.register_x += 1;
+        self.update_zero_and_negative_flags(self.register_x);
+    }
+
+    /// # INY - Increment Y Register
+    ///
+    /// Y,Z,N = Y+1
+    /// Adds one to the Y register setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if Y is zero
+    /// - **Negative Flag**: Set if bit 7 of Y is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xC8 | 1 | 2 | Implied | None |
+    pub fn iny(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # JMP - Jump
+    ///
+    /// Sets the program counter to the address specified by the operand.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x4C | 3 | 3 | Absolute | None |
+    /// | 0x6C | 3 | 5 | Indirect | None |
+    pub fn jmp(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # JSR - Jump to Subroutine
+    ///
+    /// The JSR instruction pushes the address (minus one) of the return point on to the stack and then sets the program counter to the target memory address.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x20 | 3 | 6 | Absolute | None |
+    pub fn jsr(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # LDA - Load Accumulator
+    ///
+    /// A,Z,N = M
+    /// Loads a byte of memory into the accumulator setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of A is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xA9 | 2 | 2 | Immediate | None |
+    /// | 0xA5 | 2 | 3 | ZeroPage | None |
+    /// | 0xB5 | 2 | 4 | ZeroPage_X | None |
+    /// | 0xAD | 3 | 4 | Absolute | None |
+    /// | 0xBD | 3 | 4 | Absolute_X | Page |
+    /// | 0xB9 | 3 | 4 | Absolute_Y | Page |
+    /// | 0xA1 | 2 | 6 | Indirect_X | None |
+    /// | 0xB1 | 2 | 5 | Indirect_Y | Page |
     pub fn lda(&mut self, mode: &AddressingMode) {
         let addr = self.get_operand_address(mode);
         self.register_a = self.mem_read(addr);
         self.update_zero_and_negative_flags(self.register_a);
     }
 
+    /// # LDX - Load X Register
+    ///
+    /// X,Z,N = M
+    /// Loads a byte of memory into the X register setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if X = 0
+    /// - **Negative Flag**: Set if bit 7 of X is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xA2 | 2 | 2 | Immediate | None |
+    /// | 0xA6 | 2 | 3 | ZeroPage | None |
+    /// | 0xB6 | 2 | 4 | ZeroPage_Y | None |
+    /// | 0xAE | 3 | 4 | Absolute | None |
+    /// | 0xBE | 3 | 4 | Absolute_Y | Page |
+    pub fn ldx(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # LDY - Load Y Register
+    ///
+    /// Y,Z,N = M
+    /// Loads a byte of memory into the Y register setting the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if Y = 0
+    /// - **Negative Flag**: Set if bit 7 of Y is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xA0 | 2 | 2 | Immediate | None |
+    /// | 0xA4 | 2 | 3 | ZeroPage | None |
+    /// | 0xB4 | 2 | 4 | ZeroPage_X | None |
+    /// | 0xAC | 3 | 4 | Absolute | None |
+    /// | 0xBC | 3 | 4 | Absolute_X | Page |
+    pub fn ldy(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # LSR - Logical Shift Right
+    ///
+    /// A,C,Z,N = A/2 or M,C,Z,N = M/2
+    /// Each of the bits in A or M is shift one place to the right.
+    /// The bit that was in bit 0 is shifted into the carry flag.
+    /// Bit 7 is set to zero.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set to contents of old bit 0
+    /// - **Zero Flag**: Set if result = 0
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x4A | 1 | 2 | Accumulator | None |
+    /// | 0x46 | 2 | 5 | ZeroPage | None |
+    /// | 0x56 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x4E | 3 | 6 | Absolute | None |
+    /// | 0x5E | 3 | 7 | Absolute_X | None |
+    pub fn lsr(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # NOP - No Operation
+    ///
+    /// The NOP instruction causes no changes to the processor other than the normal incrementing of the program counter to the next instruction.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xEA | 1 | 2 | Implied | None |
+    /// | 0x04 | 2 | 3 | ZeroPage | None |
+    /// | 0x14 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x34 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x44 | 2 | 3 | ZeroPage | None |
+    /// | 0x54 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x64 | 2 | 3 | ZeroPage | None |
+    /// | 0x74 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x80 | 2 | 2 | Immediate | None |
+    /// | 0x82 | 2 | 2 | Immediate | None |
+    /// | 0x89 | 2 | 2 | Immediate | None |
+    /// | 0xC2 | 2 | 2 | Immediate | None |
+    /// | 0xD4 | 2 | 4 | ZeroPage_X | None |
+    /// | 0xE2 | 2 | 2 | Immediate | None |
+    /// | 0xF4 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x1A | 1 | 2 | Implied | None |
+    /// | 0x3A | 1 | 2 | Implied | None |
+    /// | 0x5A | 1 | 2 | Implied | None |
+    /// | 0x7A | 1 | 2 | Implied | None |
+    /// | 0xDA | 1 | 2 | Implied | None |
+    /// | 0xFA | 1 | 2 | Implied | None |
+    /// | 0x0C | 3 | 4 | Absolute | None |
+    /// | 0x1C | 3 | 4 | Absolute_X | Page |
+    /// | 0x3C | 3 | 4 | Absolute_X | Page |
+    /// | 0x5C | 3 | 4 | Absolute_X | Page |
+    /// | 0x7C | 3 | 4 | Absolute_X | Page |
+    /// | 0xDC | 3 | 4 | Absolute_X | Page |
+    /// | 0xFC | 3 | 4 | Absolute_X | Page |
+    pub fn nop(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ORA - Logical Inclusive OR
+    ///
+    /// A,Z,N = A|M
+    /// An inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x09 | 2 | 2 | Immediate | None |
+    /// | 0x05 | 2 | 3 | ZeroPage | None |
+    /// | 0x15 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x0D | 3 | 4 | Absolute | None |
+    /// | 0x1D | 3 | 4 | Absolute_X | Page |
+    /// | 0x19 | 3 | 4 | Absolute_Y | Page |
+    /// | 0x01 | 2 | 6 | Indirect_X | None |
+    /// | 0x11 | 2 | 5 | Indirect_Y | Page |
+    pub fn ora(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # PHA - Push Accumulator
+    ///
+    /// Pushes a copy of the accumulator on to the stack.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x48 | 1 | 3 | Implied | None |
+    pub fn pha(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # PHP - Push Processor Status
+    ///
+    /// Pushes a copy of the status flags on to the stack.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x08 | 1 | 3 | Implied | None |
+    pub fn php(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # PLA - Pull Accumulator
+    ///
+    /// Pulls an 8 bit value from the stack and into the accumulator.
+    /// The zero and negative flags are set as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of A is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x68 | 1 | 4 | Implied | None |
+    pub fn pla(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # PLP - Pull Processor Status
+    ///
+    /// Pulls an 8 bit value from the stack and into the processor flags.
+    /// The flags will take on new states as determined by the value pulled.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set from stack
+    /// - **Zero Flag**: Set from stack
+    /// - **Interrupt Disable**: Set from stack
+    /// - **Decimal Mode Flag**: Set from stack
+    /// - **Break Command**: Set from stack
+    /// - **Overflow Flag**: Set from stack
+    /// - **Negative Flag**: Set from stack
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x28 | 1 | 4 | Implied | None |
+    pub fn plp(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ROL - Rotate Left
+    ///
+    /// Move each of the bits in either A or M one place to the left.
+    /// Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set to contents of old bit 7
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x2A | 1 | 2 | Accumulator | None |
+    /// | 0x26 | 2 | 5 | ZeroPage | None |
+    /// | 0x36 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x2E | 3 | 6 | Absolute | None |
+    /// | 0x3E | 3 | 7 | Absolute_X | None |
+    pub fn rol(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ROR - Rotate Right
+    ///
+    /// Move each of the bits in either A or M one place to the right.
+    /// Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set to contents of old bit 0
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of the result is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x6A | 1 | 2 | Accumulator | None |
+    /// | 0x66 | 2 | 5 | ZeroPage | None |
+    /// | 0x76 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x6E | 3 | 6 | Absolute | None |
+    /// | 0x7E | 3 | 7 | Absolute_X | None |
+    pub fn ror(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # RTI - Return from Interrupt
+    ///
+    /// The RTI instruction is used at the end of an interrupt processing routine.
+    /// It pulls the processor flags from the stack followed by the program counter.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set from stack
+    /// - **Zero Flag**: Set from stack
+    /// - **Interrupt Disable**: Set from stack
+    /// - **Decimal Mode Flag**: Set from stack
+    /// - **Break Command**: Set from stack
+    /// - **Overflow Flag**: Set from stack
+    /// - **Negative Flag**: Set from stack
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x40 | 1 | 6 | Implied | None |
+    pub fn rti(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # RTS - Return from Subroutine
+    ///
+    /// The RTS instruction is used at the end of a subroutine to return to the calling routine.
+    /// It pulls the program counter (minus one) from the stack.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x60 | 1 | 6 | Implied | None |
+    pub fn rts(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SBC - Subtract with Carry
+    ///
+    /// A,Z,C,N = A-M-(1-C)
+    /// This instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.
+    /// If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Clear if overflow in bit 7
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Overflow Flag**: Set if sign bit is incorrect
+    /// - **Negative Flag**: Set if bit 7 set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xE9 | 2 | 2 | Immediate | None |
+    /// | 0xE5 | 2 | 3 | ZeroPage | None |
+    /// | 0xF5 | 2 | 4 | ZeroPage_X | None |
+    /// | 0xED | 3 | 4 | Absolute | None |
+    /// | 0xFD | 3 | 4 | Absolute_X | Page |
+    /// | 0xF9 | 3 | 4 | Absolute_Y | Page |
+    /// | 0xE1 | 2 | 6 | Indirect_X | None |
+    /// | 0xF1 | 2 | 5 | Indirect_Y | Page |
+    /// | 0xEB | 2 | 2 | Immediate | None |
+    pub fn sbc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SEC - Set Carry Flag
+    ///
+    /// C = 1
+    /// Set the carry flag to one.
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Set to 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x38 | 1 | 2 | Implied | None |
+    pub fn sec(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SED - Set Decimal Flag
+    ///
+    /// D = 1
+    /// Set the decimal mode flag to one.
+    ///
+    /// ## Affected Flags
+    /// - **Decimal Mode Flag**: Set to 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xF8 | 1 | 2 | Implied | None |
+    pub fn sed(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SEI - Set Interrupt Disable
+    ///
+    /// I = 1
+    /// Set the interrupt disable flag to one.
+    ///
+    /// ## Affected Flags
+    /// - **Interrupt Disable**: Set to 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x78 | 1 | 2 | Implied | None |
+    pub fn sei(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # STA - Store Accumulator
+    ///
+    /// M = A
+    /// Stores the contents of the accumulator into memory.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x85 | 2 | 3 | ZeroPage | None |
+    /// | 0x95 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x8D | 3 | 4 | Absolute | None |
+    /// | 0x9D | 3 | 5 | Absolute_X | None |
+    /// | 0x99 | 3 | 5 | Absolute_Y | None |
+    /// | 0x81 | 2 | 6 | Indirect_X | None |
+    /// | 0x91 | 2 | 6 | Indirect_Y | None |
     pub fn sta(&mut self, mode: &AddressingMode) {
         let addr = self.get_operand_address(mode);
         self.mem_write(addr, self.register_a);
     }
 
-    pub fn tax(&mut self, _mode: &AddressingMode) {
+    /// # STX - Store X Register
+    ///
+    /// M = X
+    /// Stores the contents of the X register into memory.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x86 | 2 | 3 | ZeroPage | None |
+    /// | 0x96 | 2 | 4 | ZeroPage_Y | None |
+    /// | 0x8E | 3 | 4 | Absolute | None |
+    pub fn stx(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # STY - Store Y Register
+    ///
+    /// M = Y
+    /// Stores the contents of the Y register into memory.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x84 | 2 | 3 | ZeroPage | None |
+    /// | 0x94 | 2 | 4 | ZeroPage_X | None |
+    /// | 0x8C | 3 | 4 | Absolute | None |
+    pub fn sty(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # TAX - Transfer Accumulator to X
+    ///
+    /// X = A
+    /// Copies the current contents of the accumulator into the X register and sets the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if X = 0
+    /// - **Negative Flag**: Set if bit 7 of X is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xAA | 1 | 2 | Implied | None |
+    pub fn tax(&mut self, mode: &AddressingMode) {
         self.register_x = self.register_a;
         self.update_zero_and_negative_flags(self.register_x);
     }
 
-    pub fn inx(&mut self, _mode: &AddressingMode) {
-        self.register_x += 1;
-        self.update_zero_and_negative_flags(self.register_x);
+    /// # TAY - Transfer Accumulator to Y
+    ///
+    /// Y = A
+    /// Copies the current contents of the accumulator into the Y register and sets the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if Y = 0
+    /// - **Negative Flag**: Set if bit 7 of Y is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xA8 | 1 | 2 | Implied | None |
+    pub fn tay(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # TSX - Transfer Stack Pointer to X
+    ///
+    /// X = S
+    /// Copies the current contents of the stack register into the X register and sets the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if X = 0
+    /// - **Negative Flag**: Set if bit 7 of X is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xBA | 1 | 2 | Implied | None |
+    pub fn tsx(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # TXA - Transfer X to Accumulator
+    ///
+    /// A = X
+    /// Copies the current contents of the X register into the accumulator and sets the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of A is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x8A | 1 | 2 | Implied | None |
+    pub fn txa(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # TXS - Transfer X to Stack Pointer
+    ///
+    /// S = X
+    /// Copies the current contents of the X register into the stack register.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x9A | 1 | 2 | Implied | None |
+    pub fn txs(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # TYA - Transfer Y to Accumulator
+    ///
+    /// A = Y
+    /// Copies the current contents of the Y register into the accumulator and sets the zero and negative flags as appropriate.
+    ///
+    /// ## Affected Flags
+    /// - **Zero Flag**: Set if A = 0
+    /// - **Negative Flag**: Set if bit 7 of A is set
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x98 | 1 | 2 | Implied | None |
+    pub fn tya(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ANC
+    ///
+    /// AND byte with accumulator.
+    /// If result is negative then carry is set.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x0B | 2 | 2 | Immediate | None |
+    /// | 0x2B | 2 | 2 | Immediate | None |
+    pub fn anc(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SAX
+    ///
+    /// AND X register with accumulator and store result in memory.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x87 | 2 | 3 | ZeroPage | None |
+    /// | 0x97 | 2 | 4 | ZeroPage_Y | None |
+    /// | 0x83 | 2 | 6 | Indirect_X | None |
+    /// | 0x8F | 3 | 4 | Absolute | None |
+    pub fn sax(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ARR
+    ///
+    /// AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V.
+    /// If both bits are 0: clear C and V.
+    /// If only bit 5 is 1: set V, clear C.
+    /// If only bit 6 is 1: set C and V.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Overflow Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x6B | 2 | 2 | Immediate | None |
+    pub fn arr(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ASR
+    ///
+    /// AND byte with accumulator, then shift right one bit in accumu-lator.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x4B | 2 | 2 | Immediate | None |
+    pub fn asr(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # LXA
+    ///
+    /// AND byte with accumulator, then transfer accumulator to X register.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xAB | 2 | 2 | Immediate | None |
+    pub fn lxa(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SHA
+    ///
+    /// AND X register with accumulator then AND result with 7 and store in memory.
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x9F | 3 | 5 | Absolute_Y | None |
+    /// | 0x93 | 2 | 6 | Indirect_Y | None |
+    pub fn sha(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SBX
+    ///
+    /// AND X register with accumulator and store result in X regis-ter, then subtract byte from X register (without borrow).
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xCB | 2 | 2 | Immediate | None |
+    pub fn sbx(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # DCP
+    ///
+    /// Subtract 1 from memory (without borrow).
+    ///
+    /// ## Affected Flags
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xC7 | 2 | 5 | ZeroPage | None |
+    /// | 0xD7 | 2 | 6 | ZeroPage_X | None |
+    /// | 0xCF | 3 | 6 | Absolute | None |
+    /// | 0xDF | 3 | 7 | Absolute_X | None |
+    /// | 0xDB | 3 | 7 | Absolute_Y | None |
+    /// | 0xC3 | 2 | 8 | Indirect_X | None |
+    /// | 0xD3 | 2 | 8 | Indirect_Y | None |
+    pub fn dcp(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ISB
+    ///
+    /// Increase memory by one, then subtract memory from accu-mulator (with borrow).
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Overflow Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xE7 | 2 | 5 | ZeroPage | None |
+    /// | 0xF7 | 2 | 6 | ZeroPage_X | None |
+    /// | 0xEF | 3 | 6 | Absolute | None |
+    /// | 0xFF | 3 | 7 | Absolute_X | None |
+    /// | 0xFB | 3 | 7 | Absolute_Y | None |
+    /// | 0xE3 | 2 | 8 | Indirect_X | None |
+    /// | 0xF3 | 2 | 8 | Indirect_Y | None |
+    pub fn isb(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # JAM
+    ///
+    /// Stop program counter (processor lock up).
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x02 | 1 | 0 | Implied | None |
+    /// | 0x12 | 1 | 0 | Implied | None |
+    /// | 0x22 | 1 | 0 | Implied | None |
+    /// | 0x32 | 1 | 0 | Implied | None |
+    /// | 0x42 | 1 | 0 | Implied | None |
+    /// | 0x52 | 1 | 0 | Implied | None |
+    /// | 0x62 | 1 | 0 | Implied | None |
+    /// | 0x72 | 1 | 0 | Implied | None |
+    /// | 0x92 | 1 | 0 | Implied | None |
+    /// | 0xB2 | 1 | 0 | Implied | None |
+    /// | 0xD2 | 1 | 0 | Implied | None |
+    /// | 0xF2 | 1 | 0 | Implied | None |
+    pub fn jam(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # LAE
+    ///
+    /// AND memory with stack pointer, transfer result to accu-mulator, X register and stack pointer.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xBB | 3 | 4 | Absolute_Y | Page |
+    pub fn lae(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # LAX
+    ///
+    /// Load accumulator and X register with memory.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0xA7 | 2 | 3 | ZeroPage | None |
+    /// | 0xB7 | 2 | 4 | ZeroPage_Y | None |
+    /// | 0xAF | 3 | 4 | Absolute | None |
+    /// | 0xBF | 3 | 4 | Absolute_Y | Page |
+    /// | 0xA3 | 2 | 6 | Indirect_X | None |
+    /// | 0xB3 | 2 | 5 | Indirect_Y | Page |
+    pub fn lax(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # RLA
+    ///
+    /// Rotate one bit left in memory, then AND accumulator with memory.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x27 | 2 | 5 | ZeroPage | None |
+    /// | 0x37 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x2F | 3 | 6 | Absolute | None |
+    /// | 0x3F | 3 | 7 | Absolute_X | None |
+    /// | 0x3B | 3 | 7 | Absolute_Y | None |
+    /// | 0x23 | 2 | 8 | Indirect_X | None |
+    /// | 0x33 | 2 | 8 | Indirect_Y | None |
+    pub fn rla(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # RRA
+    ///
+    /// Rotate one bit right in memory, then add memory to accumulator (with carry).
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Overflow Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x67 | 2 | 5 | ZeroPage | None |
+    /// | 0x77 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x6F | 3 | 6 | Absolute | None |
+    /// | 0x7F | 3 | 7 | Absolute_X | None |
+    /// | 0x7B | 3 | 7 | Absolute_Y | None |
+    /// | 0x63 | 2 | 8 | Indirect_X | None |
+    /// | 0x73 | 2 | 8 | Indirect_Y | None |
+    pub fn rra(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SLO
+    ///
+    /// Shift left one bit in memory, then OR accumulator with memory.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x07 | 2 | 5 | ZeroPage | None |
+    /// | 0x17 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x0F | 3 | 6 | Absolute | None |
+    /// | 0x1F | 3 | 7 | Absolute_X | None |
+    /// | 0x1B | 3 | 7 | Absolute_Y | None |
+    /// | 0x03 | 2 | 8 | Indirect_X | None |
+    /// | 0x13 | 2 | 8 | Indirect_Y | None |
+    pub fn slo(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SRE
+    ///
+    /// Shift right one bit in memory, then EOR accumulator with memory.
+    ///
+    /// ## Affected Flags
+    /// - **Negative Flag**: Undocumented
+    /// - **Zero Flag**: Undocumented
+    /// - **Carry Flag**: Undocumented
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x47 | 2 | 5 | ZeroPage | None |
+    /// | 0x57 | 2 | 6 | ZeroPage_X | None |
+    /// | 0x4F | 3 | 6 | Absolute | None |
+    /// | 0x5F | 3 | 7 | Absolute_X | None |
+    /// | 0x5B | 3 | 7 | Absolute_Y | None |
+    /// | 0x43 | 2 | 8 | Indirect_X | None |
+    /// | 0x53 | 2 | 8 | Indirect_Y | None |
+    pub fn sre(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SHX
+    ///
+    /// AND X register with the high byte of the target address of the argument + 1.
+    /// Store the result in memory.
+    /// M =3D X AND HIGH(arg) + 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x9E | 3 | 5 | Absolute_Y | None |
+    pub fn shx(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SHY
+    ///
+    /// AND Y register with the high byte of the target address of the argument + 1.
+    /// Store the result in memory.
+    /// M =3D Y AND HIGH(arg) + 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x9C | 3 | 5 | Absolute_X | None |
+    pub fn shy(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # ANE
+    ///
+    /// Exact operation unknown.
+    /// Read the referenced documents for more information and observations.
+    /// Addressing  |Mnemonics  |Opc|Sz | n
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x8B | 2 | 2 | Immediate | None |
+    pub fn ane(&mut self, mode: &AddressingMode) {
+        todo!();
+    }
+
+    /// # SHS
+    ///
+    /// AND X register with accumulator and store result in stack pointer, then AND stack pointer with the high byte of the target address of the argument + 1.
+    /// Store result in memory.
+    /// S =3D X AND A, M =3D S AND HIGH(arg) + 1
+    ///
+    /// ## Instruction Information
+    /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
+    /// | --- | --- | --- | --- | --- |
+    /// | 0x9B | 3 | 5 | Absolute_Y | None |
+    pub fn shs(&mut self, mode: &AddressingMode) {
+        todo!();
     }
 }
