@@ -4,6 +4,7 @@ use crate::enums::AddressingMode;
 
 mod cpu_opcodes;
 mod cpu_call;
+mod cpu_flags;
 
 pub struct CPU {
     pub register_a: u8,
@@ -125,20 +126,6 @@ impl CPU {
             }
             
             self.call(opcode);
-        }
-    }
-
-    fn update_zero_and_negative_flags(&mut self, result: u8) {
-        if result == 0 {
-            self.status = self.status | 0b0000_0010;
-        } else {
-            self.status = self.status & 0b1111_1101;
-        }
-
-        if result & 0b1000_0000 != 0 {
-            self.status = self.status | 0b1000_0000;
-        } else {
-            self.status = self.status & 0b0111_1111;
         }
     }
 }
