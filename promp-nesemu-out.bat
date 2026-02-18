@@ -1,0 +1,1 @@
+promp out ./nesemu/src/*.rs ./nesemu/src/cpu/*.rs

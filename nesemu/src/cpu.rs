@@ -1,10 +1,9 @@
 #![allow(dead_code)]
 
-use crate::enums::AddressingMode;
-
 mod cpu_opcodes;
 mod cpu_call;
 mod cpu_flags;
+mod cpu_addressing_modes;
 
 pub struct CPU {
     pub register_a: u8,
@@ -24,57 +23,6 @@ impl CPU {
             status: 0,
             program_counter: 0,
             memory: [0; 0xFFFF],
-        }
-    }
-
-    fn get_operand_address(&mut self, mode: &AddressingMode) -> u16 {
-        let addr = self.program_counter;
-        match mode {
-            AddressingMode::Immediate => addr,
-            AddressingMode::ZeroPage => self.mem_read(addr) as u16,
-            AddressingMode::ZeroPage_X => {
-                let pos = self.mem_read(addr);
-                pos.wrapping_add(self.register_x) as u16
-            }
-            AddressingMode::ZeroPage_Y => {
-                let pos = self.mem_read(addr);
-                pos.wrapping_add(self.register_y) as u16
-            }
-            AddressingMode::Absolute => self.mem_read_u16(addr),
-            AddressingMode::Absolute_X => {
-                let base = self.mem_read_u16(self.program_counter);
-                base.wrapping_add(self.register_x as u16)
-            }
-            AddressingMode::Absolute_Y => {
-                let base = self.mem_read_u16(self.program_counter);
-                base.wrapping_add(self.register_y as u16)
-            }
-            AddressingMode::Indirect_X => {
-                let base = self.mem_read(addr);
-                let ptr = (base as u8).wrapping_add(self.register_x);
-                self.mem_read_u16(ptr as u16)
-
-            }
-            AddressingMode::Indirect_Y => {
-                let base = self.mem_read(addr);
-                let ptr = (base as u8).wrapping_add(self.register_y);
-                self.mem_read_u16(ptr as u16)
-            }
-            AddressingMode::Accumulator => {
-                todo!();
-            }
-            AddressingMode::Relative => {
-                todo!();
-            }
-            AddressingMode::Indirect => {
-                todo!();
-            }
-            AddressingMode::Implied => {
-                panic!("mode {:?} should not be called.", mode);
-            }
-            AddressingMode::NoneAddressing => {
-                panic!("mode {:?} should not be called.", mode);
-            }
         }
     }
 

@@ -16,7 +16,6 @@ pub enum AddressingMode {
     Relative,
     Indirect,
     Implied,
-    NoneAddressing,
 }
 
 #[derive(Debug)]
