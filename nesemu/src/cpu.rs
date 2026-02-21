@@ -1,5 +1,7 @@
 #![allow(dead_code)]
 
+use crate::cpu::cpu_flags::FLAG_BREAK;
+
 mod cpu_opcodes;
 mod cpu_call;
 mod cpu_flags;
@@ -69,11 +71,13 @@ impl CPU {
             let opcode = self.mem_read(self.program_counter);
             self.program_counter += 1;
 
-            if opcode == 0x00 {
-                return
-            }
-            
             self.call(opcode);
+
+            // CPU開発時の仮のコード
+            // BRK(0x00)により、FLAG_BREAKがセットされていれば終了する
+            if self.is_set(FLAG_BREAK) {
+                break
+            }
         }
     }
 }

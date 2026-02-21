@@ -61,7 +61,7 @@ impl CPU {
     }
 
     /// 指定したフラグがセットされているか確認する
-    pub fn get_flag(&self, flag: u8) -> bool {
+    pub fn is_set(&self, flag: u8) -> bool {
         (self.status & flag) != 0
     }
 

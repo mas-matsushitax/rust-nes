@@ -1,6 +1,6 @@
 #![allow(unused_variables)]
 
-use crate::enums::AddressingMode;
+use crate::{cpu::cpu_flags::FLAG_BREAK, enums::AddressingMode};
 
 use super::CPU;
 
@@ -186,7 +186,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x00 | 1 | 7 | Implied | None |
     pub fn brk(&mut self, mode: &AddressingMode) {
-        todo!();
+        self.set_flag(FLAG_BREAK);
     }
 
     /// # BVC - Branch if Overflow Clear
