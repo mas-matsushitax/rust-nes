@@ -1,7 +1,6 @@
 #![allow(unused_variables)]
 
-use crate::enums::AddressingMode;
-use crate::enums::CpuFlag;
+use crate::enums::{AddressingMode, CpuFlag};
 
 use super::CPU;
 
