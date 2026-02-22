@@ -12,7 +12,7 @@ Priority rule:
 
 | Priority | Function (`cpu_opcodes.rs`) | AddressingMode in GAME_CODE | Reachable Count | First PC | Status |
 | --- | --- | --- | ---: | --- | --- |
-| P0 | `jsr` | Absolute | 13 | `0x600` | todo |
+| P0 | `jsr` | Absolute | 13 | `0x600` | implemented |
 | P0 | `rts` | Implied | 21 | `0x60C` | todo |
 | P0 | `lda` | Immediate, ZeroPage, ZeroPage_X | 32 | `0x60D` | implemented |
 | P0 | `sta` | Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 20 | `0x60F` | implemented |

@@ -590,7 +590,18 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x20 | 3 | 6 | Absolute | None |
     pub fn jsr(&mut self, mode: &AddressingMode) {
-        todo!("jsr");
+        let target = self.get_operand_address(mode);
+
+        // JSR の「-1」は 6502 仕様の表現で、戻り時に PC を +1 する RTS と対になっている。
+        // 現在の実装では opcode fetch 後の PC を使うため、この時点の self.program_counter は
+        // 「オペランド先頭」を指す。3バイト命令 JSR の次命令は (PC + 2) なので、
+        // スタックには (PC + 1) を積むと「次命令アドレス - 1」になり仕様と一致する。
+        let return_addr = self.program_counter.wrapping_add(1);
+        self.stack_push_u16(return_addr);
+
+        // このプロジェクトでは cpu_call.rs が 3バイト命令分として実行後に PC を +2 する。
+        // その加算と合成して最終的に target に着地させるため、ここでは一旦 (target - 2) を置く。
+        self.program_counter = target.wrapping_sub(2);
     }
 
     /// # LDA - Load Accumulator
