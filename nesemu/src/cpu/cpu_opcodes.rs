@@ -33,7 +33,7 @@ impl CPU {
     /// | 0x61 | 2 | 6 | Indirect_X | None |
     /// | 0x71 | 2 | 5 | Indirect_Y | Page |
     pub fn adc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("adc");
     }
 
     /// # AND - Logical AND
@@ -60,7 +60,7 @@ impl CPU {
     /// | 0x21 | 2 | 6 | Indirect_X | None |
     /// | 0x31 | 2 | 5 | Indirect_Y | Page |
     pub fn and(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("and");
     }
 
     /// # ASL - Arithmetic Shift Left
@@ -89,7 +89,7 @@ impl CPU {
     /// | 0x0E | 3 | 6 | Absolute | None |
     /// | 0x1E | 3 | 7 | Absolute_X | None |
     pub fn asl(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("asl");
     }
 
     /// # BCC - Branch if Carry Clear
@@ -104,7 +104,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x90 | 2 | 2 | Relative | Branch |
     pub fn bcc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bcc");
     }
 
     /// # BCS - Branch if Carry Set
@@ -119,7 +119,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xB0 | 2 | 2 | Relative | Branch |
     pub fn bcs(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bcs");
     }
 
     /// # BEQ - Branch if Equal
@@ -134,7 +134,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xF0 | 2 | 2 | Relative | Branch |
     pub fn beq(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("beq");
     }
 
     /// # BIT - Bit Test
@@ -160,7 +160,7 @@ impl CPU {
     /// | 0x24 | 2 | 3 | ZeroPage | None |
     /// | 0x2C | 3 | 4 | Absolute | None |
     pub fn bit(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bit");
     }
 
     /// # BMI - Branch if Minus
@@ -175,7 +175,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x30 | 2 | 2 | Relative | Branch |
     pub fn bmi(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bmi");
     }
 
     /// # BNE - Branch if Not Equal
@@ -190,7 +190,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xD0 | 2 | 2 | Relative | Branch |
     pub fn bne(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bne");
     }
 
     /// # BPL - Branch if Positive
@@ -205,7 +205,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x10 | 2 | 2 | Relative | Branch |
     pub fn bpl(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bpl");
     }
 
     /// # BRK - Force Interrupt
@@ -240,7 +240,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x50 | 2 | 2 | Relative | Branch |
     pub fn bvc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bvc");
     }
 
     /// # BVS - Branch if Overflow Set
@@ -255,7 +255,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x70 | 2 | 2 | Relative | Branch |
     pub fn bvs(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("bvs");
     }
 
     /// # CLC - Clear Carry Flag
@@ -274,7 +274,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x18 | 1 | 2 | Implied | None |
     pub fn clc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("clc");
     }
 
     /// # CLD - Clear Decimal Mode
@@ -293,7 +293,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xD8 | 1 | 2 | Implied | None |
     pub fn cld(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("cld");
     }
 
     /// # CLI - Clear Interrupt Disable
@@ -312,7 +312,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x58 | 1 | 2 | Implied | None |
     pub fn cli(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("cli");
     }
 
     /// # CLV - Clear Overflow Flag
@@ -331,7 +331,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xB8 | 1 | 2 | Implied | None |
     pub fn clv(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("clv");
     }
 
     /// # CMP - Compare
@@ -359,7 +359,7 @@ impl CPU {
     /// | 0xC1 | 2 | 6 | Indirect_X | None |
     /// | 0xD1 | 2 | 5 | Indirect_Y | Page |
     pub fn cmp(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("cmp");
     }
 
     /// # CPX - Compare X Register
@@ -382,7 +382,7 @@ impl CPU {
     /// | 0xE4 | 2 | 3 | ZeroPage | None |
     /// | 0xEC | 3 | 4 | Absolute | None |
     pub fn cpx(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("cpx");
     }
 
     /// # CPY - Compare Y Register
@@ -405,7 +405,7 @@ impl CPU {
     /// | 0xC4 | 2 | 3 | ZeroPage | None |
     /// | 0xCC | 3 | 4 | Absolute | None |
     pub fn cpy(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("cpy");
     }
 
     /// # DEC - Decrement Memory
@@ -428,7 +428,7 @@ impl CPU {
     /// | 0xCE | 3 | 6 | Absolute | None |
     /// | 0xDE | 3 | 7 | Absolute_X | None |
     pub fn dec(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("dec");
     }
 
     /// # DEX - Decrement X Register
@@ -448,7 +448,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xCA | 1 | 2 | Implied | None |
     pub fn dex(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("dex");
     }
 
     /// # DEY - Decrement Y Register
@@ -468,7 +468,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x88 | 1 | 2 | Implied | None |
     pub fn dey(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("dey");
     }
 
     /// # EOR - Exclusive OR
@@ -495,7 +495,7 @@ impl CPU {
     /// | 0x41 | 2 | 6 | Indirect_X | None |
     /// | 0x51 | 2 | 5 | Indirect_Y | Page |
     pub fn eor(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("eor");
     }
 
     /// # INC - Increment Memory
@@ -518,7 +518,7 @@ impl CPU {
     /// | 0xEE | 3 | 6 | Absolute | None |
     /// | 0xFE | 3 | 7 | Absolute_X | None |
     pub fn inc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("inc");
     }
 
     /// # INX - Increment X Register
@@ -559,7 +559,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xC8 | 1 | 2 | Implied | None |
     pub fn iny(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("iny");
     }
 
     /// # JMP - Jump
@@ -575,7 +575,7 @@ impl CPU {
     /// | 0x4C | 3 | 3 | Absolute | None |
     /// | 0x6C | 3 | 5 | Indirect | None |
     pub fn jmp(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("jmp");
     }
 
     /// # JSR - Jump to Subroutine
@@ -590,7 +590,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x20 | 3 | 6 | Absolute | None |
     pub fn jsr(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("jsr");
     }
 
     /// # LDA - Load Accumulator
@@ -643,7 +643,7 @@ impl CPU {
     /// | 0xAE | 3 | 4 | Absolute | None |
     /// | 0xBE | 3 | 4 | Absolute_Y | Page |
     pub fn ldx(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("ldx");
     }
 
     /// # LDY - Load Y Register
@@ -667,7 +667,7 @@ impl CPU {
     /// | 0xAC | 3 | 4 | Absolute | None |
     /// | 0xBC | 3 | 4 | Absolute_X | Page |
     pub fn ldy(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("ldy");
     }
 
     /// # LSR - Logical Shift Right
@@ -696,7 +696,7 @@ impl CPU {
     /// | 0x4E | 3 | 6 | Absolute | None |
     /// | 0x5E | 3 | 7 | Absolute_X | None |
     pub fn lsr(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("lsr");
     }
 
     /// # NOP - No Operation
@@ -738,7 +738,7 @@ impl CPU {
     /// | 0xDC | 3 | 4 | Absolute_X | Page |
     /// | 0xFC | 3 | 4 | Absolute_X | Page |
     pub fn nop(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("nop");
     }
 
     /// # ORA - Logical Inclusive OR
@@ -765,7 +765,7 @@ impl CPU {
     /// | 0x01 | 2 | 6 | Indirect_X | None |
     /// | 0x11 | 2 | 5 | Indirect_Y | Page |
     pub fn ora(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("ora");
     }
 
     /// # PHA - Push Accumulator
@@ -780,7 +780,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x48 | 1 | 3 | Implied | None |
     pub fn pha(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("pha");
     }
 
     /// # PHP - Push Processor Status
@@ -795,7 +795,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x08 | 1 | 3 | Implied | None |
     pub fn php(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("php");
     }
 
     /// # PLA - Pull Accumulator
@@ -816,7 +816,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x68 | 1 | 4 | Implied | None |
     pub fn pla(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("pla");
     }
 
     /// # PLP - Pull Processor Status
@@ -842,7 +842,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x28 | 1 | 4 | Implied | None |
     pub fn plp(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("plp");
     }
 
     /// # ROL - Rotate Left
@@ -868,7 +868,7 @@ impl CPU {
     /// | 0x2E | 3 | 6 | Absolute | None |
     /// | 0x3E | 3 | 7 | Absolute_X | None |
     pub fn rol(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("rol");
     }
 
     /// # ROR - Rotate Right
@@ -894,7 +894,7 @@ impl CPU {
     /// | 0x6E | 3 | 6 | Absolute | None |
     /// | 0x7E | 3 | 7 | Absolute_X | None |
     pub fn ror(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("ror");
     }
 
     /// # RTI - Return from Interrupt
@@ -920,7 +920,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x40 | 1 | 6 | Implied | None |
     pub fn rti(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("rti");
     }
 
     /// # RTS - Return from Subroutine
@@ -937,7 +937,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x60 | 1 | 6 | Implied | None |
     pub fn rts(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("rts");
     }
 
     /// # SBC - Subtract with Carry
@@ -969,7 +969,7 @@ impl CPU {
     /// | 0xF1 | 2 | 5 | Indirect_Y | Page |
     /// | 0xEB | 2 | 2 | Immediate | None |
     pub fn sbc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sbc");
     }
 
     /// # SEC - Set Carry Flag
@@ -988,7 +988,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x38 | 1 | 2 | Implied | None |
     pub fn sec(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sec");
     }
 
     /// # SED - Set Decimal Flag
@@ -1007,7 +1007,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xF8 | 1 | 2 | Implied | None |
     pub fn sed(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sed");
     }
 
     /// # SEI - Set Interrupt Disable
@@ -1026,7 +1026,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x78 | 1 | 2 | Implied | None |
     pub fn sei(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sei");
     }
 
     /// # STA - Store Accumulator
@@ -1067,7 +1067,7 @@ impl CPU {
     /// | 0x96 | 2 | 4 | ZeroPage_Y | None |
     /// | 0x8E | 3 | 4 | Absolute | None |
     pub fn stx(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("stx");
     }
 
     /// # STY - Store Y Register
@@ -1085,7 +1085,7 @@ impl CPU {
     /// | 0x94 | 2 | 4 | ZeroPage_X | None |
     /// | 0x8C | 3 | 4 | Absolute | None |
     pub fn sty(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sty");
     }
 
     /// # TAX - Transfer Accumulator to X
@@ -1126,7 +1126,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xA8 | 1 | 2 | Implied | None |
     pub fn tay(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("tay");
     }
 
     /// # TSX - Transfer Stack Pointer to X
@@ -1146,7 +1146,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xBA | 1 | 2 | Implied | None |
     pub fn tsx(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("tsx");
     }
 
     /// # TXA - Transfer X to Accumulator
@@ -1166,7 +1166,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x8A | 1 | 2 | Implied | None |
     pub fn txa(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("txa");
     }
 
     /// # TXS - Transfer X to Stack Pointer
@@ -1182,7 +1182,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x9A | 1 | 2 | Implied | None |
     pub fn txs(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("txs");
     }
 
     /// # TYA - Transfer Y to Accumulator
@@ -1202,7 +1202,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x98 | 1 | 2 | Implied | None |
     pub fn tya(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("tya");
     }
 
     /// # ANC
@@ -1225,7 +1225,7 @@ impl CPU {
     /// | 0x0B | 2 | 2 | Immediate | None |
     /// | 0x2B | 2 | 2 | Immediate | None |
     pub fn anc(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("anc");
     }
 
     /// # SAX
@@ -1247,7 +1247,7 @@ impl CPU {
     /// | 0x83 | 2 | 6 | Indirect_X | None |
     /// | 0x8F | 3 | 4 | Absolute | None |
     pub fn sax(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sax");
     }
 
     /// # ARR
@@ -1274,7 +1274,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x6B | 2 | 2 | Immediate | None |
     pub fn arr(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("arr");
     }
 
     /// # ASR
@@ -1294,7 +1294,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x4B | 2 | 2 | Immediate | None |
     pub fn asr(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("asr");
     }
 
     /// # LXA
@@ -1313,7 +1313,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xAB | 2 | 2 | Immediate | None |
     pub fn lxa(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("lxa");
     }
 
     /// # SHA
@@ -1329,7 +1329,7 @@ impl CPU {
     /// | 0x9F | 3 | 5 | Absolute_Y | None |
     /// | 0x93 | 2 | 6 | Indirect_Y | None |
     pub fn sha(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sha");
     }
 
     /// # SBX
@@ -1349,7 +1349,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xCB | 2 | 2 | Immediate | None |
     pub fn sbx(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sbx");
     }
 
     /// # DCP
@@ -1373,7 +1373,7 @@ impl CPU {
     /// | 0xC3 | 2 | 8 | Indirect_X | None |
     /// | 0xD3 | 2 | 8 | Indirect_Y | None |
     pub fn dcp(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("dcp");
     }
 
     /// # ISB
@@ -1400,7 +1400,7 @@ impl CPU {
     /// | 0xE3 | 2 | 8 | Indirect_X | None |
     /// | 0xF3 | 2 | 8 | Indirect_Y | None |
     pub fn isb(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("isb");
     }
 
     /// # JAM
@@ -1426,7 +1426,7 @@ impl CPU {
     /// | 0xD2 | 1 | 0 | Implied | None |
     /// | 0xF2 | 1 | 0 | Implied | None |
     pub fn jam(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("jam");
     }
 
     /// # LAE
@@ -1445,7 +1445,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xBB | 3 | 4 | Absolute_Y | Page |
     pub fn lae(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("lae");
     }
 
     /// # LAX
@@ -1469,7 +1469,7 @@ impl CPU {
     /// | 0xA3 | 2 | 6 | Indirect_X | None |
     /// | 0xB3 | 2 | 5 | Indirect_Y | Page |
     pub fn lax(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("lax");
     }
 
     /// # RLA
@@ -1495,7 +1495,7 @@ impl CPU {
     /// | 0x23 | 2 | 8 | Indirect_X | None |
     /// | 0x33 | 2 | 8 | Indirect_Y | None |
     pub fn rla(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("rla");
     }
 
     /// # RRA
@@ -1522,7 +1522,7 @@ impl CPU {
     /// | 0x63 | 2 | 8 | Indirect_X | None |
     /// | 0x73 | 2 | 8 | Indirect_Y | None |
     pub fn rra(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("rra");
     }
 
     /// # SLO
@@ -1548,7 +1548,7 @@ impl CPU {
     /// | 0x03 | 2 | 8 | Indirect_X | None |
     /// | 0x13 | 2 | 8 | Indirect_Y | None |
     pub fn slo(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("slo");
     }
 
     /// # SRE
@@ -1574,7 +1574,7 @@ impl CPU {
     /// | 0x43 | 2 | 8 | Indirect_X | None |
     /// | 0x53 | 2 | 8 | Indirect_Y | None |
     pub fn sre(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("sre");
     }
 
     /// # SHX
@@ -1593,7 +1593,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x9E | 3 | 5 | Absolute_Y | None |
     pub fn shx(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("shx");
     }
 
     /// # SHY
@@ -1612,7 +1612,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x9C | 3 | 5 | Absolute_X | None |
     pub fn shy(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("shy");
     }
 
     /// # ANE
@@ -1631,7 +1631,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x8B | 2 | 2 | Immediate | None |
     pub fn ane(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("ane");
     }
 
     /// # SHS
@@ -1650,6 +1650,6 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x9B | 3 | 5 | Absolute_Y | None |
     pub fn shs(&mut self, mode: &AddressingMode) {
-        todo!();
+        todo!("shs");
     }
 }

@@ -67,6 +67,11 @@ const flagNames = {
 }
 
 const _mergeCpuOpcodeBodies = (newContent, backupContent) => {
+  const isTodoBody = (bodyText) => {
+    const trimmed = bodyText.trim()
+    return /^todo!\(\s*(?:"[^"]*")?\s*\);\s*$/.test(trimmed)
+  }
+
   const extractBodies = (content) => {
     const lines = content.split(/\r?\n/)
     const bodies = new Map()
@@ -100,8 +105,7 @@ const _mergeCpuOpcodeBodies = (newContent, backupContent) => {
       braceCount += countBraces(line)
       if (braceCount === 0) {
         const bodyText = bodyLines.join("\n")
-        const trimmedBody = bodyText.trim()
-        if (trimmedBody !== "todo!();") {
+        if (!isTodoBody(bodyText)) {
           bodies.set(currentName, bodyText)
         }
         inFunc = false
@@ -259,7 +263,7 @@ const generateCpuOpcodes = async () => {
       functionsCode += affectedFlagsDoc
       functionsCode += tableDoc
       functionsCode += `    pub fn ${methodName}(&mut self, mode: &AddressingMode) {\n`
-      functionsCode += `        todo!();\n`
+      functionsCode += `        todo!("${methodName}");\n`
       functionsCode += `    }\n\n`
     }
 
