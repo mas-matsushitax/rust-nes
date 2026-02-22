@@ -14,6 +14,7 @@ mod integration;
 mod jsr;
 mod lda;
 mod ldx;
+mod ldy;
 mod rts;
 mod stack_pointer;
 mod tax;

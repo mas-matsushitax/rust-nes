@@ -37,7 +37,7 @@ Priority rule:
 | P1 | `dec` | ZeroPage | 2 | `0x6E6` | todo |
 | P2 | `clc` | Implied | 2 | `0x632` | implemented |
 | P2 | `txa` | Implied | 1 | `0x6C6` | todo |
-| P2 | `ldy` | Immediate | 1 | `0x719` | todo |
+| P2 | `ldy` | Immediate | 1 | `0x719` | implemented |
 | P2 | `nop` | Implied | 2 | `0x72F` | todo |
 
 ## Suggested Implementation Order

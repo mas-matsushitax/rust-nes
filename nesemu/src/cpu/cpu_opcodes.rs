@@ -732,7 +732,9 @@ impl CPU {
     /// | 0xAC | 3 | 4 | Absolute | None |
     /// | 0xBC | 3 | 4 | Absolute_X | Page |
     pub fn ldy(&mut self, mode: &AddressingMode) {
-        todo!("ldy");
+        let addr = self.get_operand_address(mode);
+        self.register_y = self.mem_read(addr);
+        self.update_zero_and_negative_flags(self.register_y);
     }
 
     /// # LSR - Logical Shift Right
