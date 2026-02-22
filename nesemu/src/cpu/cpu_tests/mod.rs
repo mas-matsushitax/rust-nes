@@ -13,6 +13,7 @@ mod inx;
 mod integration;
 mod jsr;
 mod lda;
+mod ldx;
 mod rts;
 mod stack_pointer;
 mod tax;

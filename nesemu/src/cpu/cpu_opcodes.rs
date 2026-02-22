@@ -706,7 +706,9 @@ impl CPU {
     /// | 0xAE | 3 | 4 | Absolute | None |
     /// | 0xBE | 3 | 4 | Absolute_Y | Page |
     pub fn ldx(&mut self, mode: &AddressingMode) {
-        todo!("ldx");
+        let addr = self.get_operand_address(mode);
+        self.register_x = self.mem_read(addr);
+        self.update_zero_and_negative_flags(self.register_x);
     }
 
     /// # LDY - Load Y Register
