@@ -1,4 +1,5 @@
 mod and_opcode;
+mod clc;
 mod helpers;
 mod inx;
 mod integration;

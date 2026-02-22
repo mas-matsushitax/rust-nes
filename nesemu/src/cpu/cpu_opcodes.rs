@@ -276,7 +276,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x18 | 1 | 2 | Implied | None |
     pub fn clc(&mut self, mode: &AddressingMode) {
-        todo!("clc");
+        self.clear_flag(CpuFlag::Carry);
     }
 
     /// # CLD - Clear Decimal Mode
