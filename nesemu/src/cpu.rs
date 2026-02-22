@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-use crate::cpu::cpu_flags::FLAG_BREAK;
+use crate::enums::CpuFlag;
 
 mod cpu_opcodes;
 mod cpu_call;
@@ -74,8 +74,8 @@ impl CPU {
             self.call(opcode);
 
             // CPU開発時の仮のコード
-            // BRK(0x00)により、FLAG_BREAKがセットされていれば終了する
-            if self.is_set(FLAG_BREAK) {
+            // BRK(0x00)により、Breakフラグがセットされていれば終了する
+            if self.is_set(CpuFlag::Break) {
                 break
             }
         }

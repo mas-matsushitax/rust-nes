@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile, writeFile, rename, unlink, access } from 'node:fs/promises'
 import path from 'node:path'
 import url from 'node:url'
 
@@ -66,14 +66,142 @@ const flagNames = {
   "N": "Negative Flag"
 }
 
+const _mergeCpuOpcodeBodies = (newContent, backupContent) => {
+  const extractBodies = (content) => {
+    const lines = content.split(/\r?\n/)
+    const bodies = new Map()
+
+    let inFunc = false
+    let currentName = ""
+    let braceCount = 0
+    let bodyLines = []
+
+    const countBraces = (line) => {
+      let count = 0
+      for (const ch of line) {
+        if (ch === "{") count += 1
+        if (ch === "}") count -= 1
+      }
+      return count
+    }
+
+    for (const line of lines) {
+      if (!inFunc) {
+        const match = line.match(/^\s*pub fn\s+([a-zA-Z0-9_]+)\s*\(/)
+        if (match) {
+          inFunc = true
+          currentName = match[1]
+          braceCount = countBraces(line)
+          bodyLines = []
+        }
+        continue
+      }
+
+      braceCount += countBraces(line)
+      if (braceCount === 0) {
+        const bodyText = bodyLines.join("\n")
+        const trimmedBody = bodyText.trim()
+        if (trimmedBody !== "todo!();") {
+          bodies.set(currentName, bodyText)
+        }
+        inFunc = false
+        currentName = ""
+        bodyLines = []
+        continue
+      }
+
+      bodyLines.push(line)
+    }
+
+    return bodies
+  }
+
+  const replaceBodies = (content, bodies) => {
+    const lines = content.split(/\r?\n/)
+    const output = []
+
+    let inFunc = false
+    let currentName = ""
+    let braceCount = 0
+    let bodyLines = []
+
+    const countBraces = (line) => {
+      let count = 0
+      for (const ch of line) {
+        if (ch === "{") count += 1
+        if (ch === "}") count -= 1
+      }
+      return count
+    }
+
+    const pushBody = (bodyText) => {
+      if (bodyText.length === 0) return
+      const bodyLines = bodyText.split(/\r?\n/)
+      output.push(...bodyLines)
+    }
+
+    for (const line of lines) {
+      if (!inFunc) {
+        const match = line.match(/^\s*pub fn\s+([a-zA-Z0-9_]+)\s*\(/)
+        if (match) {
+          inFunc = true
+          currentName = match[1]
+          braceCount = countBraces(line)
+          bodyLines = []
+          output.push(line)
+          continue
+        }
+        output.push(line)
+        continue
+      }
+
+      braceCount += countBraces(line)
+      if (braceCount === 0) {
+        if (bodies.has(currentName)) {
+          pushBody(bodies.get(currentName))
+        } else {
+          output.push(...bodyLines)
+        }
+        output.push(line)
+        inFunc = false
+        currentName = ""
+        bodyLines = []
+        continue
+      }
+
+      bodyLines.push(line)
+    }
+
+    return output.join("\n")
+  }
+
+  const bodies = extractBodies(backupContent)
+  return replaceBodies(newContent, bodies)
+}
+
 const generateCpuOpcodes = async () => {
   const __dirname = url.fileURLToPath(new URL('.', import.meta.url))
   const inputPath = path.join(__dirname, "defs", "opscode_defs.json")
   const outputPath = path.join(__dirname, "..", "nesemu", "src", "cpu", "cpu_opcodes.rs")
+  const backupPath = path.join(__dirname, "..", "nesemu", "src", "cpu", "cpu_opcodes_bak.rs")
 
   try {
     const rawData = await readFile(inputPath, "utf-8")
     const defs = JSON.parse(rawData)
+
+    let hasBackup = false
+    try {
+      await access(outputPath)
+      try {
+        await unlink(backupPath)
+      } catch (error) {
+        if (error.code !== "ENOENT") throw error
+      }
+      await rename(outputPath, backupPath)
+      hasBackup = true
+    } catch (error) {
+      if (error.code !== "ENOENT") throw error
+    }
 
     // 1. 命令名（name）でグループ化
     const groupedOps = defs.reduce((acc, op) => {
@@ -123,7 +251,7 @@ const generateCpuOpcodes = async () => {
 
     const template = `#![allow(unused_variables)]
 
-use crate::enums::AddressingMode;
+use crate::enums::{AddressingMode, CpuFlag};
 
 use super::CPU;
 
@@ -133,6 +261,23 @@ ${functionsCode.trimEnd()}
 `
 
     await writeFile(outputPath, template, "utf-8")
+
+    if (hasBackup) {
+      try {
+        const [newContent, backupContent] = await Promise.all([
+          readFile(outputPath, "utf-8"),
+          readFile(backupPath, "utf-8")
+        ])
+        const merged = _mergeCpuOpcodeBodies(newContent, backupContent)
+        if (merged !== newContent) {
+          await writeFile(outputPath, merged, "utf-8")
+        }
+        await unlink(backupPath)
+      } catch (error) {
+        console.error("Error merging opcode bodies:", error)
+      }
+    }
+
     console.log(`Successfully generated: ${outputPath}`)
   } catch (error) {
     console.error("Error generating Rust file:", error)
