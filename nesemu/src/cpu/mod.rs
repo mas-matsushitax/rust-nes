@@ -82,6 +82,6 @@ impl CPU {
     }
 }
 
-// テスト時だけ cpu/cpu_tests.rs をモジュールとして読み込む
+// テスト時だけ cpu/cpu_tests/mod.rs をモジュールとして読み込む
 #[cfg(test)]
 mod cpu_tests; 
