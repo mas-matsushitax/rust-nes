@@ -1,4 +1,5 @@
 use super::CPU;
+use crate::enums::CpuFlag;
 
 const INIT_LOAD_ADDR: u16 = 0x8000;
 
@@ -8,18 +9,18 @@ fn test_0xa9_lda_immediate_load_data() {
     cpu.load(INIT_LOAD_ADDR, vec![0xa9, 0x05, 0x00]);
     cpu.run();
     assert_eq!(cpu.register_a, 0x05);
-    assert!(cpu.status & 0b0000_0010 == 0b00);
-    assert!(cpu.status & 0b1000_0000 == 0);
+    assert!(!cpu.is_set(CpuFlag::Zero));
+    assert!(!cpu.is_set(CpuFlag::Negative));
     cpu.load(INIT_LOAD_ADDR, vec![0xa9, 0x00, 0x00]);
     cpu.run();
     assert_eq!(cpu.register_a, 0x00);
-    assert!(cpu.status & 0b0000_0010 == 0b10);
-    assert!(cpu.status & 0b1000_0000 == 0);
+    assert!(cpu.is_set(CpuFlag::Zero));
+    assert!(!cpu.is_set(CpuFlag::Negative));
     cpu.load(INIT_LOAD_ADDR, vec![0xa9, 0xF0, 0x00]);
     cpu.run();
     assert_eq!(cpu.register_a, 0xF0);
-    assert!(cpu.status & 0b0000_0010 == 0b00);
-    assert!(cpu.status & 0b1000_0000 == 0b1000_0000);
+    assert!(!cpu.is_set(CpuFlag::Zero));
+    assert!(cpu.is_set(CpuFlag::Negative));
 }
 
 #[test]
@@ -32,8 +33,8 @@ fn test_0xaa_tax_move_a_to_x() {
     cpu.load(INIT_LOAD_ADDR, vec![0xaa, 0x00]);
     cpu.run();
     assert_eq!(cpu.register_x, 10);
-    assert!(cpu.status & 0b0000_0010 == 0b00);
-    assert!(cpu.status & 0b1000_0000 == 0);
+    assert!(!cpu.is_set(CpuFlag::Zero));
+    assert!(!cpu.is_set(CpuFlag::Negative));
 }
 
 #[test]
@@ -42,8 +43,8 @@ fn test_0xe8_inx_increment_x() {
     cpu.load(INIT_LOAD_ADDR, vec![0xe8, 0x00]);
     cpu.run();
     assert_eq!(cpu.register_x, 1);
-    assert!(cpu.status & 0b0000_0010 == 0b00);
-    assert!(cpu.status & 0b1000_0000 == 0);
+    assert!(!cpu.is_set(CpuFlag::Zero));
+    assert!(!cpu.is_set(CpuFlag::Negative));
 }
 
 #[test]
