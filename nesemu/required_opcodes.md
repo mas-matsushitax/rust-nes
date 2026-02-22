@@ -22,7 +22,7 @@ Priority rule:
 | P0 | `bit` | ZeroPage | 5 | `0x662` | todo |
 | P0 | `bne` | Relative | 8 | `0x664` | todo |
 | P1 | `and` | Immediate | 2 | `0x630` | implemented |
-| P1 | `adc` | Immediate | 2 | `0x633` | todo |
+| P1 | `adc` | Immediate | 2 | `0x633` | implemented |
 | P1 | `inc` | ZeroPage | 4 | `0x6A0` | todo |
 | P1 | `ldx` | Immediate, ZeroPage | 5 | `0x6A8` | todo |
 | P1 | `inx` | Implied | 2 | `0x6B6` | implemented |

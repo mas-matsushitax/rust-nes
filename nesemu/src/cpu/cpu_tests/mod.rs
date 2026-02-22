@@ -1,3 +1,4 @@
+mod adc;
 mod and_opcode;
 mod clc;
 mod helpers;

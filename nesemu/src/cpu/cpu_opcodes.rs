@@ -33,7 +33,32 @@ impl CPU {
     /// | 0x61 | 2 | 6 | Indirect_X | None |
     /// | 0x71 | 2 | 5 | Indirect_Y | Page |
     pub fn adc(&mut self, mode: &AddressingMode) {
-        todo!("adc");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        let a = self.register_a;
+        let carry_in = if self.is_set(CpuFlag::Carry) { 1u16 } else { 0u16 };
+
+        // ADC は A + M + C を 9bit 幅で計算し、
+        // 低8bitを A へ、9bit目を Carry フラグへ反映する。
+        // 9bit目が立つケース（0xFF を超える加算）を検出するため u16 で演算する。
+        let sum = a as u16 + operand as u16 + carry_in;
+        let result = (sum & 0x00ff) as u8;
+
+        // Carry フラグ:
+        // 非符号加算として 8bit を超えた（9bit目が立った）ときにセット。
+        self.set_flag_cond(CpuFlag::Carry, sum > 0x00ff);
+
+        // Overflow フラグ:
+        // 符号付き加算として不正な符号反転が起きたかを判定する。
+        // 「A と M の符号が同じ」かつ「結果の符号が A と異なる」ときにセット。
+        // ^(べき乗)は排他的論理和（XOR）で、符号が異なるとビットが立つ。
+        // それを反転（NOT）することで「符号が一致している」ことを確認。
+        // 反転（NOT）しなければ、符号が違うことを確認できる。
+        let overflow = (!(a ^ operand) & (a ^ result) & 0x80) != 0;
+        self.set_flag_cond(CpuFlag::Overflow, overflow);
+
+        self.register_a = result;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # AND - Logical AND
