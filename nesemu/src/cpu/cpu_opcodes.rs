@@ -147,7 +147,7 @@ impl CPU {
     /// | 0xB0 | 2 | 2 | Relative | Branch |
     pub fn bcs(&mut self, mode: &AddressingMode) {
         let _ = mode;
-        self.branch(CpuFlag::Carry);
+        self.branch_cond(self.is_set(CpuFlag::Carry));
     }
 
     /// # BEQ - Branch if Equal
@@ -163,7 +163,7 @@ impl CPU {
     /// | 0xF0 | 2 | 2 | Relative | Branch |
     pub fn beq(&mut self, mode: &AddressingMode) {
         let _ = mode;
-        self.branch(CpuFlag::Zero);
+        self.branch_cond(self.is_set(CpuFlag::Zero));
     }
 
     /// # BIT - Bit Test
