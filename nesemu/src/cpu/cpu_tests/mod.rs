@@ -1,7 +1,9 @@
+mod and_opcode;
 mod helpers;
 mod inx;
 mod integration;
 mod jsr;
 mod lda;
+mod rts;
 mod stack_pointer;
 mod tax;

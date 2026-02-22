@@ -13,7 +13,7 @@ Priority rule:
 | Priority | Function (`cpu_opcodes.rs`) | AddressingMode in GAME_CODE | Reachable Count | First PC | Status |
 | --- | --- | --- | ---: | --- | --- |
 | P0 | `jsr` | Absolute | 13 | `0x600` | implemented |
-| P0 | `rts` | Implied | 21 | `0x60C` | todo |
+| P0 | `rts` | Implied | 21 | `0x60C` | implemented |
 | P0 | `lda` | Immediate, ZeroPage, ZeroPage_X | 32 | `0x60D` | implemented |
 | P0 | `sta` | Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 20 | `0x60F` | implemented |
 | P0 | `jmp` | Absolute | 4 | `0x64A` | todo |
@@ -21,7 +21,7 @@ Priority rule:
 | P0 | `beq` | Relative | 10 | `0x651` | todo |
 | P0 | `bit` | ZeroPage | 5 | `0x662` | todo |
 | P0 | `bne` | Relative | 8 | `0x664` | todo |
-| P1 | `and` | Immediate | 2 | `0x630` | todo |
+| P1 | `and` | Immediate | 2 | `0x630` | implemented |
 | P1 | `adc` | Immediate | 2 | `0x633` | todo |
 | P1 | `inc` | ZeroPage | 4 | `0x6A0` | todo |
 | P1 | `ldx` | Immediate, ZeroPage | 5 | `0x6A8` | todo |

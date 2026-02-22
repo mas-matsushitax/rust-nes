@@ -60,7 +60,9 @@ impl CPU {
     /// | 0x21 | 2 | 6 | Indirect_X | None |
     /// | 0x31 | 2 | 5 | Indirect_Y | Page |
     pub fn and(&mut self, mode: &AddressingMode) {
-        todo!("and");
+        let addr = self.get_operand_address(mode);
+        self.register_a &= self.mem_read(addr);
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # ASL - Arithmetic Shift Left
@@ -948,7 +950,17 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x60 | 1 | 6 | Implied | None |
     pub fn rts(&mut self, mode: &AddressingMode) {
-        todo!("rts");
+        // RTS は「スタック上の戻り先アドレス（次命令 - 1）」を取り出してから
+        // +1 した値へ分岐するのが 6502 仕様。
+        //
+        // この +1 は JSR と対になっている。
+        // - JSR 側は「次命令アドレス - 1」をスタックへ積む
+        // - RTS 側はそれを取り出して +1 し、正しい次命令へ戻る
+        //
+        // そのため、コメント上の「-1」はスタックに保存される値の説明であり、
+        // RTS 実装としては +1 するのが正しい。
+        let return_addr = self.stack_pop_u16();
+        self.program_counter = return_addr.wrapping_add(1);
     }
 
     /// # SBC - Subtract with Carry
