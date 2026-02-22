@@ -11,6 +11,10 @@ impl CPU {
     /// This instruction adds the contents of a memory location to the accumulator together with the carry bit.
     /// If overflow occurs the carry bit is set, this enables multiple byte addition to be performed.
     ///
+    /// [JA]
+    /// この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。
+    /// オーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set if overflow in bit 7
     /// - **Zero Flag**: Set if A = 0
@@ -36,6 +40,9 @@ impl CPU {
     ///
     /// A,Z,N = A&M
     /// A logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.
+    ///
+    /// [JA]
+    /// メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
@@ -63,6 +70,11 @@ impl CPU {
     /// Bit 0 is set to 0 and bit 7 is placed in the carry flag.
     /// The effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.
     ///
+    /// [JA]
+    /// この操作は、アキュムレータまたはメモリ内容のすべてのビットを1ビット左にシフトします。
+    /// ビット0は0になり、ビット7はキャリーフラグに入ります。
+    /// この操作の効果はメモリ内容を2倍することです（2の補数の扱いは考慮しません）。結果が8ビットに収まらない場合はキャリーがセットされます。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set to contents of old bit 7
     /// - **Zero Flag**: Set if A = 0
@@ -84,6 +96,9 @@ impl CPU {
     ///
     /// If the carry flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
     ///
+    /// [JA]
+    /// キャリーフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -96,6 +111,9 @@ impl CPU {
     ///
     /// If the carry flag is set then add the relative displacement to the program counter to cause a branch to a new location.
     ///
+    /// [JA]
+    /// キャリーフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -107,6 +125,9 @@ impl CPU {
     /// # BEQ - Branch if Equal
     ///
     /// If the zero flag is set then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// [JA]
+    /// ゼロフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -122,6 +143,11 @@ impl CPU {
     /// This instructions is used to test if one or more bits are set in a target memory location.
     /// The mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.
     /// Bits 7 and 6 of the value from memory are copied into the N and V flags.
+    ///
+    /// [JA]
+    /// この命令は、対象メモリ位置で1つ以上のビットがセットされているかをテストするために使います。
+    /// Aレジスタのマスクパターンとメモリ値のAND結果でゼロフラグをセットまたはクリアしますが、演算結果自体は保持しません。
+    /// メモリ値のビット7とビット6は、それぞれNフラグとVフラグにコピーされます。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if the result if the AND is zero
@@ -141,6 +167,9 @@ impl CPU {
     ///
     /// If the negative flag is set then add the relative displacement to the program counter to cause a branch to a new location.
     ///
+    /// [JA]
+    /// ネガティブフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -152,6 +181,9 @@ impl CPU {
     /// # BNE - Branch if Not Equal
     ///
     /// If the zero flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// [JA]
+    /// ゼロフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -165,6 +197,9 @@ impl CPU {
     ///
     /// If the negative flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
     ///
+    /// [JA]
+    /// ネガティブフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -177,6 +212,10 @@ impl CPU {
     ///
     /// The BRK instruction forces the generation of an interrupt request.
     /// The program counter and processor status are pushed on the stack then the IRQ interrupt vector at $FFFE/F is loaded into the PC and the break flag in the status set to one.
+    ///
+    /// [JA]
+    /// BRK命令は割り込み要求の発生を強制します。
+    /// プログラムカウンタとプロセッサステータスをスタックにプッシュし、次に$FFFE/FのIRQ割り込みベクタをPCへ読み込み、ステータス中のブレークフラグを1に設定します。
     ///
     /// ## Affected Flags
     /// - **Break Command**: Set to 1
@@ -193,6 +232,9 @@ impl CPU {
     ///
     /// If the overflow flag is clear then add the relative displacement to the program counter to cause a branch to a new location.
     ///
+    /// [JA]
+    /// オーバーフローフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -204,6 +246,9 @@ impl CPU {
     /// # BVS - Branch if Overflow Set
     ///
     /// If the overflow flag is set then add the relative displacement to the program counter to cause a branch to a new location.
+    ///
+    /// [JA]
+    /// オーバーフローフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -217,6 +262,9 @@ impl CPU {
     ///
     /// C = 0
     /// Set the carry flag to zero.
+    ///
+    /// [JA]
+    /// キャリーフラグを0にします。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set to 0
@@ -234,6 +282,9 @@ impl CPU {
     /// D = 0
     /// Sets the decimal mode flag to zero.
     ///
+    /// [JA]
+    /// デシマルモードフラグを0にします。
+    ///
     /// ## Affected Flags
     /// - **Decimal Mode Flag**: Set to 0
     ///
@@ -249,6 +300,9 @@ impl CPU {
     ///
     /// I = 0
     /// Clears the interrupt disable flag allowing normal interrupt requests to be serviced.
+    ///
+    /// [JA]
+    /// 割り込み禁止フラグをクリアし、通常の割り込み要求を受け付けられるようにします。
     ///
     /// ## Affected Flags
     /// - **Interrupt Disable**: Set to 0
@@ -266,6 +320,9 @@ impl CPU {
     /// V = 0
     /// Clears the overflow flag.
     ///
+    /// [JA]
+    /// オーバーフローフラグをクリアします。
+    ///
     /// ## Affected Flags
     /// - **Overflow Flag**: Set to 0
     ///
@@ -281,6 +338,9 @@ impl CPU {
     ///
     /// Z,C,N = A-M
     /// This instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.
+    ///
+    /// [JA]
+    /// この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set if A >= M
@@ -307,6 +367,9 @@ impl CPU {
     /// Z,C,N = X-M
     /// This instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.
     ///
+    /// [JA]
+    /// この命令はXレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set if X >= M
     /// - **Zero Flag**: Set if X = M
@@ -326,6 +389,9 @@ impl CPU {
     ///
     /// Z,C,N = Y-M
     /// This instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.
+    ///
+    /// [JA]
+    /// この命令はYレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set if Y >= M
@@ -347,6 +413,9 @@ impl CPU {
     /// M,Z,N = M-1
     /// Subtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// 指定したメモリ位置の値から1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if result is zero
     /// - **Negative Flag**: Set if bit 7 of the result is set
@@ -367,6 +436,9 @@ impl CPU {
     /// X,Z,N = X-1
     /// Subtracts one from the X register setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// Xレジスタから1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if X is zero
     /// - **Negative Flag**: Set if bit 7 of X is set
@@ -384,6 +456,9 @@ impl CPU {
     /// Y,Z,N = Y-1
     /// Subtracts one from the Y register setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// Yレジスタから1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if Y is zero
     /// - **Negative Flag**: Set if bit 7 of Y is set
@@ -400,6 +475,9 @@ impl CPU {
     ///
     /// A,Z,N = A^M
     /// An exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.
+    ///
+    /// [JA]
+    /// メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
@@ -425,6 +503,9 @@ impl CPU {
     /// M,Z,N = M+1
     /// Adds one to the value held at a specified memory location setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// 指定したメモリ位置の値に1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if result is zero
     /// - **Negative Flag**: Set if bit 7 of the result is set
@@ -445,6 +526,9 @@ impl CPU {
     /// X,Z,N = X+1
     /// Adds one to the X register setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// Xレジスタに1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if X is zero
     /// - **Negative Flag**: Set if bit 7 of X is set
@@ -463,6 +547,9 @@ impl CPU {
     /// Y,Z,N = Y+1
     /// Adds one to the Y register setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// Yレジスタに1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if Y is zero
     /// - **Negative Flag**: Set if bit 7 of Y is set
@@ -479,6 +566,9 @@ impl CPU {
     ///
     /// Sets the program counter to the address specified by the operand.
     ///
+    /// [JA]
+    /// オペランドで指定されたアドレスをプログラムカウンタに設定します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -492,6 +582,9 @@ impl CPU {
     ///
     /// The JSR instruction pushes the address (minus one) of the return point on to the stack and then sets the program counter to the target memory address.
     ///
+    /// [JA]
+    /// JSR命令は復帰先アドレス（-1）をスタックにプッシュし、その後プログラムカウンタを対象メモリアドレスに設定します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -504,6 +597,9 @@ impl CPU {
     ///
     /// A,Z,N = M
     /// Loads a byte of memory into the accumulator setting the zero and negative flags as appropriate.
+    ///
+    /// [JA]
+    /// メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
@@ -531,6 +627,9 @@ impl CPU {
     /// X,Z,N = M
     /// Loads a byte of memory into the X register setting the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// メモリの1バイトをXレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if X = 0
     /// - **Negative Flag**: Set if bit 7 of X is set
@@ -551,6 +650,9 @@ impl CPU {
     ///
     /// Y,Z,N = M
     /// Loads a byte of memory into the Y register setting the zero and negative flags as appropriate.
+    ///
+    /// [JA]
+    /// メモリの1バイトをYレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if Y = 0
@@ -575,6 +677,11 @@ impl CPU {
     /// The bit that was in bit 0 is shifted into the carry flag.
     /// Bit 7 is set to zero.
     ///
+    /// [JA]
+    /// AまたはMの各ビットを1ビット右へシフトします。
+    /// もとのビット0はキャリーフラグへ移されます。
+    /// ビット7は0になります。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set to contents of old bit 0
     /// - **Zero Flag**: Set if result = 0
@@ -595,6 +702,9 @@ impl CPU {
     /// # NOP - No Operation
     ///
     /// The NOP instruction causes no changes to the processor other than the normal incrementing of the program counter to the next instruction.
+    ///
+    /// [JA]
+    /// NOP命令は、次命令へ進む通常のプログラムカウンタ増加以外に、プロセッサ状態を変更しません。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -636,6 +746,9 @@ impl CPU {
     /// A,Z,N = A|M
     /// An inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.
     ///
+    /// [JA]
+    /// メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
     /// - **Negative Flag**: Set if bit 7 set
@@ -659,6 +772,9 @@ impl CPU {
     ///
     /// Pushes a copy of the accumulator on to the stack.
     ///
+    /// [JA]
+    /// アキュムレータのコピーをスタックへプッシュします。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -670,6 +786,9 @@ impl CPU {
     /// # PHP - Push Processor Status
     ///
     /// Pushes a copy of the status flags on to the stack.
+    ///
+    /// [JA]
+    /// ステータスフラグのコピーをスタックへプッシュします。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -683,6 +802,10 @@ impl CPU {
     ///
     /// Pulls an 8 bit value from the stack and into the accumulator.
     /// The zero and negative flags are set as appropriate.
+    ///
+    /// [JA]
+    /// スタックから8ビット値を取り出してアキュムレータに読み込みます。
+    /// 結果に応じてゼロフラグとネガティブフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
@@ -700,6 +823,10 @@ impl CPU {
     ///
     /// Pulls an 8 bit value from the stack and into the processor flags.
     /// The flags will take on new states as determined by the value pulled.
+    ///
+    /// [JA]
+    /// スタックから8ビット値を取り出してプロセッサフラグへ読み込みます。
+    /// フラグは取り出した値に応じた新しい状態になります。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set from stack
@@ -723,6 +850,10 @@ impl CPU {
     /// Move each of the bits in either A or M one place to the left.
     /// Bit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.
     ///
+    /// [JA]
+    /// AまたはMの各ビットを1ビット左へ移動します。
+    /// ビット0には現在のキャリーフラグ値が入り、もとのビット7は新しいキャリーフラグ値になります。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set to contents of old bit 7
     /// - **Zero Flag**: Set if A = 0
@@ -744,6 +875,10 @@ impl CPU {
     ///
     /// Move each of the bits in either A or M one place to the right.
     /// Bit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.
+    ///
+    /// [JA]
+    /// AまたはMの各ビットを1ビット右へ移動します。
+    /// ビット7には現在のキャリーフラグ値が入り、もとのビット0は新しいキャリーフラグ値になります。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set to contents of old bit 0
@@ -767,6 +902,10 @@ impl CPU {
     /// The RTI instruction is used at the end of an interrupt processing routine.
     /// It pulls the processor flags from the stack followed by the program counter.
     ///
+    /// [JA]
+    /// RTI命令は割り込み処理ルーチンの末尾で使用します。
+    /// スタックからプロセッサフラグを取り出し、その後プログラムカウンタを取り出します。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set from stack
     /// - **Zero Flag**: Set from stack
@@ -789,6 +928,10 @@ impl CPU {
     /// The RTS instruction is used at the end of a subroutine to return to the calling routine.
     /// It pulls the program counter (minus one) from the stack.
     ///
+    /// [JA]
+    /// RTS命令はサブルーチンの末尾で使用し、呼び出し元ルーチンへ戻ります。
+    /// スタックからプログラムカウンタ（-1）を取り出します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -802,6 +945,10 @@ impl CPU {
     /// A,Z,C,N = A-M-(1-C)
     /// This instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.
     /// If overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.
+    ///
+    /// [JA]
+    /// この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。
+    /// オーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Clear if overflow in bit 7
@@ -830,6 +977,9 @@ impl CPU {
     /// C = 1
     /// Set the carry flag to one.
     ///
+    /// [JA]
+    /// キャリーフラグを1にします。
+    ///
     /// ## Affected Flags
     /// - **Carry Flag**: Set to 1
     ///
@@ -845,6 +995,9 @@ impl CPU {
     ///
     /// D = 1
     /// Set the decimal mode flag to one.
+    ///
+    /// [JA]
+    /// デシマルモードフラグを1にします。
     ///
     /// ## Affected Flags
     /// - **Decimal Mode Flag**: Set to 1
@@ -862,6 +1015,9 @@ impl CPU {
     /// I = 1
     /// Set the interrupt disable flag to one.
     ///
+    /// [JA]
+    /// 割り込み禁止フラグを1にします。
+    ///
     /// ## Affected Flags
     /// - **Interrupt Disable**: Set to 1
     ///
@@ -877,6 +1033,9 @@ impl CPU {
     ///
     /// M = A
     /// Stores the contents of the accumulator into memory.
+    ///
+    /// [JA]
+    /// アキュムレータの内容をメモリへ格納します。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -898,6 +1057,9 @@ impl CPU {
     /// M = X
     /// Stores the contents of the X register into memory.
     ///
+    /// [JA]
+    /// Xレジスタの内容をメモリへ格納します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -913,6 +1075,9 @@ impl CPU {
     /// M = Y
     /// Stores the contents of the Y register into memory.
     ///
+    /// [JA]
+    /// Yレジスタの内容をメモリへ格納します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -927,6 +1092,9 @@ impl CPU {
     ///
     /// X = A
     /// Copies the current contents of the accumulator into the X register and sets the zero and negative flags as appropriate.
+    ///
+    /// [JA]
+    /// アキュムレータの現在値をXレジスタへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if X = 0
@@ -946,6 +1114,9 @@ impl CPU {
     /// Y = A
     /// Copies the current contents of the accumulator into the Y register and sets the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// アキュムレータの現在値をYレジスタへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if Y = 0
     /// - **Negative Flag**: Set if bit 7 of Y is set
@@ -962,6 +1133,9 @@ impl CPU {
     ///
     /// X = S
     /// Copies the current contents of the stack register into the X register and sets the zero and negative flags as appropriate.
+    ///
+    /// [JA]
+    /// スタックレジスタの現在値をXレジスタへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if X = 0
@@ -980,6 +1154,9 @@ impl CPU {
     /// A = X
     /// Copies the current contents of the X register into the accumulator and sets the zero and negative flags as appropriate.
     ///
+    /// [JA]
+    /// Xレジスタの現在値をアキュムレータへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。
+    ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
     /// - **Negative Flag**: Set if bit 7 of A is set
@@ -997,6 +1174,9 @@ impl CPU {
     /// S = X
     /// Copies the current contents of the X register into the stack register.
     ///
+    /// [JA]
+    /// Xレジスタの現在値をスタックレジスタへコピーします。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -1009,6 +1189,9 @@ impl CPU {
     ///
     /// A = Y
     /// Copies the current contents of the Y register into the accumulator and sets the zero and negative flags as appropriate.
+    ///
+    /// [JA]
+    /// Yレジスタの現在値をアキュムレータへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。
     ///
     /// ## Affected Flags
     /// - **Zero Flag**: Set if A = 0
@@ -1027,6 +1210,10 @@ impl CPU {
     /// AND byte with accumulator.
     /// If result is negative then carry is set.
     ///
+    /// [JA]
+    /// メモリの1バイトとアキュムレータでANDを取ります。
+    /// 結果が負の場合はキャリーをセットします。
+    ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
     /// - **Zero Flag**: Undocumented
@@ -1044,6 +1231,9 @@ impl CPU {
     /// # SAX
     ///
     /// AND X register with accumulator and store result in memory.
+    ///
+    /// [JA]
+    /// XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1067,6 +1257,12 @@ impl CPU {
     /// If only bit 5 is 1: set V, clear C.
     /// If only bit 6 is 1: set C and V.
     ///
+    /// [JA]
+    /// メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右ローテートし、ビット5と6を確認します。両方が1ならCをセットしVをクリアします。
+    /// 両方のビットが0ならCとVをクリアします。
+    /// ビット5のみが1ならVをセットしCをクリアします。
+    /// ビット6のみが1ならCとVをセットします。
+    ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
     /// - **Overflow Flag**: Undocumented
@@ -1085,6 +1281,9 @@ impl CPU {
     ///
     /// AND byte with accumulator, then shift right one bit in accumu-lator.
     ///
+    /// [JA]
+    /// メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右シフトします。
+    ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
     /// - **Zero Flag**: Undocumented
@@ -1102,6 +1301,9 @@ impl CPU {
     ///
     /// AND byte with accumulator, then transfer accumulator to X register.
     ///
+    /// [JA]
+    /// メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータをXレジスタへ転送します。
+    ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
     /// - **Zero Flag**: Undocumented
@@ -1118,6 +1320,9 @@ impl CPU {
     ///
     /// AND X register with accumulator then AND result with 7 and store in memory.
     ///
+    /// [JA]
+    /// XレジスタとアキュムレータでANDを取り、その結果を7とANDしてメモリへ格納します。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -1130,6 +1335,9 @@ impl CPU {
     /// # SBX
     ///
     /// AND X register with accumulator and store result in X regis-ter, then subtract byte from X register (without borrow).
+    ///
+    /// [JA]
+    /// XレジスタとアキュムレータでANDを取り結果をXレジスタへ格納し、その後Xレジスタから1バイトを減算します（ボローなし）。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1147,6 +1355,9 @@ impl CPU {
     /// # DCP
     ///
     /// Subtract 1 from memory (without borrow).
+    ///
+    /// [JA]
+    /// メモリから1を減算します（ボローなし）。
     ///
     /// ## Affected Flags
     /// - **Carry Flag**: Undocumented
@@ -1168,6 +1379,9 @@ impl CPU {
     /// # ISB
     ///
     /// Increase memory by one, then subtract memory from accu-mulator (with borrow).
+    ///
+    /// [JA]
+    /// メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1193,6 +1407,9 @@ impl CPU {
     ///
     /// Stop program counter (processor lock up).
     ///
+    /// [JA]
+    /// プログラムカウンタを停止します（プロセッサロックアップ）。
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -1216,6 +1433,9 @@ impl CPU {
     ///
     /// AND memory with stack pointer, transfer result to accu-mulator, X register and stack pointer.
     ///
+    /// [JA]
+    /// メモリとスタックポインタでANDを取り、結果をアキュムレータ、Xレジスタ、スタックポインタへ転送します。
+    ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
     /// - **Zero Flag**: Undocumented
@@ -1231,6 +1451,9 @@ impl CPU {
     /// # LAX
     ///
     /// Load accumulator and X register with memory.
+    ///
+    /// [JA]
+    /// メモリ値をアキュムレータとXレジスタへ読み込みます。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1252,6 +1475,9 @@ impl CPU {
     /// # RLA
     ///
     /// Rotate one bit left in memory, then AND accumulator with memory.
+    ///
+    /// [JA]
+    /// メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1275,6 +1501,9 @@ impl CPU {
     /// # RRA
     ///
     /// Rotate one bit right in memory, then add memory to accumulator (with carry).
+    ///
+    /// [JA]
+    /// メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1300,6 +1529,9 @@ impl CPU {
     ///
     /// Shift left one bit in memory, then OR accumulator with memory.
     ///
+    /// [JA]
+    /// メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。
+    ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
     /// - **Zero Flag**: Undocumented
@@ -1322,6 +1554,9 @@ impl CPU {
     /// # SRE
     ///
     /// Shift right one bit in memory, then EOR accumulator with memory.
+    ///
+    /// [JA]
+    /// メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Undocumented
@@ -1348,6 +1583,11 @@ impl CPU {
     /// Store the result in memory.
     /// M =3D X AND HIGH(arg) + 1
     ///
+    /// [JA]
+    /// Xレジスタと、引数で示す対象アドレス上位バイト+1をANDします。
+    /// 結果をメモリへ格納します。
+    /// M = X AND HIGH(arg) + 1
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -1361,6 +1601,11 @@ impl CPU {
     /// AND Y register with the high byte of the target address of the argument + 1.
     /// Store the result in memory.
     /// M =3D Y AND HIGH(arg) + 1
+    ///
+    /// [JA]
+    /// Yレジスタと、引数で示す対象アドレス上位バイト+1をANDします。
+    /// 結果をメモリへ格納します。
+    /// M = Y AND HIGH(arg) + 1
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1376,6 +1621,11 @@ impl CPU {
     /// Read the referenced documents for more information and observations.
     /// Addressing  |Mnemonics  |Opc|Sz | n
     ///
+    /// [JA]
+    /// 正確な動作は不明です。
+    /// 詳細な情報と観察結果は参照ドキュメントを確認してください。
+    /// Addressing | Mnemonics | Opc | Sz | n
+    ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
     /// | --- | --- | --- | --- | --- |
@@ -1389,6 +1639,11 @@ impl CPU {
     /// AND X register with accumulator and store result in stack pointer, then AND stack pointer with the high byte of the target address of the argument + 1.
     /// Store result in memory.
     /// S =3D X AND A, M =3D S AND HIGH(arg) + 1
+    ///
+    /// [JA]
+    /// XレジスタとアキュムレータでANDを取り結果をスタックポインタへ格納し、その後スタックポインタと対象アドレス上位バイト+1をANDします。
+    /// 結果をメモリへ格納します。
+    /// S = X AND A, M = S AND HIGH(arg) + 1
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |

@@ -3,6 +3,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -20,6 +21,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -37,6 +39,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -54,6 +57,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -71,6 +75,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -88,6 +93,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -105,6 +111,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -122,6 +129,7 @@
     "name": "ADC",
     "title": "ADC - Add with Carry",
     "description": "A,Z,C,N = A+M+C\nThis instruction adds the contents of a memory location to the accumulator together with the carry bit.\nIf overflow occurs the carry bit is set, this enables multiple byte addition to be performed.",
+    "description_ja": "この命令は、キャリービットとともにメモリ位置の内容をアキュムレータに加算します。\nオーバーフローが発生した場合はキャリービットがセットされ、複数バイト加算を行えるようになります。",
     "affectedFlags": {
       "C": "Set if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -139,6 +147,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -154,6 +163,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -169,6 +179,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -184,6 +195,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -199,6 +211,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -214,6 +227,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -229,6 +243,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -244,6 +259,7 @@
     "name": "AND",
     "title": "AND - Logical AND",
     "description": "A,Z,N = A&M\nA logical AND is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ANDを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -259,6 +275,7 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description_ja": "この操作は、アキュムレータまたはメモリ内容のすべてのビットを1ビット左にシフトします。\nビット0は0になり、ビット7はキャリーフラグに入ります。\nこの操作の効果はメモリ内容を2倍することです（2の補数の扱いは考慮しません）。結果が8ビットに収まらない場合はキャリーがセットされます。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -275,6 +292,7 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description_ja": "この操作は、アキュムレータまたはメモリ内容のすべてのビットを1ビット左にシフトします。\nビット0は0になり、ビット7はキャリーフラグに入ります。\nこの操作の効果はメモリ内容を2倍することです（2の補数の扱いは考慮しません）。結果が8ビットに収まらない場合はキャリーがセットされます。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -291,6 +309,7 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description_ja": "この操作は、アキュムレータまたはメモリ内容のすべてのビットを1ビット左にシフトします。\nビット0は0になり、ビット7はキャリーフラグに入ります。\nこの操作の効果はメモリ内容を2倍することです（2の補数の扱いは考慮しません）。結果が8ビットに収まらない場合はキャリーがセットされます。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -307,6 +326,7 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description_ja": "この操作は、アキュムレータまたはメモリ内容のすべてのビットを1ビット左にシフトします。\nビット0は0になり、ビット7はキャリーフラグに入ります。\nこの操作の効果はメモリ内容を2倍することです（2の補数の扱いは考慮しません）。結果が8ビットに収まらない場合はキャリーがセットされます。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -323,6 +343,7 @@
     "name": "ASL",
     "title": "ASL - Arithmetic Shift Left",
     "description": "A,Z,C,N = M*2 or M,Z,C,N = M*2\nThis operation shifts all the bits of the accumulator or memory contents one bit left.\nBit 0 is set to 0 and bit 7 is placed in the carry flag.\nThe effect of this operation is to multiply the memory contents by 2 (ignoring 2's complement considerations), setting the carry if the result will not fit in 8 bits.",
+    "description_ja": "この操作は、アキュムレータまたはメモリ内容のすべてのビットを1ビット左にシフトします。\nビット0は0になり、ビット7はキャリーフラグに入ります。\nこの操作の効果はメモリ内容を2倍することです（2の補数の扱いは考慮しません）。結果が8ビットに収まらない場合はキャリーがセットされます。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -339,6 +360,7 @@
     "name": "BCC",
     "title": "BCC - Branch if Carry Clear",
     "description": "If the carry flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "キャリーフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x90",
@@ -351,6 +373,7 @@
     "name": "BCS",
     "title": "BCS - Branch if Carry Set",
     "description": "If the carry flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "キャリーフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xB0",
@@ -363,6 +386,7 @@
     "name": "BEQ",
     "title": "BEQ - Branch if Equal",
     "description": "If the zero flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "ゼロフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xF0",
@@ -375,6 +399,7 @@
     "name": "BIT",
     "title": "BIT - Bit Test",
     "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location.\nThe mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.\nBits 7 and 6 of the value from memory are copied into the N and V flags.",
+    "description_ja": "この命令は、対象メモリ位置で1つ以上のビットがセットされているかをテストするために使います。\nAレジスタのマスクパターンとメモリ値のAND結果でゼロフラグをセットまたはクリアしますが、演算結果自体は保持しません。\nメモリ値のビット7とビット6は、それぞれNフラグとVフラグにコピーされます。",
     "affectedFlags": {
       "Z": "Set if the result if the AND is zero",
       "V": "Set to bit 6 of the memory value",
@@ -391,6 +416,7 @@
     "name": "BIT",
     "title": "BIT - Bit Test",
     "description": "A & M, N = M7, V = M6\nThis instructions is used to test if one or more bits are set in a target memory location.\nThe mask pattern in A is ANDed with the value in memory to set or clear the zero flag, but the result is not kept.\nBits 7 and 6 of the value from memory are copied into the N and V flags.",
+    "description_ja": "この命令は、対象メモリ位置で1つ以上のビットがセットされているかをテストするために使います。\nAレジスタのマスクパターンとメモリ値のAND結果でゼロフラグをセットまたはクリアしますが、演算結果自体は保持しません。\nメモリ値のビット7とビット6は、それぞれNフラグとVフラグにコピーされます。",
     "affectedFlags": {
       "Z": "Set if the result if the AND is zero",
       "V": "Set to bit 6 of the memory value",
@@ -407,6 +433,7 @@
     "name": "BMI",
     "title": "BMI - Branch if Minus",
     "description": "If the negative flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "ネガティブフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x30",
@@ -419,6 +446,7 @@
     "name": "BNE",
     "title": "BNE - Branch if Not Equal",
     "description": "If the zero flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "ゼロフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xD0",
@@ -431,6 +459,7 @@
     "name": "BPL",
     "title": "BPL - Branch if Positive",
     "description": "If the negative flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "ネガティブフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x10",
@@ -443,6 +472,7 @@
     "name": "BRK",
     "title": "BRK - Force Interrupt",
     "description": "The BRK instruction forces the generation of an interrupt request.\nThe program counter and processor status are pushed on the stack then the IRQ interrupt vector at $FFFE/F is loaded into the PC and the break flag in the status set to one.",
+    "description_ja": "BRK命令は割り込み要求の発生を強制します。\nプログラムカウンタとプロセッサステータスをスタックにプッシュし、次に$FFFE/FのIRQ割り込みベクタをPCへ読み込み、ステータス中のブレークフラグを1に設定します。",
     "affectedFlags": {
       "B": "Set to 1"
     },
@@ -457,6 +487,7 @@
     "name": "BVC",
     "title": "BVC - Branch if Overflow Clear",
     "description": "If the overflow flag is clear then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "オーバーフローフラグがクリアされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x50",
@@ -469,6 +500,7 @@
     "name": "BVS",
     "title": "BVS - Branch if Overflow Set",
     "description": "If the overflow flag is set then add the relative displacement to the program counter to cause a branch to a new location.",
+    "description_ja": "オーバーフローフラグがセットされている場合、相対変位をプログラムカウンタに加算して新しい位置へ分岐します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x70",
@@ -481,6 +513,7 @@
     "name": "CLC",
     "title": "CLC - Clear Carry Flag",
     "description": "C = 0\nSet the carry flag to zero.",
+    "description_ja": "キャリーフラグを0にします。",
     "affectedFlags": {
       "C": "Set to 0"
     },
@@ -495,6 +528,7 @@
     "name": "CLD",
     "title": "CLD - Clear Decimal Mode",
     "description": "D = 0\nSets the decimal mode flag to zero.",
+    "description_ja": "デシマルモードフラグを0にします。",
     "affectedFlags": {
       "D": "Set to 0"
     },
@@ -509,6 +543,7 @@
     "name": "CLI",
     "title": "CLI - Clear Interrupt Disable",
     "description": "I = 0\nClears the interrupt disable flag allowing normal interrupt requests to be serviced.",
+    "description_ja": "割り込み禁止フラグをクリアし、通常の割り込み要求を受け付けられるようにします。",
     "affectedFlags": {
       "I": "Set to 0"
     },
@@ -523,6 +558,7 @@
     "name": "CLV",
     "title": "CLV - Clear Overflow Flag",
     "description": "V = 0\nClears the overflow flag.",
+    "description_ja": "オーバーフローフラグをクリアします。",
     "affectedFlags": {
       "V": "Set to 0"
     },
@@ -537,6 +573,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -553,6 +590,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -569,6 +607,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -585,6 +624,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -601,6 +641,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -617,6 +658,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -633,6 +675,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -649,6 +692,7 @@
     "name": "CMP",
     "title": "CMP - Compare",
     "description": "Z,C,N = A-M\nThis instruction compares the contents of the accumulator with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はアキュムレータの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if A >= M",
       "Z": "Set if A = M",
@@ -665,6 +709,7 @@
     "name": "CPX",
     "title": "CPX - Compare X Register",
     "description": "Z,C,N = X-M\nThis instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はXレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if X >= M",
       "Z": "Set if X = M",
@@ -681,6 +726,7 @@
     "name": "CPX",
     "title": "CPX - Compare X Register",
     "description": "Z,C,N = X-M\nThis instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はXレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if X >= M",
       "Z": "Set if X = M",
@@ -697,6 +743,7 @@
     "name": "CPX",
     "title": "CPX - Compare X Register",
     "description": "Z,C,N = X-M\nThis instruction compares the contents of the X register with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はXレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if X >= M",
       "Z": "Set if X = M",
@@ -713,6 +760,7 @@
     "name": "CPY",
     "title": "CPY - Compare Y Register",
     "description": "Z,C,N = Y-M\nThis instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はYレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if Y >= M",
       "Z": "Set if Y = M",
@@ -729,6 +777,7 @@
     "name": "CPY",
     "title": "CPY - Compare Y Register",
     "description": "Z,C,N = Y-M\nThis instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はYレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if Y >= M",
       "Z": "Set if Y = M",
@@ -745,6 +794,7 @@
     "name": "CPY",
     "title": "CPY - Compare Y Register",
     "description": "Z,C,N = Y-M\nThis instruction compares the contents of the Y register with another memory held value and sets the zero and carry flags as appropriate.",
+    "description_ja": "この命令はYレジスタの内容をメモリ上の値と比較し、結果に応じてゼロフラグとキャリーフラグを設定します。",
     "affectedFlags": {
       "C": "Set if Y >= M",
       "Z": "Set if Y = M",
@@ -761,6 +811,7 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値から1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -776,6 +827,7 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値から1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -791,6 +843,7 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値から1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -806,6 +859,7 @@
     "name": "DEC",
     "title": "DEC - Decrement Memory",
     "description": "M,Z,N = M-1\nSubtracts one from the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値から1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -821,6 +875,7 @@
     "name": "DEX",
     "title": "DEX - Decrement X Register",
     "description": "X,Z,N = X-1\nSubtracts one from the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "Xレジスタから1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X is zero",
       "N": "Set if bit 7 of X is set"
@@ -836,6 +891,7 @@
     "name": "DEY",
     "title": "DEY - Decrement Y Register",
     "description": "Y,Z,N = Y-1\nSubtracts one from the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "Yレジスタから1を減算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y is zero",
       "N": "Set if bit 7 of Y is set"
@@ -851,6 +907,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -866,6 +923,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -881,6 +939,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -896,6 +955,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -911,6 +971,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -926,6 +987,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -941,6 +1003,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -956,6 +1019,7 @@
     "name": "EOR",
     "title": "EOR - Exclusive OR",
     "description": "A,Z,N = A^M\nAn exclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの排他的ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -971,6 +1035,7 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値に1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -986,6 +1051,7 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値に1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -1001,6 +1067,7 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値に1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -1016,6 +1083,7 @@
     "name": "INC",
     "title": "INC - Increment Memory",
     "description": "M,Z,N = M+1\nAdds one to the value held at a specified memory location setting the zero and negative flags as appropriate.",
+    "description_ja": "指定したメモリ位置の値に1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if result is zero",
       "N": "Set if bit 7 of the result is set"
@@ -1031,6 +1099,7 @@
     "name": "INX",
     "title": "INX - Increment X Register",
     "description": "X,Z,N = X+1\nAdds one to the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "Xレジスタに1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X is zero",
       "N": "Set if bit 7 of X is set"
@@ -1046,6 +1115,7 @@
     "name": "INY",
     "title": "INY - Increment Y Register",
     "description": "Y,Z,N = Y+1\nAdds one to the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "Yレジスタに1を加算し、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y is zero",
       "N": "Set if bit 7 of Y is set"
@@ -1061,6 +1131,7 @@
     "name": "JMP",
     "title": "JMP - Jump",
     "description": "Sets the program counter to the address specified by the operand.",
+    "description_ja": "オペランドで指定されたアドレスをプログラムカウンタに設定します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x4C",
@@ -1073,6 +1144,7 @@
     "name": "JMP",
     "title": "JMP - Jump",
     "description": "Sets the program counter to the address specified by the operand.",
+    "description_ja": "オペランドで指定されたアドレスをプログラムカウンタに設定します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x6C",
@@ -1085,6 +1157,7 @@
     "name": "JSR",
     "title": "JSR - Jump to Subroutine",
     "description": "The JSR instruction pushes the address (minus one) of the return point on to the stack and then sets the program counter to the target memory address.",
+    "description_ja": "JSR命令は復帰先アドレス（-1）をスタックにプッシュし、その後プログラムカウンタを対象メモリアドレスに設定します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x20",
@@ -1097,6 +1170,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1112,6 +1186,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1127,6 +1202,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1142,6 +1218,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1157,6 +1234,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1172,6 +1250,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1187,6 +1266,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1202,6 +1282,7 @@
     "name": "LDA",
     "title": "LDA - Load Accumulator",
     "description": "A,Z,N = M\nLoads a byte of memory into the accumulator setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをアキュムレータに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1217,6 +1298,7 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをXレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -1232,6 +1314,7 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをXレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -1247,6 +1330,7 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをXレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -1262,6 +1346,7 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをXレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -1277,6 +1362,7 @@
     "name": "LDX",
     "title": "LDX - Load X Register",
     "description": "X,Z,N = M\nLoads a byte of memory into the X register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをXレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -1292,6 +1378,7 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをYレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y = 0",
       "N": "Set if bit 7 of Y is set"
@@ -1307,6 +1394,7 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをYレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y = 0",
       "N": "Set if bit 7 of Y is set"
@@ -1322,6 +1410,7 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをYレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y = 0",
       "N": "Set if bit 7 of Y is set"
@@ -1337,6 +1426,7 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをYレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y = 0",
       "N": "Set if bit 7 of Y is set"
@@ -1352,6 +1442,7 @@
     "name": "LDY",
     "title": "LDY - Load Y Register",
     "description": "Y,Z,N = M\nLoads a byte of memory into the Y register setting the zero and negative flags as appropriate.",
+    "description_ja": "メモリの1バイトをYレジスタに読み込み、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y = 0",
       "N": "Set if bit 7 of Y is set"
@@ -1367,6 +1458,7 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "description_ja": "AまたはMの各ビットを1ビット右へシフトします。\nもとのビット0はキャリーフラグへ移されます。\nビット7は0になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if result = 0",
@@ -1383,6 +1475,7 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "description_ja": "AまたはMの各ビットを1ビット右へシフトします。\nもとのビット0はキャリーフラグへ移されます。\nビット7は0になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if result = 0",
@@ -1399,6 +1492,7 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "description_ja": "AまたはMの各ビットを1ビット右へシフトします。\nもとのビット0はキャリーフラグへ移されます。\nビット7は0になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if result = 0",
@@ -1415,6 +1509,7 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "description_ja": "AまたはMの各ビットを1ビット右へシフトします。\nもとのビット0はキャリーフラグへ移されます。\nビット7は0になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if result = 0",
@@ -1431,6 +1526,7 @@
     "name": "LSR",
     "title": "LSR - Logical Shift Right",
     "description": "A,C,Z,N = A/2 or M,C,Z,N = M/2\nEach of the bits in A or M is shift one place to the right.\nThe bit that was in bit 0 is shifted into the carry flag.\nBit 7 is set to zero.",
+    "description_ja": "AまたはMの各ビットを1ビット右へシフトします。\nもとのビット0はキャリーフラグへ移されます。\nビット7は0になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if result = 0",
@@ -1447,6 +1543,7 @@
     "name": "NOP",
     "title": "NOP - No Operation",
     "description": "The NOP instruction causes no changes to the processor other than the normal incrementing of the program counter to the next instruction.",
+    "description_ja": "NOP命令は、次命令へ進む通常のプログラムカウンタ増加以外に、プロセッサ状態を変更しません。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0xEA",
@@ -1459,6 +1556,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1474,6 +1572,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1489,6 +1588,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1504,6 +1604,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1519,6 +1620,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1534,6 +1636,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1549,6 +1652,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1564,6 +1668,7 @@
     "name": "ORA",
     "title": "ORA - Logical Inclusive OR",
     "description": "A,Z,N = A|M\nAn inclusive OR is performed, bit by bit, on the accumulator contents using the contents of a byte of memory.",
+    "description_ja": "メモリ中の1バイトを使って、アキュムレータ内容に対してビットごとの論理ORを実行します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 set"
@@ -1579,6 +1684,7 @@
     "name": "PHA",
     "title": "PHA - Push Accumulator",
     "description": "Pushes a copy of the accumulator on to the stack.",
+    "description_ja": "アキュムレータのコピーをスタックへプッシュします。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x48",
@@ -1591,6 +1697,7 @@
     "name": "PHP",
     "title": "PHP - Push Processor Status",
     "description": "Pushes a copy of the status flags on to the stack.",
+    "description_ja": "ステータスフラグのコピーをスタックへプッシュします。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x08",
@@ -1603,6 +1710,7 @@
     "name": "PLA",
     "title": "PLA - Pull Accumulator",
     "description": "Pulls an 8 bit value from the stack and into the accumulator.\nThe zero and negative flags are set as appropriate.",
+    "description_ja": "スタックから8ビット値を取り出してアキュムレータに読み込みます。\n結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -1618,6 +1726,7 @@
     "name": "PLP",
     "title": "PLP - Pull Processor Status",
     "description": "Pulls an 8 bit value from the stack and into the processor flags.\nThe flags will take on new states as determined by the value pulled.",
+    "description_ja": "スタックから8ビット値を取り出してプロセッサフラグへ読み込みます。\nフラグは取り出した値に応じた新しい状態になります。",
     "affectedFlags": {
       "C": "Set from stack",
       "Z": "Set from stack",
@@ -1638,6 +1747,7 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット左へ移動します。\nビット0には現在のキャリーフラグ値が入り、もとのビット7は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -1654,6 +1764,7 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット左へ移動します。\nビット0には現在のキャリーフラグ値が入り、もとのビット7は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -1670,6 +1781,7 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット左へ移動します。\nビット0には現在のキャリーフラグ値が入り、もとのビット7は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -1686,6 +1798,7 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット左へ移動します。\nビット0には現在のキャリーフラグ値が入り、もとのビット7は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -1702,6 +1815,7 @@
     "name": "ROL",
     "title": "ROL - Rotate Left",
     "description": "Move each of the bits in either A or M one place to the left.\nBit 0 is filled with the current value of the carry flag whilst the old bit 7 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット左へ移動します。\nビット0には現在のキャリーフラグ値が入り、もとのビット7は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 7",
       "Z": "Set if A = 0",
@@ -1718,6 +1832,7 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット右へ移動します。\nビット7には現在のキャリーフラグ値が入り、もとのビット0は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if A = 0",
@@ -1734,6 +1849,7 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット右へ移動します。\nビット7には現在のキャリーフラグ値が入り、もとのビット0は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if A = 0",
@@ -1750,6 +1866,7 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット右へ移動します。\nビット7には現在のキャリーフラグ値が入り、もとのビット0は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if A = 0",
@@ -1766,6 +1883,7 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット右へ移動します。\nビット7には現在のキャリーフラグ値が入り、もとのビット0は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if A = 0",
@@ -1782,6 +1900,7 @@
     "name": "ROR",
     "title": "ROR - Rotate Right",
     "description": "Move each of the bits in either A or M one place to the right.\nBit 7 is filled with the current value of the carry flag whilst the old bit 0 becomes the new carry flag value.",
+    "description_ja": "AまたはMの各ビットを1ビット右へ移動します。\nビット7には現在のキャリーフラグ値が入り、もとのビット0は新しいキャリーフラグ値になります。",
     "affectedFlags": {
       "C": "Set to contents of old bit 0",
       "Z": "Set if A = 0",
@@ -1798,6 +1917,7 @@
     "name": "RTI",
     "title": "RTI - Return from Interrupt",
     "description": "The RTI instruction is used at the end of an interrupt processing routine.\nIt pulls the processor flags from the stack followed by the program counter.",
+    "description_ja": "RTI命令は割り込み処理ルーチンの末尾で使用します。\nスタックからプロセッサフラグを取り出し、その後プログラムカウンタを取り出します。",
     "affectedFlags": {
       "C": "Set from stack",
       "Z": "Set from stack",
@@ -1818,6 +1938,7 @@
     "name": "RTS",
     "title": "RTS - Return from Subroutine",
     "description": "The RTS instruction is used at the end of a subroutine to return to the calling routine.\nIt pulls the program counter (minus one) from the stack.",
+    "description_ja": "RTS命令はサブルーチンの末尾で使用し、呼び出し元ルーチンへ戻ります。\nスタックからプログラムカウンタ（-1）を取り出します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x60",
@@ -1830,6 +1951,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1847,6 +1969,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1864,6 +1987,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1881,6 +2005,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1898,6 +2023,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1915,6 +2041,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1932,6 +2059,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1949,6 +2077,7 @@
     "name": "SBC",
     "title": "SBC - Subtract with Carry",
     "description": "A,Z,C,N = A-M-(1-C)\nThis instruction subtracts the contents of a memory location to the accumulator together with the not of the carry bit.\nIf overflow occurs the carry bit is clear, this enables multiple byte subtraction to be performed.",
+    "description_ja": "この命令は、キャリービットの否定値とともにメモリ位置の内容をアキュムレータから減算します。\nオーバーフローが発生した場合はキャリービットがクリアされ、複数バイト減算を行えるようになります。",
     "affectedFlags": {
       "C": "Clear if overflow in bit 7",
       "Z": "Set if A = 0",
@@ -1966,6 +2095,7 @@
     "name": "SEC",
     "title": "SEC - Set Carry Flag",
     "description": "C = 1\nSet the carry flag to one.",
+    "description_ja": "キャリーフラグを1にします。",
     "affectedFlags": {
       "C": "Set to 1"
     },
@@ -1980,6 +2110,7 @@
     "name": "SED",
     "title": "SED - Set Decimal Flag",
     "description": "D = 1\nSet the decimal mode flag to one.",
+    "description_ja": "デシマルモードフラグを1にします。",
     "affectedFlags": {
       "D": "Set to 1"
     },
@@ -1994,6 +2125,7 @@
     "name": "SEI",
     "title": "SEI - Set Interrupt Disable",
     "description": "I = 1\nSet the interrupt disable flag to one.",
+    "description_ja": "割り込み禁止フラグを1にします。",
     "affectedFlags": {
       "I": "Set to 1"
     },
@@ -2008,6 +2140,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x85",
@@ -2020,6 +2153,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x95",
@@ -2032,6 +2166,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x8D",
@@ -2044,6 +2179,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x9D",
@@ -2056,6 +2192,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x99",
@@ -2068,6 +2205,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x81",
@@ -2080,6 +2218,7 @@
     "name": "STA",
     "title": "STA - Store Accumulator",
     "description": "M = A\nStores the contents of the accumulator into memory.",
+    "description_ja": "アキュムレータの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x91",
@@ -2092,6 +2231,7 @@
     "name": "STX",
     "title": "STX - Store X Register",
     "description": "M = X\nStores the contents of the X register into memory.",
+    "description_ja": "Xレジスタの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x86",
@@ -2104,6 +2244,7 @@
     "name": "STX",
     "title": "STX - Store X Register",
     "description": "M = X\nStores the contents of the X register into memory.",
+    "description_ja": "Xレジスタの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x96",
@@ -2116,6 +2257,7 @@
     "name": "STX",
     "title": "STX - Store X Register",
     "description": "M = X\nStores the contents of the X register into memory.",
+    "description_ja": "Xレジスタの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x8E",
@@ -2128,6 +2270,7 @@
     "name": "STY",
     "title": "STY - Store Y Register",
     "description": "M = Y\nStores the contents of the Y register into memory.",
+    "description_ja": "Yレジスタの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x84",
@@ -2140,6 +2283,7 @@
     "name": "STY",
     "title": "STY - Store Y Register",
     "description": "M = Y\nStores the contents of the Y register into memory.",
+    "description_ja": "Yレジスタの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x94",
@@ -2152,6 +2296,7 @@
     "name": "STY",
     "title": "STY - Store Y Register",
     "description": "M = Y\nStores the contents of the Y register into memory.",
+    "description_ja": "Yレジスタの内容をメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x8C",
@@ -2164,6 +2309,7 @@
     "name": "TAX",
     "title": "TAX - Transfer Accumulator to X",
     "description": "X = A\nCopies the current contents of the accumulator into the X register and sets the zero and negative flags as appropriate.",
+    "description_ja": "アキュムレータの現在値をXレジスタへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -2179,6 +2325,7 @@
     "name": "TAY",
     "title": "TAY - Transfer Accumulator to Y",
     "description": "Y = A\nCopies the current contents of the accumulator into the Y register and sets the zero and negative flags as appropriate.",
+    "description_ja": "アキュムレータの現在値をYレジスタへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if Y = 0",
       "N": "Set if bit 7 of Y is set"
@@ -2194,6 +2341,7 @@
     "name": "TSX",
     "title": "TSX - Transfer Stack Pointer to X",
     "description": "X = S\nCopies the current contents of the stack register into the X register and sets the zero and negative flags as appropriate.",
+    "description_ja": "スタックレジスタの現在値をXレジスタへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if X = 0",
       "N": "Set if bit 7 of X is set"
@@ -2209,6 +2357,7 @@
     "name": "TXA",
     "title": "TXA - Transfer X to Accumulator",
     "description": "A = X\nCopies the current contents of the X register into the accumulator and sets the zero and negative flags as appropriate.",
+    "description_ja": "Xレジスタの現在値をアキュムレータへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -2224,6 +2373,7 @@
     "name": "TXS",
     "title": "TXS - Transfer X to Stack Pointer",
     "description": "S = X\nCopies the current contents of the X register into the stack register.",
+    "description_ja": "Xレジスタの現在値をスタックレジスタへコピーします。",
     "affectedFlags": {},
     "undocumented": false,
     "opcode": "0x9A",
@@ -2236,6 +2386,7 @@
     "name": "TYA",
     "title": "TYA - Transfer Y to Accumulator",
     "description": "A = Y\nCopies the current contents of the Y register into the accumulator and sets the zero and negative flags as appropriate.",
+    "description_ja": "Yレジスタの現在値をアキュムレータへコピーし、結果に応じてゼロフラグとネガティブフラグを設定します。",
     "affectedFlags": {
       "Z": "Set if A = 0",
       "N": "Set if bit 7 of A is set"
@@ -2251,6 +2402,7 @@
     "name": "ANC",
     "title": "ANC",
     "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
+    "description_ja": "メモリの1バイトとアキュムレータでANDを取ります。\n結果が負の場合はキャリーをセットします。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -2267,6 +2419,7 @@
     "name": "ANC",
     "title": "ANC",
     "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
+    "description_ja": "メモリの1バイトとアキュムレータでANDを取ります。\n結果が負の場合はキャリーをセットします。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -2283,6 +2436,7 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2298,6 +2452,7 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2313,6 +2468,7 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2328,6 +2484,7 @@
     "name": "SAX",
     "title": "SAX",
     "description": "AND X register with accumulator and store result in memory.",
+    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2343,6 +2500,7 @@
     "name": "ARR",
     "title": "ARR",
     "description": "AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V.\nIf both bits are 0: clear C and V.\nIf only bit 5 is 1: set V, clear C.\nIf only bit 6 is 1: set C and V.",
+    "description_ja": "メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右ローテートし、ビット5と6を確認します。両方が1ならCをセットしVをクリアします。\n両方のビットが0ならCとVをクリアします。\nビット5のみが1ならVをセットしCをクリアします。\nビット6のみが1ならCとVをセットします。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2360,6 +2518,7 @@
     "name": "ASR",
     "title": "ASR",
     "description": "AND byte with accumulator, then shift right one bit in accumu-lator.",
+    "description_ja": "メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右シフトします。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -2376,6 +2535,7 @@
     "name": "LXA",
     "title": "LXA",
     "description": "AND byte with accumulator, then transfer accumulator to X register.",
+    "description_ja": "メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータをXレジスタへ転送します。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2391,6 +2551,7 @@
     "name": "SHA",
     "title": "SHA",
     "description": "AND X register with accumulator then AND result with 7 and store in memory.",
+    "description_ja": "XレジスタとアキュムレータでANDを取り、その結果を7とANDしてメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9F",
@@ -2403,6 +2564,7 @@
     "name": "SHA",
     "title": "SHA",
     "description": "AND X register with accumulator then AND result with 7 and store in memory.",
+    "description_ja": "XレジスタとアキュムレータでANDを取り、その結果を7とANDしてメモリへ格納します。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x93",
@@ -2415,6 +2577,7 @@
     "name": "SBX",
     "title": "SBX",
     "description": "AND X register with accumulator and store result in X regis-ter, then subtract byte from X register (without borrow).",
+    "description_ja": "XレジスタとアキュムレータでANDを取り結果をXレジスタへ格納し、その後Xレジスタから1バイトを減算します（ボローなし）。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -2431,6 +2594,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2445,6 +2609,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2459,6 +2624,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2473,6 +2639,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2487,6 +2654,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2501,6 +2669,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2515,6 +2684,7 @@
     "name": "DCP",
     "title": "DCP",
     "description": "Subtract 1 from memory (without borrow).",
+    "description_ja": "メモリから1を減算します（ボローなし）。",
     "affectedFlags": {
       "C": "Undocumented"
     },
@@ -2529,6 +2699,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x04",
@@ -2541,6 +2712,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x14",
@@ -2553,6 +2725,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x34",
@@ -2565,6 +2738,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x44",
@@ -2577,6 +2751,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x54",
@@ -2589,6 +2764,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x64",
@@ -2601,6 +2777,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x74",
@@ -2613,6 +2790,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x80",
@@ -2625,6 +2803,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x82",
@@ -2637,6 +2816,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x89",
@@ -2649,6 +2829,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xC2",
@@ -2661,6 +2842,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xD4",
@@ -2673,6 +2855,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xE2",
@@ -2685,6 +2868,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xF4",
@@ -2697,6 +2881,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2714,6 +2899,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2731,6 +2917,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2748,6 +2935,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2765,6 +2953,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2782,6 +2971,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2799,6 +2989,7 @@
     "name": "ISB",
     "title": "ISB",
     "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
+    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -2816,6 +3007,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x02",
@@ -2828,6 +3020,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x12",
@@ -2840,6 +3033,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x22",
@@ -2852,6 +3046,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x32",
@@ -2864,6 +3059,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x42",
@@ -2876,6 +3072,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x52",
@@ -2888,6 +3085,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x62",
@@ -2900,6 +3098,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x72",
@@ -2912,6 +3111,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x92",
@@ -2924,6 +3124,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xB2",
@@ -2936,6 +3137,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xD2",
@@ -2948,6 +3150,7 @@
     "name": "JAM",
     "title": "JAM",
     "description": "Stop program counter (processor lock up).",
+    "description_ja": "プログラムカウンタを停止します（プロセッサロックアップ）。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xF2",
@@ -2960,6 +3163,7 @@
     "name": "LAE",
     "title": "LAE",
     "description": "AND memory with stack pointer, transfer result to accu-mulator, X register and stack pointer.",
+    "description_ja": "メモリとスタックポインタでANDを取り、結果をアキュムレータ、Xレジスタ、スタックポインタへ転送します。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2975,6 +3179,7 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -2990,6 +3195,7 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -3005,6 +3211,7 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -3020,6 +3227,7 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -3035,6 +3243,7 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -3050,6 +3259,7 @@
     "name": "LAX",
     "title": "LAX",
     "description": "Load accumulator and X register with memory.",
+    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented"
@@ -3065,6 +3275,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "description_ja": "何もしません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x1A",
@@ -3077,6 +3288,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "description_ja": "何もしません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x3A",
@@ -3089,6 +3301,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "description_ja": "何もしません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x5A",
@@ -3101,6 +3314,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "description_ja": "何もしません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x7A",
@@ -3113,6 +3327,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "description_ja": "何もしません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xDA",
@@ -3125,6 +3340,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation",
+    "description_ja": "何もしません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xFA",
@@ -3137,6 +3353,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3153,6 +3370,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3169,6 +3387,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3185,6 +3404,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3201,6 +3421,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3217,6 +3438,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3233,6 +3455,7 @@
     "name": "RLA",
     "title": "RLA",
     "description": "Rotate one bit left in memory, then AND accumulator with memory.",
+    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3249,6 +3472,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3266,6 +3490,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3283,6 +3508,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3300,6 +3526,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3317,6 +3544,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3334,6 +3562,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3351,6 +3580,7 @@
     "name": "RRA",
     "title": "RRA",
     "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
+    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3368,6 +3598,7 @@
     "name": "SBC",
     "title": "SBC",
     "description": "The same as the legal opcode $E9 (SBC #byte)",
+    "description_ja": "正規オペコード$E9（SBC #byte）と同じです。",
     "affectedFlags": {
       "N": "Undocumented",
       "V": "Undocumented",
@@ -3385,6 +3616,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3401,6 +3633,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3417,6 +3650,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3433,6 +3667,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3449,6 +3684,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3465,6 +3701,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3481,6 +3718,7 @@
     "name": "SLO",
     "title": "SLO",
     "description": "Shift left one bit in memory, then OR accumulator with memory.",
+    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3497,6 +3735,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3513,6 +3752,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3529,6 +3769,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3545,6 +3786,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3561,6 +3803,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3577,6 +3820,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3593,6 +3837,7 @@
     "name": "SRE",
     "title": "SRE",
     "description": "Shift right one bit in memory, then EOR accumulator with memory.",
+    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
     "affectedFlags": {
       "N": "Undocumented",
       "Z": "Undocumented",
@@ -3609,6 +3854,7 @@
     "name": "SHX",
     "title": "SHX",
     "description": "AND X register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D X AND HIGH(arg) + 1",
+    "description_ja": "Xレジスタと、引数で示す対象アドレス上位バイト+1をANDします。\n結果をメモリへ格納します。\nM = X AND HIGH(arg) + 1",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9E",
@@ -3621,6 +3867,7 @@
     "name": "SHY",
     "title": "SHY",
     "description": "AND Y register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D Y AND HIGH(arg) + 1",
+    "description_ja": "Yレジスタと、引数で示す対象アドレス上位バイト+1をANDします。\n結果をメモリへ格納します。\nM = Y AND HIGH(arg) + 1",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9C",
@@ -3633,6 +3880,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x0C",
@@ -3645,6 +3893,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x1C",
@@ -3657,6 +3906,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x3C",
@@ -3669,6 +3919,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x5C",
@@ -3681,6 +3932,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x7C",
@@ -3693,6 +3945,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xDC",
@@ -3705,6 +3958,7 @@
     "name": "NOP",
     "title": "NOP",
     "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
+    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xFC",
@@ -3717,6 +3971,7 @@
     "name": "ANE",
     "title": "ANE",
     "description": "Exact operation unknown.\nRead the referenced documents for more information and observations.\nAddressing  |Mnemonics  |Opc|Sz | n",
+    "description_ja": "正確な動作は不明です。\n詳細な情報と観察結果は参照ドキュメントを確認してください。\nAddressing | Mnemonics | Opc | Sz | n",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x8B",
@@ -3729,6 +3984,7 @@
     "name": "SHS",
     "title": "SHS",
     "description": "AND X register with accumulator and store result in stack pointer, then AND stack pointer with the high byte of the target address of the argument + 1.\nStore result in memory.\nS =3D X AND A, M =3D S AND HIGH(arg) + 1",
+    "description_ja": "XレジスタとアキュムレータでANDを取り結果をスタックポインタへ格納し、その後スタックポインタと対象アドレス上位バイト+1をANDします。\n結果をメモリへ格納します。\nS = X AND A, M = S AND HIGH(arg) + 1",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9B",

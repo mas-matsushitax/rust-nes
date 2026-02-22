@@ -238,10 +238,24 @@ const generateCpuOpcodes = async () => {
       // --- 関数ブロックの生成 ---
       functionsCode += `    /// # ${first.title}\n`
       functionsCode += `    ///\n`
-      // 説明文内の改行にも /// を付与
-      const descriptionDoc = first.description.split('\n').map(line => `    /// ${line}`).join('\n')
-      
-      functionsCode += `${descriptionDoc}\n`
+      // 英文説明
+      const descriptionDocEn = first.description
+        .split('\n')
+        .map(line => `    /// ${line}`)
+        .join('\n')
+      functionsCode += `${descriptionDocEn}\n`
+
+      // 和文説明（description_ja）
+      if (first.description_ja && first.description_ja.trim().length > 0) {
+        const descriptionDocJa = first.description_ja
+          .split('\n')
+          .map(line => `    /// ${line}`)
+          .join('\n')
+        functionsCode += `    ///\n`
+        functionsCode += `    /// [JA]\n`
+        functionsCode += `${descriptionDocJa}\n`
+      }
+
       functionsCode += affectedFlagsDoc
       functionsCode += tableDoc
       functionsCode += `    pub fn ${methodName}(&mut self, mode: &AddressingMode) {\n`
