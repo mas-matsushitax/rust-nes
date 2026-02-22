@@ -1,0 +1,47 @@
+# Required Opcodes For snake_game GAME_CODE
+
+- Source: `nesemu/src/snake_game.rs` (`GAME_CODE`)
+- Analysis: static control-flow walk from `0x0600`
+- Reachable instructions: 164
+- Unique opcode functions: 27
+
+Priority rule:
+- `P0`: required to start and keep control flow running
+- `P1`: core game-loop logic after startup
+- `P2`: auxiliary paths / lower immediate impact
+
+| Priority | Function (`cpu_opcodes.rs`) | AddressingMode in GAME_CODE | Reachable Count | First PC | Status |
+| --- | --- | --- | ---: | --- | --- |
+| P0 | `jsr` | Absolute | 13 | `0x600` | todo |
+| P0 | `rts` | Implied | 21 | `0x60C` | todo |
+| P0 | `lda` | Immediate, ZeroPage, ZeroPage_X | 32 | `0x60D` | implemented |
+| P0 | `sta` | Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 20 | `0x60F` | implemented |
+| P0 | `jmp` | Absolute | 4 | `0x64A` | todo |
+| P0 | `cmp` | Immediate, ZeroPage | 11 | `0x64F` | todo |
+| P0 | `beq` | Relative | 10 | `0x651` | todo |
+| P0 | `bit` | ZeroPage | 5 | `0x662` | todo |
+| P0 | `bne` | Relative | 8 | `0x664` | todo |
+| P1 | `and` | Immediate | 2 | `0x630` | todo |
+| P1 | `adc` | Immediate | 2 | `0x633` | todo |
+| P1 | `inc` | ZeroPage | 4 | `0x6A0` | todo |
+| P1 | `ldx` | Immediate, ZeroPage | 5 | `0x6A8` | todo |
+| P1 | `inx` | Implied | 2 | `0x6B6` | implemented |
+| P1 | `cpx` | ZeroPage | 1 | `0x6B8` | todo |
+| P1 | `dex` | Implied | 3 | `0x6C5` | todo |
+| P1 | `bpl` | Relative | 1 | `0x6CC` | todo |
+| P1 | `lsr` | Accumulator | 4 | `0x6D0` | todo |
+| P1 | `bcs` | Relative | 5 | `0x6D1` | todo |
+| P1 | `sec` | Implied | 1 | `0x6DE` | todo |
+| P1 | `sbc` | Immediate | 1 | `0x6DF` | todo |
+| P1 | `bcc` | Relative | 1 | `0x6E3` | todo |
+| P1 | `dec` | ZeroPage | 2 | `0x6E6` | todo |
+| P2 | `clc` | Implied | 2 | `0x632` | todo |
+| P2 | `txa` | Implied | 1 | `0x6C6` | todo |
+| P2 | `ldy` | Immediate | 1 | `0x719` | todo |
+| P2 | `nop` | Implied | 2 | `0x72F` | todo |
+
+## Suggested Implementation Order
+
+1. Finish all `P0` entries with `Status = todo`.
+2. Then finish `P1` entries with `Status = todo`.
+3. Finally finish `P2` entries with `Status = todo`.
