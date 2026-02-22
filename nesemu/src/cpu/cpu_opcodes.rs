@@ -454,7 +454,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xE8 | 1 | 2 | Implied | None |
     pub fn inx(&mut self, mode: &AddressingMode) {
-        self.register_x += 1;
+        self.register_x = self.register_x.wrapping_add(1);
         self.update_zero_and_negative_flags(self.register_x);
     }
 
