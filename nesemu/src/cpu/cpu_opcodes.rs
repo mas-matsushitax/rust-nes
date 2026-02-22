@@ -219,7 +219,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xD0 | 2 | 2 | Relative | Branch |
     pub fn bne(&mut self, mode: &AddressingMode) {
-        todo!("bne");
+        let _ = mode;
+        self.branch_cond(!self.is_set(CpuFlag::Zero));
     }
 
     /// # BPL - Branch if Positive
@@ -234,7 +235,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x10 | 2 | 2 | Relative | Branch |
     pub fn bpl(&mut self, mode: &AddressingMode) {
-        todo!("bpl");
+        let _ = mode;
+        self.branch_cond(!self.is_set(CpuFlag::Negative));
     }
 
     /// # BRK - Force Interrupt
@@ -269,7 +271,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x50 | 2 | 2 | Relative | Branch |
     pub fn bvc(&mut self, mode: &AddressingMode) {
-        todo!("bvc");
+        let _ = mode;
+        self.branch_cond(!self.is_set(CpuFlag::Overflow));
     }
 
     /// # BVS - Branch if Overflow Set
@@ -284,7 +287,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x70 | 2 | 2 | Relative | Branch |
     pub fn bvs(&mut self, mode: &AddressingMode) {
-        todo!("bvs");
+        let _ = mode;
+        self.branch_cond(self.is_set(CpuFlag::Overflow));
     }
 
     /// # CLC - Clear Carry Flag

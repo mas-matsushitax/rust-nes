@@ -20,7 +20,7 @@ Priority rule:
 | P0 | `cmp` | Immediate, ZeroPage | 11 | `0x64F` | implemented |
 | P0 | `beq` | Relative | 10 | `0x651` | implemented |
 | P0 | `bit` | ZeroPage | 5 | `0x662` | todo |
-| P0 | `bne` | Relative | 8 | `0x664` | todo |
+| P0 | `bne` | Relative | 8 | `0x664` | implemented |
 | P1 | `and` | Immediate | 2 | `0x630` | implemented |
 | P1 | `adc` | Immediate | 2 | `0x633` | implemented |
 | P1 | `inc` | ZeroPage | 4 | `0x6A0` | todo |
@@ -28,7 +28,7 @@ Priority rule:
 | P1 | `inx` | Implied | 2 | `0x6B6` | implemented |
 | P1 | `cpx` | ZeroPage | 1 | `0x6B8` | todo |
 | P1 | `dex` | Implied | 3 | `0x6C5` | todo |
-| P1 | `bpl` | Relative | 1 | `0x6CC` | todo |
+| P1 | `bpl` | Relative | 1 | `0x6CC` | implemented |
 | P1 | `lsr` | Accumulator | 4 | `0x6D0` | todo |
 | P1 | `bcs` | Relative | 5 | `0x6D1` | implemented |
 | P1 | `sec` | Implied | 1 | `0x6DE` | todo |
