@@ -18,7 +18,7 @@ Priority rule:
 | P0 | `sta` | Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 20 | `0x60F` | implemented |
 | P0 | `jmp` | Absolute | 4 | `0x64A` | todo |
 | P0 | `cmp` | Immediate, ZeroPage | 11 | `0x64F` | implemented |
-| P0 | `beq` | Relative | 10 | `0x651` | todo |
+| P0 | `beq` | Relative | 10 | `0x651` | implemented |
 | P0 | `bit` | ZeroPage | 5 | `0x662` | todo |
 | P0 | `bne` | Relative | 8 | `0x664` | todo |
 | P1 | `and` | Immediate | 2 | `0x630` | implemented |
@@ -35,7 +35,7 @@ Priority rule:
 | P1 | `sbc` | Immediate | 1 | `0x6DF` | todo |
 | P1 | `bcc` | Relative | 1 | `0x6E3` | todo |
 | P1 | `dec` | ZeroPage | 2 | `0x6E6` | todo |
-| P2 | `clc` | Implied | 2 | `0x632` | todo |
+| P2 | `clc` | Implied | 2 | `0x632` | implemented |
 | P2 | `txa` | Implied | 1 | `0x6C6` | todo |
 | P2 | `ldy` | Immediate | 1 | `0x719` | todo |
 | P2 | `nop` | Implied | 2 | `0x72F` | todo |

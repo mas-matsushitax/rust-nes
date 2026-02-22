@@ -3,6 +3,7 @@
 use crate::enums::CpuFlag;
 
 mod cpu_opcodes;
+mod cpu_opcodes_helper;
 mod cpu_call;
 mod cpu_flags;
 mod cpu_addressing_modes;
