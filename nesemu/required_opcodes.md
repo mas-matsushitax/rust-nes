@@ -17,7 +17,7 @@ Priority rule:
 | P0 | `lda` | Immediate, ZeroPage, ZeroPage_X | 32 | `0x60D` | implemented |
 | P0 | `sta` | Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 20 | `0x60F` | implemented |
 | P0 | `jmp` | Absolute | 4 | `0x64A` | todo |
-| P0 | `cmp` | Immediate, ZeroPage | 11 | `0x64F` | todo |
+| P0 | `cmp` | Immediate, ZeroPage | 11 | `0x64F` | implemented |
 | P0 | `beq` | Relative | 10 | `0x651` | todo |
 | P0 | `bit` | ZeroPage | 5 | `0x662` | todo |
 | P0 | `bne` | Relative | 8 | `0x664` | todo |
@@ -30,7 +30,7 @@ Priority rule:
 | P1 | `dex` | Implied | 3 | `0x6C5` | todo |
 | P1 | `bpl` | Relative | 1 | `0x6CC` | todo |
 | P1 | `lsr` | Accumulator | 4 | `0x6D0` | todo |
-| P1 | `bcs` | Relative | 5 | `0x6D1` | todo |
+| P1 | `bcs` | Relative | 5 | `0x6D1` | implemented |
 | P1 | `sec` | Implied | 1 | `0x6DE` | todo |
 | P1 | `sbc` | Immediate | 1 | `0x6DF` | todo |
 | P1 | `bcc` | Relative | 1 | `0x6E3` | todo |

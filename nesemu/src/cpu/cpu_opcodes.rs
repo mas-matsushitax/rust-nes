@@ -146,7 +146,18 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xB0 | 2 | 2 | Relative | Branch |
     pub fn bcs(&mut self, mode: &AddressingMode) {
-        todo!("bcs");
+        // Relative モードの get_operand_address(mode) は
+        // 「分岐先の絶対アドレス」を返す実装になっている。
+        // （現在の program_counter + 1 を基準に signed offset を適用）
+        let target = self.get_operand_address(mode);
+
+        if self.is_set(CpuFlag::Carry) {
+            // このプロジェクトでは cpu_call.rs 側で BCS 実行後に
+            // 常に program_counter += 1（オペランド1byte分）を実行する。
+            // そのため、ここでは target の 1 つ手前を設定しておき、
+            // call() 側の +1 と合成して最終的に target へ着地させる。
+            self.program_counter = target.wrapping_sub(1);
+        }
     }
 
     /// # BEQ - Branch if Equal

@@ -1,5 +1,6 @@
 mod adc;
 mod and_opcode;
+mod bcs;
 mod clc;
 mod cmp;
 mod helpers;
