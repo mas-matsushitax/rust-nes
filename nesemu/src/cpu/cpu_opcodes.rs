@@ -386,7 +386,26 @@ impl CPU {
     /// | 0xC1 | 2 | 6 | Indirect_X | None |
     /// | 0xD1 | 2 | 5 | Indirect_Y | Page |
     pub fn cmp(&mut self, mode: &AddressingMode) {
-        todo!("cmp");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        let a = self.register_a;
+
+        // CMP は「A - M」を内部的に評価してフラグだけ更新する命令で、
+        // 演算結果を A には書き戻さない。
+        //
+        // Carry:
+        // 非符号比較として A >= M なら 1を立てる。
+        self.set_flag_cond(CpuFlag::Carry, a >= operand);
+
+        // Zero:
+        // 値が等しい場合のみ 1。
+        self.set_flag_cond(CpuFlag::Zero, a == operand);
+
+        // Negative:
+        // 8bit 減算結果（A - M）の bit7 をそのまま反映する。
+        // wrapping_sub を使い、6502 と同じ 8bit ラップアラウンド結果を得る。
+        let result = a.wrapping_sub(operand);
+        self.set_flag_cond(CpuFlag::Negative, (result & 0x80) != 0);
     }
 
     /// # CPX - Compare X Register

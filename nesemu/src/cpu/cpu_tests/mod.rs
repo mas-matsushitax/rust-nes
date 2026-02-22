@@ -1,6 +1,7 @@
 mod adc;
 mod and_opcode;
 mod clc;
+mod cmp;
 mod helpers;
 mod inx;
 mod integration;
