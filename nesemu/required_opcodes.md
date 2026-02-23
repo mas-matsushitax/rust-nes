@@ -26,7 +26,7 @@ Priority rule:
 | P1 | `inc` | ZeroPage | 4 | `0x6A0` | todo |
 | P1 | `ldx` | Immediate, ZeroPage | 5 | `0x6A8` | implemented |
 | P1 | `inx` | Implied | 2 | `0x6B6` | implemented |
-| P1 | `cpx` | ZeroPage | 1 | `0x6B8` | todo |
+| P1 | `cpx` | ZeroPage | 1 | `0x6B8` | implemented |
 | P1 | `dex` | Implied | 3 | `0x6C5` | todo |
 | P1 | `bpl` | Relative | 1 | `0x6CC` | implemented |
 | P1 | `lsr` | Accumulator | 4 | `0x6D0` | todo |

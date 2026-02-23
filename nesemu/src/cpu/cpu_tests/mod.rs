@@ -8,6 +8,8 @@ mod bvc;
 mod bvs;
 mod clc;
 mod cmp;
+mod cpx;
+mod cpy;
 mod helpers;
 mod inx;
 mod integration;
