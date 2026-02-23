@@ -1231,7 +1231,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x8A | 1 | 2 | Implied | None |
     pub fn txa(&mut self, mode: &AddressingMode) {
-        todo!("txa");
+        self.register_a = self.register_x;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # TXS - Transfer X to Stack Pointer

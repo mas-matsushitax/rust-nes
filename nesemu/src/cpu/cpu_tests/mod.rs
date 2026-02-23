@@ -21,3 +21,4 @@ mod ldy;
 mod rts;
 mod stack_pointer;
 mod tax;
+mod txa;
