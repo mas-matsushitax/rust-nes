@@ -18,6 +18,7 @@ mod jsr;
 mod lda;
 mod ldx;
 mod ldy;
+mod lsr;
 mod rts;
 mod stack_pointer;
 mod tax;
