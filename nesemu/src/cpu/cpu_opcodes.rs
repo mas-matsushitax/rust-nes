@@ -487,7 +487,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xCA | 1 | 2 | Implied | None |
     pub fn dex(&mut self, mode: &AddressingMode) {
-        todo!("dex");
+        self.register_x = self.register_x.wrapping_sub(1);
+        self.update_zero_and_negative_flags(self.register_x);
     }
 
     /// # DEY - Decrement Y Register

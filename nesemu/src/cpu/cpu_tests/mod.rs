@@ -10,6 +10,7 @@ mod clc;
 mod cmp;
 mod cpx;
 mod cpy;
+mod dex;
 mod helpers;
 mod inx;
 mod integration;
