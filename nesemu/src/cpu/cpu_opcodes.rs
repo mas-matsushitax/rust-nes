@@ -271,9 +271,9 @@ impl CPU {
         let return_addr = self.program_counter.wrapping_add(1);
         self.stack_push_u16(return_addr);
 
-        // スタックへ積むステータスは U ビットを 1 として扱う。
-        // （このプロジェクトの仕様上、Break は push 後にセットする）
-        let pushed_status = self.status | CpuFlag::Unused as u8;
+        // スタックへ積むステータスは B/U ビットを 1 として扱う。
+        // BRK/PHP 由来の push では B=1 が識別情報として使われる。
+        let pushed_status = self.status | CpuFlag::Break as u8 | CpuFlag::Unused as u8;
         self.stack_push(pushed_status);
 
         // 割り込み処理中状態に入るため I フラグをセット。
