@@ -495,7 +495,12 @@ impl CPU {
     /// | 0xCE | 3 | 6 | Absolute | None |
     /// | 0xDE | 3 | 7 | Absolute_X | None |
     pub fn dec(&mut self, mode: &AddressingMode) {
-        todo!("dec");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        let result = operand.wrapping_sub(1);
+        self.mem_write(addr, result);
+        
+        self.update_zero_and_negative_flags(result);
     }
 
     /// # DEX - Decrement X Register
