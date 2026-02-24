@@ -558,7 +558,11 @@ impl CPU {
     /// | 0xEE | 3 | 6 | Absolute | None |
     /// | 0xFE | 3 | 7 | Absolute_X | None |
     pub fn inc(&mut self, mode: &AddressingMode) {
-        todo!("inc");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        let result = operand.wrapping_add(1);
+        self.mem_write(addr, result);
+        self.update_zero_and_negative_flags(result);
     }
 
     /// # INX - Increment X Register

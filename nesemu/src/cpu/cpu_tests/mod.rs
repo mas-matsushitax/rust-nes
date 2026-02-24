@@ -12,6 +12,7 @@ mod cpx;
 mod cpy;
 mod dex;
 mod helpers;
+mod inc;
 mod inx;
 mod integration;
 mod jsr;
