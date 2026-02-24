@@ -31,7 +31,7 @@ Priority rule:
 | P1 | `bpl` | Relative | 1 | `0x6CC` | implemented |
 | P1 | `lsr` | Accumulator | 4 | `0x6D0` | implemented |
 | P1 | `bcs` | Relative | 5 | `0x6D1` | implemented |
-| P1 | `sec` | Implied | 1 | `0x6DE` | todo |
+| P1 | `sec` | Implied | 1 | `0x6DE` | implemented |
 | P1 | `sbc` | Immediate | 1 | `0x6DF` | todo |
 | P1 | `bcc` | Relative | 1 | `0x6E3` | todo |
 | P1 | `dec` | ZeroPage | 2 | `0x6E6` | todo |

@@ -25,6 +25,7 @@ mod ldy;
 mod lsr;
 mod nop;
 mod rts;
+mod sec;
 mod stack_pointer;
 mod tax;
 mod txa;

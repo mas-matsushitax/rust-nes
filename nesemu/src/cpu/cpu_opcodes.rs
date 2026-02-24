@@ -1101,7 +1101,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x38 | 1 | 2 | Implied | None |
     pub fn sec(&mut self, mode: &AddressingMode) {
-        todo!("sec");
+        let _ = mode;
+        self.set_flag(CpuFlag::Carry);
     }
 
     /// # SED - Set Decimal Flag
