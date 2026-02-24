@@ -21,6 +21,7 @@ pub struct CPU {
     pub status: u8,
     pub stack_pointer: u8,
     pub program_counter: u16,
+    pub ignore_brk: bool, // BRKフラグが立っていてもプログラムを終了しないようにするフラグ（cpuテスト時はfalseのままにする）
     memory: [u8; 0xFFFF]
 }
 
@@ -33,6 +34,7 @@ impl CPU {
             status: 0,
             stack_pointer: STACK_POINTER_RESET,
             program_counter: 0,
+            ignore_brk: false,
             memory: [0; 0xFFFF],
         }
     }
@@ -83,10 +85,12 @@ impl CPU {
 
             self.call(opcode);
 
-            // CPU開発時の仮のコード
-            // BRK(0x00)により、Breakフラグがセットされていれば終了する
-            if self.is_set(CpuFlag::Break) {
-                break
+            if !self.ignore_brk {
+                // CPU開発時を想定
+                // BRK(0x00)により、Breakフラグがセットされていれば終了する
+                if self.is_set(CpuFlag::Break) {
+                    break
+                }
             }
         }
     }

@@ -16,7 +16,7 @@ Priority rule:
 | P0 | `rts` | Implied | 21 | `0x60C` | implemented |
 | P0 | `lda` | Immediate, ZeroPage, ZeroPage_X | 32 | `0x60D` | implemented |
 | P0 | `sta` | Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 20 | `0x60F` | implemented |
-| P0 | `jmp` | Absolute | 4 | `0x64A` | todo |
+| P0 | `jmp` | Absolute | 4 | `0x64A` | implemented |
 | P0 | `cmp` | Immediate, ZeroPage | 11 | `0x64F` | implemented |
 | P0 | `beq` | Relative | 10 | `0x651` | implemented |
 | P0 | `bit` | ZeroPage | 5 | `0x662` | implemented |

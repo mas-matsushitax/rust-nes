@@ -16,6 +16,7 @@ mod helpers;
 mod inc;
 mod inx;
 mod integration;
+mod jmp;
 mod jsr;
 mod lda;
 mod ldx;

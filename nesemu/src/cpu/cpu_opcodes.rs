@@ -624,7 +624,11 @@ impl CPU {
     /// | 0x4C | 3 | 3 | Absolute | None |
     /// | 0x6C | 3 | 5 | Indirect | None |
     pub fn jmp(&mut self, mode: &AddressingMode) {
-        todo!("jmp");
+        let target = self.get_operand_address(mode);
+
+        // このプロジェクトでは cpu_call.rs が 3バイト命令分として実行後に PC を +2 する。
+        // その加算と合成して最終的に target に着地させるため、ここでは一旦 (target - 2) を置く。
+        self.program_counter = target.wrapping_sub(2);
     }
 
     /// # JSR - Jump to Subroutine
