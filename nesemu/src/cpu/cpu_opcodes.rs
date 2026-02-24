@@ -1082,7 +1082,40 @@ impl CPU {
     /// | 0xF1 | 2 | 5 | Indirect_Y | Page |
     /// | 0xEB | 2 | 2 | Immediate | None |
     pub fn sbc(&mut self, mode: &AddressingMode) {
-        todo!("sbc");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        let a = self.register_a;
+
+        // SBC の定義は A - M - (1 - C)。
+        // C=1 は「borrow なし」、C=0 は「borrow あり」を意味するため、
+        // 実際に引く量は operand + borrow になる。
+        let carry = if self.is_set(CpuFlag::Carry) { 1u16 } else { 0u16 };
+        let borrow = 1u16 - carry;
+
+        // 8bit 減算をわかりやすく表現するため、
+        // まず u16 へ拡張して「何を引くか」を明示し、最後に下位 8bit を結果とする。
+        let minuend = a as u16;
+        let subtrahend = operand as u16 + borrow;
+        let result16 = minuend.wrapping_sub(subtrahend);
+        let result = (result16 & 0x00ff) as u8;
+
+        // Carry フラグは「borrow が発生しなかったか」を示す。
+        // すなわち minuend >= subtrahend のとき Carry=1。
+        self.set_flag_cond(CpuFlag::Carry, minuend >= subtrahend);
+
+        // Overflow は「符号付き(i8)として見たときの範囲外」を表す。
+        // 減算 A - M では、
+        // 1) A と M の符号が異なる
+        // 2) 結果の符号が A と異なる
+        // の両方を満たすときに発生する。
+        let a_sign = (a & 0x80) != 0;
+        let m_sign = (operand & 0x80) != 0;
+        let r_sign = (result & 0x80) != 0;
+        let overflow = (a_sign != m_sign) && (r_sign != a_sign);
+        self.set_flag_cond(CpuFlag::Overflow, overflow);
+
+        self.register_a = result;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # SEC - Set Carry Flag
