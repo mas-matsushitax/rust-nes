@@ -189,7 +189,12 @@ impl CPU {
     /// | 0x24 | 2 | 3 | ZeroPage | None |
     /// | 0x2C | 3 | 4 | Absolute | None |
     pub fn bit(&mut self, mode: &AddressingMode) {
-        todo!("bit");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        let result = self.register_a & operand;
+        self.set_flag_cond(CpuFlag::Zero, result == 0);
+        self.set_flag_cond(CpuFlag::Overflow, (operand & CpuFlag::Overflow as u8) != 0);
+        self.set_flag_cond(CpuFlag::Negative, (operand & CpuFlag::Negative as u8) != 0);
     }
 
     /// # BMI - Branch if Minus

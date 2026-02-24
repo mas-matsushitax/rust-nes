@@ -2,6 +2,7 @@ mod adc;
 mod and_opcode;
 mod bcs;
 mod beq;
+mod bit;
 mod bne;
 mod bpl;
 mod bvc;
