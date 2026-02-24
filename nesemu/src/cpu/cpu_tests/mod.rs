@@ -1,8 +1,10 @@
 mod adc;
 mod and_opcode;
+mod bcc;
 mod bcs;
 mod beq;
 mod bit;
+mod bmi;
 mod bne;
 mod bpl;
 mod brk;

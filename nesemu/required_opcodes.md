@@ -33,7 +33,7 @@ Priority rule:
 | P1 | `bcs` | Relative | 5 | `0x6D1` | implemented |
 | P1 | `sec` | Implied | 1 | `0x6DE` | implemented |
 | P1 | `sbc` | Immediate | 1 | `0x6DF` | implemented |
-| P1 | `bcc` | Relative | 1 | `0x6E3` | todo |
+| P1 | `bcc` | Relative | 1 | `0x6E3` | implemented |
 | P1 | `dec` | ZeroPage | 2 | `0x6E6` | todo |
 | P2 | `clc` | Implied | 2 | `0x632` | implemented |
 | P2 | `txa` | Implied | 1 | `0x6C6` | implemented |

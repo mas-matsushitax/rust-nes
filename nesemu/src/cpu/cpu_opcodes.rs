@@ -131,7 +131,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x90 | 2 | 2 | Relative | Branch |
     pub fn bcc(&mut self, mode: &AddressingMode) {
-        todo!("bcc");
+        let _ = mode;
+        self.branch_cond(!self.is_set(CpuFlag::Carry));
     }
 
     /// # BCS - Branch if Carry Set
@@ -209,7 +210,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x30 | 2 | 2 | Relative | Branch |
     pub fn bmi(&mut self, mode: &AddressingMode) {
-        todo!("bmi");
+        let _ = mode;
+        self.branch_cond(self.is_set(CpuFlag::Negative));
     }
 
     /// # BNE - Branch if Not Equal
