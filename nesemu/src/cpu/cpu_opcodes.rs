@@ -263,7 +263,11 @@ impl CPU {
     pub fn brk(&mut self, mode: &AddressingMode) {
         let _ = mode;
 
-        // BRK は 2バイト命令として扱われるため、現在 PC（次バイト）+1 を戻り先として退避する。
+        // BRK のオペコード自体は 1 バイトだが、6502 では内部動作上
+        // 「次バイトを埋め込みオペランドとして読み飛ばす命令」として扱われる。
+        // そのため復帰先としてスタックへ積まれる PC は
+        // 「opcode fetch 後の PC（= 次バイト位置）」ではなく、さらに +1 した位置になる。
+        // 結果として BRK は実質的に 2 バイト命令相当の戻り先を保存する。
         let return_addr = self.program_counter.wrapping_add(1);
         self.stack_push_u16(return_addr);
 
