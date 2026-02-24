@@ -815,7 +815,8 @@ impl CPU {
     /// | 0xDC | 3 | 4 | Absolute_X | Page |
     /// | 0xFC | 3 | 4 | Absolute_X | Page |
     pub fn nop(&mut self, mode: &AddressingMode) {
-        todo!("nop");
+        let _ = mode;
+        // 何もしない
     }
 
     /// # ORA - Logical Inclusive OR

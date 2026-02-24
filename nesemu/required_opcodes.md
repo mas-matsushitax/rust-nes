@@ -38,7 +38,7 @@ Priority rule:
 | P2 | `clc` | Implied | 2 | `0x632` | implemented |
 | P2 | `txa` | Implied | 1 | `0x6C6` | implemented |
 | P2 | `ldy` | Immediate | 1 | `0x719` | implemented |
-| P2 | `nop` | Implied | 2 | `0x72F` | todo |
+| P2 | `nop` | Implied | 2 | `0x72F` | implemented |
 
 ## Suggested Implementation Order
 
