@@ -273,7 +273,7 @@ impl CPU {
 
         // 割り込み処理中状態に入るため I フラグをセット。
         self.set_flag(CpuFlag::InterruptDisable);
-        // 現行ランループでは Break フラグを停止条件にも使っているためセットする。
+        // BRK 命令の仕様として Break フラグをセットする。
         self.set_flag(CpuFlag::Break);
 
         // IRQ/BRK ベクタ ($FFFE/$FFFF) を新しい PC とする。
