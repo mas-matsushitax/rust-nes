@@ -22,7 +22,7 @@ pub struct CPU {
     pub stack_pointer: u8,
     pub program_counter: u16,
     pub ignore_brk: bool, // BRKフラグが立っていてもプログラムを終了しないようにするフラグ（cpuテスト時はfalseのままにする）
-    memory: [u8; 0xFFFF]
+    memory: [u8; 0x10000]
 }
 
 impl CPU {
@@ -35,7 +35,7 @@ impl CPU {
             stack_pointer: STACK_POINTER_RESET,
             program_counter: 0,
             ignore_brk: false,
-            memory: [0; 0xFFFF],
+            memory: [0; 0x10000],
         }
     }
 

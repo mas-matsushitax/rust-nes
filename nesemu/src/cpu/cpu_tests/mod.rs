@@ -5,6 +5,7 @@ mod beq;
 mod bit;
 mod bne;
 mod bpl;
+mod brk;
 mod bvc;
 mod bvs;
 mod clc;

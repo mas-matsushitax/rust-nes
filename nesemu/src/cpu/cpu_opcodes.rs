@@ -261,7 +261,23 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x00 | 1 | 7 | Implied | None |
     pub fn brk(&mut self, mode: &AddressingMode) {
+        let _ = mode;
+
+        // BRK は 2バイト命令として扱われるため、現在 PC（次バイト）+1 を戻り先として退避する。
+        let return_addr = self.program_counter.wrapping_add(1);
+        self.stack_push_u16(return_addr);
+
+        // スタックへ積むステータスは B/U ビットを 1 として扱う。
+        let pushed_status = self.status | CpuFlag::Break as u8 | CpuFlag::Unused as u8;
+        self.stack_push(pushed_status);
+
+        // 割り込み処理中状態に入るため I フラグをセット。
+        self.set_flag(CpuFlag::InterruptDisable);
+        // 現行ランループでは Break フラグを停止条件にも使っているためセットする。
         self.set_flag(CpuFlag::Break);
+
+        // IRQ/BRK ベクタ ($FFFE/$FFFF) を新しい PC とする。
+        self.program_counter = self.mem_read_u16(0xFFFE);
     }
 
     /// # BVC - Branch if Overflow Clear
