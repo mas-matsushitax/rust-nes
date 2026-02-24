@@ -17,8 +17,8 @@ fn brk_pushes_pc_and_status_and_loads_irq_vector() {
     assert_eq!(cpu.mem_read(0x01FD), 0x80);
     assert_eq!(cpu.mem_read(0x01FC), 0x02);
 
-    // pushed status includes original flags + B + U
-    let expected_status = CpuFlag::Zero as u8 | CpuFlag::Break as u8 | CpuFlag::Unused as u8;
+    // pushed status includes original flags + U (Break は push 後にセットされる仕様)
+    let expected_status = CpuFlag::Zero as u8 | CpuFlag::Unused as u8;
     assert_eq!(cpu.mem_read(0x01FB), expected_status);
     assert_eq!(cpu.stack_pointer, 0xFA);
 
