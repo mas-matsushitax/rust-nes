@@ -12,8 +12,6 @@ mod snake_game;
 
 use crate::snake_game::GAME_CODE;
 
-const CPU_STEPS_PER_FRAME: usize = 3;
-
 fn main() {
     // init sdl2
     let sdl_context = sdl2::init().unwrap();
@@ -38,17 +36,11 @@ fn main() {
     cpu.reset();
     cpu.load(0x0600, GAME_CODE.to_vec());
 
+    let mut color_state = [0u8; 32 * 32];
     let mut screen_state = [0u8; 32 * 3 * 32];
     let mut rng = rand::thread_rng();
-    let mut cpu_steps = 0usize;
 
     cpu.run_with_callback(move |cpu| {
-        cpu_steps += 1;
-        if cpu_steps < CPU_STEPS_PER_FRAME {
-            return;
-        }
-        cpu_steps = 0;
-
         // ユーザー入力を読み取って、メモリ[0xFF]に書き込む
         handle_user_input(cpu, &mut event_pump);
 
@@ -56,7 +48,7 @@ fn main() {
         cpu.mem_write(0xFE, rng.gen_range(1, 16));
 
         // メモリ上にマップされたスクリーンステータスを読み込む
-        if read_screen_state(cpu, &mut screen_state) {
+        if read_screen_state(cpu, &mut color_state, &mut screen_state) {
             texture.update(None, &screen_state, 32 * 3).unwrap();
 
             // スクリーンステータスに基づいて描画
@@ -65,7 +57,7 @@ fn main() {
         }
 
         // 命令ごとではなくフレーム更新単位で軽く待つ
-        std::thread::sleep(std::time::Duration::new(0, 500_000));
+        std::thread::sleep(std::time::Duration::new(0, 70_000));
     });
 }
 
@@ -120,19 +112,25 @@ fn color(byte: u8) -> Color {
     }
 }
 
-fn read_screen_state(cpu: &CPU, frame: &mut [u8; 32 * 3 * 32]) -> bool {
-    let mut frame_idx = 0;
+fn read_screen_state(
+    cpu: &CPU,
+    color_state: &mut [u8; 32 * 32],
+    frame: &mut [u8; 32 * 3 * 32],
+) -> bool {
     let mut update = false;
-    for i in 0x200..0x600 {
-        let color_idx = cpu.mem_read(i as u16);
-        let (b1, b2, b3) = color(color_idx).rgb();
-        if frame[frame_idx] != b1 || frame[frame_idx + 1] != b2 || frame[frame_idx + 2] != b3 {
-            frame[frame_idx] = b1;
-            frame[frame_idx + 1] = b2;
-            frame[frame_idx + 2] = b3;
-            update = true;
+    for (idx, addr) in (0x200u16..0x600u16).enumerate() {
+        let color_idx = cpu.mem_read(addr);
+        if color_state[idx] == color_idx {
+            continue;
         }
-        frame_idx += 3;
+
+        color_state[idx] = color_idx;
+        let frame_idx = idx * 3;
+        let (b1, b2, b3) = color(color_idx).rgb();
+        frame[frame_idx] = b1;
+        frame[frame_idx + 1] = b2;
+        frame[frame_idx + 2] = b3;
+        update = true;
     }
     update
 }

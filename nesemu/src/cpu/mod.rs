@@ -89,6 +89,7 @@ impl CPU {
             let opcode = self.mem_read(self.program_counter);
             self.program_counter += 1;
 
+            //println!("opcode: {:#04X}", opcode);
             self.call(opcode);
 
             if !self.ignore_brk {
