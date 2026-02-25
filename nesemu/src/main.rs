@@ -27,7 +27,7 @@ fn main() {
     canvas.set_scale(10.0, 10.0).unwrap();
     let creator = canvas.texture_creator();
     let mut texture = creator
-        .create_texture_target(PixelFormatEnum::RGB24, 32, 32)
+        .create_texture_streaming(PixelFormatEnum::RGB24, 32, 32)
         .unwrap();
 
     // init cpu & load program
@@ -48,16 +48,18 @@ fn main() {
         cpu.mem_write(0xFE, rng.gen_range(1, 16));
 
         // メモリ上にマップされたスクリーンステータスを読み込む
-        if read_screen_state(cpu, &mut color_state, &mut screen_state) {
+        let did_update = read_screen_state(cpu, &mut color_state, &mut screen_state);
+        if did_update {
             texture.update(None, &screen_state, 32 * 3).unwrap();
 
             // スクリーンステータスに基づいて描画
             canvas.copy(&texture, None, None).unwrap();
             canvas.present();
+        } else {
+            // 画面更新がないループは軽く待ってビジーループを避ける。
+            // 更新時は present_vsync() 側で待機が入るため追加 sleep は不要。
+            std::thread::sleep(std::time::Duration::new(0, 70_000));
         }
-
-        // 命令ごとではなくフレーム更新単位で軽く待つ
-        std::thread::sleep(std::time::Duration::new(0, 70_000));
     });
 }
 
