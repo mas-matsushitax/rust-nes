@@ -5,12 +5,11 @@ use sdl2::keyboard::Keycode;
 use sdl2::pixels::{Color, PixelFormatEnum};
 
 use crate::cpu::CPU;
+use crate::snake_game::GAME_CODE;
 
 mod cpu;
 mod enums;
 mod snake_game;
-
-use crate::snake_game::GAME_CODE;
 
 fn main() {
     // init sdl2
@@ -22,7 +21,7 @@ fn main() {
         .build()
         .unwrap();
 
-    let mut canvas = window.into_canvas().present_vsync().build().unwrap();
+    let mut canvas = window.into_canvas().accelerated().present_vsync().build().unwrap();
     let mut event_pump = sdl_context.event_pump().unwrap();
     canvas.set_scale(10.0, 10.0).unwrap();
     let creator = canvas.texture_creator();
