@@ -57,7 +57,7 @@ fn main() {
         } else {
             // 画面更新がないループは軽く待ってビジーループを避ける。
             // 更新時は present_vsync() 側で待機が入るため追加 sleep は不要。
-            std::thread::sleep(std::time::Duration::new(0, 70_000));
+            std::thread::sleep(std::time::Duration::from_micros(70));
         }
     });
 }
