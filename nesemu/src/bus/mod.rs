@@ -31,7 +31,7 @@ impl Mem for Bus {
                 todo!("PPU is not supported yet")
             }
             _ => {
-                println!("Ignoreing mem access at {}", addr);
+                println!("Ignoreing mem access at {:#06X}", addr);
                 0
             }
         }
@@ -50,7 +50,7 @@ impl Mem for Bus {
                 todo!("PPU is not supported yet")
             }
             _ => {
-                println!("Ignoreing mem write-access at {}", addr);
+                println!("Ignoreing mem write-access at {:#06X}", addr);
             }
         }
     }
