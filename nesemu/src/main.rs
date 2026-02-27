@@ -11,6 +11,8 @@ mod cpu;
 mod enums;
 mod snake_game;
 
+const CPU_STEPS_PER_CALLBACK: usize = 3;
+
 fn main() {
     // init sdl2
     let sdl_context = sdl2::init().unwrap();
@@ -38,8 +40,15 @@ fn main() {
     let mut color_state = [0u8; 32 * 32];
     let mut screen_state = [0u8; 32 * 3 * 32];
     let mut rng = rand::thread_rng();
+    let mut callback_step_counter = 0usize;
 
     cpu.run_with_callback(move |cpu| {
+        callback_step_counter += 1;
+        if callback_step_counter < CPU_STEPS_PER_CALLBACK {
+            return;
+        }
+        callback_step_counter = 0;
+
         // ユーザー入力を読み取って、メモリ[0xFF]に書き込む
         handle_user_input(cpu, &mut event_pump);
 
