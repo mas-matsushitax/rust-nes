@@ -49,3 +49,6 @@ impl Rom {
         })
     }
 }
+
+#[cfg(test)]
+mod rom_tests;
