@@ -1,4 +1,4 @@
-#![allow(dead_code)]
+#![allow(unused)]
 
 #[derive(Debug, PartialEq)]
 #[allow(non_camel_case_types)]
@@ -36,4 +36,11 @@ pub enum CpuFlag {
     Unused = 0b0010_0000,
     Overflow = 0b0100_0000,
     Negative = 0b1000_0000,
+}
+
+#[derive(Debug, PartialEq)]
+pub enum Mirroring {
+    Vertical,
+    Horizontal,
+    FourScreen,
 }
