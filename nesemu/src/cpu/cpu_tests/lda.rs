@@ -2,6 +2,7 @@ use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
+use crate::traits::Mem;
 
 #[test]
 fn lda_immediate_sets_register_and_flags() {

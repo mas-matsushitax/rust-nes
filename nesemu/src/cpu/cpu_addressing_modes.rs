@@ -1,5 +1,6 @@
-use crate::enums::AddressingMode;
+﻿use crate::enums::AddressingMode;
 use super::CPU;
+use crate::traits::Mem;
 
 impl CPU {
 

@@ -1,6 +1,8 @@
 #![allow(dead_code)]
 
+use crate::bus::Bus;
 use crate::enums::CpuFlag;
+use crate::traits::Mem;
 
 mod cpu_opcodes;
 mod cpu_opcodes_helper;
@@ -22,8 +24,9 @@ pub struct CPU {
     pub stack_pointer: u8,
     pub program_counter: u16,
     pub ignore_brk: bool, // BRKフラグが立っていてもプログラムを終了しないようにするフラグ（cpuテスト時はfalseのままにする）
-    memory: [u8; 0x10000]
+    pub bus: Bus
 }
+
 
 impl CPU {
     pub fn new() -> Self {
@@ -35,29 +38,8 @@ impl CPU {
             stack_pointer: STACK_POINTER_RESET,
             program_counter: 0,
             ignore_brk: false,
-            memory: [0; 0x10000],
+            bus: Bus::new(),
         }
-    }
-
-    pub fn mem_read(&self, addr: u16) -> u8 {
-        self.memory[addr as usize]
-    }
-
-    pub fn mem_write(&mut self, addr: u16, data: u8) {
-        self.memory[addr as usize] = data;
-    }
-
-    pub fn mem_read_u16(&mut self, pos: u16) -> u16 {
-        let lo = self.mem_read(pos) as u16;
-        let hi = self.mem_read(pos + 1) as u16;
-        (hi << 8) | (lo as u16)
-    }
-
-    pub fn mem_write_u16(&mut self, pos: u16, data: u16) {
-        let hi = (data >> 8) as u8;
-        let lo = (data & 0xff) as u8;
-        self.mem_write(pos, lo);
-        self.mem_write(pos + 1, hi);
     }
 
     pub fn reset(&mut self) {
@@ -71,9 +53,10 @@ impl CPU {
     }
 
     pub fn load(&mut self, addr: u16, program: Vec<u8>) {
-        let start = addr as usize;
-        let end = start + program.len();
-        self.memory[start .. end].copy_from_slice(&program[..]);
+        for (offset, byte) in program.iter().enumerate() {
+            let pos = addr.wrapping_add(offset as u16);
+            self.mem_write(pos, *byte);
+        }
         self.mem_write_u16(0xFFFC, addr);
         self.program_counter = addr;
     }
@@ -102,6 +85,25 @@ impl CPU {
         }
     }
 }
+
+impl Mem for CPU {
+    fn mem_read(&self, addr: u16) -> u8 {
+        self.bus.mem_read(addr)
+    }
+
+    fn mem_write(&mut self, addr: u16, data: u8) {
+        self.bus.mem_write(addr, data);
+    }
+
+    fn mem_read_u16(&self, pos: u16) -> u16 {
+        self.bus.mem_read_u16(pos)
+    }
+
+    fn mem_write_u16(&mut self, pos: u16, data: u16) {
+        self.bus.mem_write_u16(pos, data);
+    }
+}
+
 
 // テスト時だけ cpu/cpu_tests/mod.rs をモジュールとして読み込む
 #[cfg(test)]

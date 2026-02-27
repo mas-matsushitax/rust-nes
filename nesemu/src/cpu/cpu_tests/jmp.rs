@@ -2,6 +2,7 @@ use crate::enums::AddressingMode;
 
 use super::super::CPU;
 use super::helpers::run_program;
+use crate::traits::Mem;
 
 #[test]
 fn jmp_absolute_sets_pc_to_target_minus_two_for_call_increment() {

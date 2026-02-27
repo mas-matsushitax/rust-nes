@@ -1,7 +1,8 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
+use crate::traits::Mem;
 
 #[test]
 fn sbc_immediate_subtracts_without_borrow() {

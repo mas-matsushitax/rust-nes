@@ -2,12 +2,12 @@ use crate::enums::{AddressingMode, CpuFlag};
 
 use super::super::CPU;
 use super::helpers::INIT_LOAD_ADDR;
+use crate::traits::Mem;
 
 #[test]
 fn brk_pushes_pc_and_status_and_loads_irq_vector() {
     let mut cpu = CPU::new();
-    cpu.program_counter = 0x8001; // opcode fetch 後を想定
-    cpu.status = CpuFlag::Zero as u8;
+    cpu.program_counter = 0x8001; // opcode fetch 後を想宁E    cpu.status = CpuFlag::Zero as u8;
     cpu.mem_write(0xFFFE, 0x34);
     cpu.mem_write(0xFFFF, 0x12); // vector = 0x1234
 

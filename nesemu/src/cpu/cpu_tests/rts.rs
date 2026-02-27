@@ -1,7 +1,8 @@
-use crate::enums::{AddressingMode, CpuFlag};
+﻿use crate::enums::{AddressingMode, CpuFlag};
 
 use super::super::CPU;
 use super::helpers::INIT_LOAD_ADDR;
+use crate::traits::Mem;
 
 #[test]
 fn rts_pops_return_address_and_sets_pc_plus_one() {

@@ -1,4 +1,5 @@
-use super::CPU;
+﻿use super::CPU;
+use crate::traits::Mem;
 
 impl CPU {
     /// 現在のスタックポインタ値から、スタック実アドレスを計算します。

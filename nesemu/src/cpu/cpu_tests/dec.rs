@@ -2,6 +2,7 @@ use crate::enums::{AddressingMode, CpuFlag};
 
 use super::super::CPU;
 use super::helpers::INIT_LOAD_ADDR;
+use crate::traits::Mem;
 
 #[test]
 fn dec_decrements_memory_value() {

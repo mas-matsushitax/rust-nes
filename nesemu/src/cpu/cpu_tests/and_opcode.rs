@@ -2,6 +2,7 @@ use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
+use crate::traits::Mem;
 
 #[test]
 fn and_immediate_updates_a_and_flags() {

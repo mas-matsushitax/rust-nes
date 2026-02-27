@@ -2,6 +2,7 @@ use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
+use crate::traits::Mem;
 
 #[test]
 fn cpx_immediate_sets_zero_and_carry_when_equal() {

@@ -1,4 +1,5 @@
 use super::super::CPU;
+use crate::traits::Mem;
 
 #[test]
 fn stack_pointer_is_initialized_and_reset_to_fd() {

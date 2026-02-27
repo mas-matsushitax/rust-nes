@@ -1,6 +1,7 @@
 use crate::enums::AddressingMode;
 
 use super::super::CPU;
+use crate::traits::Mem;
 
 #[test]
 fn jsr_pushes_return_address_and_jumps_to_target() {

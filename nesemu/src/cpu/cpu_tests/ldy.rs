@@ -2,6 +2,7 @@ use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
+use crate::traits::Mem;
 
 #[test]
 fn ldy_immediate_loads_y_and_updates_flags() {
