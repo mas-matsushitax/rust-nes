@@ -45,6 +45,7 @@ impl Mem for Bus {
                 self.cpu_vram[mirror_down_addr as usize] = data;
             }
             PPU_REGISTERS ..= PPU_REGISTERS_MIRRORS_END => {
+                // PPUのレジスタの実質有効範囲は0x2000～0x2007
                 let _mirror_down_addr = addr & 0b00100000_00000111;
                 todo!("PPU is not supported yet")
             }
