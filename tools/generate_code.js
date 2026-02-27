@@ -270,6 +270,7 @@ const generateCpuOpcodes = async () => {
     const template = `#![allow(unused_variables)]
 
 use crate::enums::{AddressingMode, CpuFlag};
+use crate::traits::Mem;
 
 use super::CPU;
 

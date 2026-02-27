@@ -1,9 +1,9 @@
-﻿#![allow(unused_variables)]
+#![allow(unused_variables)]
 
 use crate::enums::{AddressingMode, CpuFlag};
+use crate::traits::Mem;
 
 use super::CPU;
-use crate::traits::Mem;
 
 impl CPU {
     /// # ADC - Add with Carry
