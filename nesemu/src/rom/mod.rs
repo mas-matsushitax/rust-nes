@@ -36,9 +36,11 @@ impl Rom {
         let prg_rom_size = raw[4] as usize * PRG_ROM_PAGE_SIZE;
         let chr_rom_size = raw[5] as usize * CHR_ROM_PAGE_SIZE;
 
-        let skip_trainer = raw[6] & 0b100 != 0;
+        // flags6 の bit2 が 1 の場合、512バイトの trainer が存在する
+        let has_trainer = raw[6] & 0b100 != 0;
 
-        let prg_rom_start = 16 + if skip_trainer { 512 } else { 0 };
+        // PRG ROM はヘッダの直後から始まるが、trainer がある場合はその 512 バイト飛ばした後から始まる。
+        let prg_rom_start = 16 + if has_trainer { 512 } else { 0 };
         let chr_rom_start = prg_rom_start + prg_rom_size;
 
         return Ok(Rom {
