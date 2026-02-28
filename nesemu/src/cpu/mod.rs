@@ -10,11 +10,14 @@ mod cpu_call;
 mod cpu_flags;
 mod cpu_addressing_modes;
 mod cpu_stack_pointer;
+pub mod cpu_trace;
 
 // 6502/NES エミュレータでは、リセット直後の SP を 0xFD で扱うのが一般的。
 // 実機ではリセットシーケンス中にスタック操作相当で 3 回デクリメントされるため、
 // 実効的な開始値が 0xFD になる。
 const STACK_POINTER_RESET: u8 = 0xFD;
+
+const FLAGS_RESET: u8 = (CpuFlag::Unused as u8) | (CpuFlag::InterruptDisable as u8);
 
 pub struct CPU {
     pub register_a: u8,
@@ -34,7 +37,7 @@ impl CPU {
             register_a: 0,
             register_x: 0,
             register_y: 0,
-            status: 0,
+            status: FLAGS_RESET,
             stack_pointer: STACK_POINTER_RESET,
             program_counter: 0,
             ignore_brk: false,
@@ -46,7 +49,7 @@ impl CPU {
         self.register_a = 0;
         self.register_x = 0;
         self.register_y = 0;
-        self.status = 0;
+        self.status = FLAGS_RESET;
         self.stack_pointer = STACK_POINTER_RESET;
 
         self.program_counter = self.mem_read_u16(0xFFFC)

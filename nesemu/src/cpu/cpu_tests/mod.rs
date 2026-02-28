@@ -33,3 +33,4 @@ mod sbc;
 mod stack_pointer;
 mod tax;
 mod txa;
+mod trace;
