@@ -634,6 +634,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xE8 | 1 | 2 | Implied | None |
     pub fn inx(&mut self, mode: &AddressingMode) {
+        let _ = mode;
         self.register_x = self.register_x.wrapping_add(1);
         self.update_zero_and_negative_flags(self.register_x);
     }
@@ -655,7 +656,9 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xC8 | 1 | 2 | Implied | None |
     pub fn iny(&mut self, mode: &AddressingMode) {
-        todo!("iny");
+        let _ = mode;
+        self.register_y = self.register_y.wrapping_add(1);
+        self.update_zero_and_negative_flags(self.register_y);
     }
 
     /// # JMP - Jump

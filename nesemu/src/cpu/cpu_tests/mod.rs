@@ -22,6 +22,7 @@ mod dex;
 mod helpers;
 mod inc;
 mod inx;
+mod iny;
 mod integration;
 mod jmp;
 mod jsr;
