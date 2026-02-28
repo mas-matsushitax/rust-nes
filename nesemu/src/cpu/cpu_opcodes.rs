@@ -347,6 +347,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x18 | 1 | 2 | Implied | None |
     pub fn clc(&mut self, mode: &AddressingMode) {
+        let _ = mode;
         self.clear_flag(CpuFlag::Carry);
     }
 
@@ -366,7 +367,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xD8 | 1 | 2 | Implied | None |
     pub fn cld(&mut self, mode: &AddressingMode) {
-        todo!("cld");
+        let _ = mode;
+        self.clear_flag(CpuFlag::Decimal);
     }
 
     /// # CLI - Clear Interrupt Disable
@@ -385,7 +387,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x58 | 1 | 2 | Implied | None |
     pub fn cli(&mut self, mode: &AddressingMode) {
-        todo!("cli");
+        let _ = mode;
+        self.clear_flag(CpuFlag::InterruptDisable);
     }
 
     /// # CLV - Clear Overflow Flag
@@ -404,7 +407,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xB8 | 1 | 2 | Implied | None |
     pub fn clv(&mut self, mode: &AddressingMode) {
-        todo!("clv");
+        let _ = mode;
+        self.clear_flag(CpuFlag::Overflow);
     }
 
     /// # CMP - Compare
