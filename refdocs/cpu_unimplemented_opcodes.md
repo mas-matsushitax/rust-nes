@@ -22,8 +22,8 @@
 | LAX | 0xA3, 0xA7, 0xAF, 0xB3, 0xB7, 0xBF | Absolute, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_Y | 2, 3 | unimplemented |
 | LXA | 0xAB | Immediate | 2 | unimplemented |
 | ORA | 0x01, 0x05, 0x09, 0x0D, 0x11, 0x15, 0x19, 0x1D | Absolute, Absolute_X, Absolute_Y, Immediate, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
-| PHA | 0x48 | Implied | 1 | unimplemented |
-| PHP | 0x08 | Implied | 1 | unimplemented |
+| PHA | 0x48 | Implied | 1 | implemented |
+| PHP | 0x08 | Implied | 1 | implemented |
 | PLA | 0x68 | Implied | 1 | unimplemented |
 | PLP | 0x28 | Implied | 1 | unimplemented |
 | RLA | 0x23, 0x27, 0x2F, 0x33, 0x37, 0x3B, 0x3F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
