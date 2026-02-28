@@ -65,11 +65,13 @@ NVUB DIZC
 - 2A03（NES CPU）は BCD 演算を実行しないため、D を変えても ADC/SBC の計算方式は変わらない。
 
 ### `CpuFlag::Break` (B, bit4)
+- B (Break) は実際のフラグではなく、スタックへ push されるときだけ値が作られる。PLP/RTI で取り出すときは B は無視される（=復元されない）。(masswerk.at (https://www.masswerk.at/6502/6502_instruction_set.html?utm_source=openai))
 - CPU 内部に常駐する通常フラグというより、**push されるステータス値上の意味**として使われる。
 - NMI/IRQ で push されるときは 0、BRK/PHP で push されるときは 1。
 - IRQ と BRK は同じベクタを使うため、スタック上の B 値で区別する実装がある。
 
 ### `CpuFlag::Unused` (U, bit5)
+- bit5（Unused/Reserved）は常に 1 として扱われる。P をスタックへ保存/復元するときも 1 にするのが前提。
 - CPU 動作への直接効果はない。
 - スタックへ push されるステータス値では 1 として扱われる。
 

@@ -976,7 +976,10 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x28 | 1 | 4 | Implied | None |
     pub fn plp(&mut self, mode: &AddressingMode) {
-        todo!("plp");
+        let _ = mode;
+        let popped = self.stack_pop();
+        // PLP はスタックから復元した値のうち、B は 0 にし U は 1 にするのが 6502 の仕様。
+        self.status = (popped & !(CpuFlag::Break as u8)) | (CpuFlag::Unused as u8);
     }
 
     /// # ROL - Rotate Left

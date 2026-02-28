@@ -33,6 +33,7 @@ mod nop;
 mod pha;
 mod php;
 mod pla;
+mod plp;
 mod rts;
 mod sec;
 mod sed;
