@@ -1054,7 +1054,24 @@ impl CPU {
     /// | 0x6E | 3 | 6 | Absolute | None |
     /// | 0x7E | 3 | 7 | Absolute_X | None |
     pub fn ror(&mut self, mode: &AddressingMode) {
-        todo!("ror");
+        let carry = if self.is_set(CpuFlag::Carry) { 1u8 } else { 0u8 };
+
+        if mode == &AddressingMode::Accumulator {
+            let bit0 = self.register_a & 0x01;
+            self.set_flag_cond(CpuFlag::Carry, bit0 == 1);
+            self.register_a >>= 1;
+            self.register_a |= carry << 7;
+            self.update_zero_and_negative_flags(self.register_a);
+        } else {
+            let addr = self.get_operand_address(mode);
+            let operand = self.mem_read(addr);
+            let bit0 = operand & 0x01;
+            self.set_flag_cond(CpuFlag::Carry, bit0 == 1);
+            let mut result = operand >> 1;
+            result |= carry << 7;
+            self.mem_write(addr, result);
+            self.update_zero_and_negative_flags(result);
+        }
     }
 
     /// # RTI - Return from Interrupt

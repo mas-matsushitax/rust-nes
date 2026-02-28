@@ -41,6 +41,7 @@ mod pla;
 mod plp;
 mod rts;
 mod rti;
+mod ror;
 mod sec;
 mod sed;
 mod sbc;
