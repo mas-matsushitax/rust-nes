@@ -891,7 +891,10 @@ impl CPU {
     /// | 0x01 | 2 | 6 | Indirect_X | None |
     /// | 0x11 | 2 | 5 | Indirect_Y | Page |
     pub fn ora(&mut self, mode: &AddressingMode) {
-        todo!("ora");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        self.register_a = self.register_a | operand;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # PHA - Push Accumulator
