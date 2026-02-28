@@ -39,7 +39,7 @@
 | SHS | 0x9B | Absolute_Y | 3 | unimplemented |
 | SHX | 0x9E | Absolute_Y | 3 | unimplemented |
 | SHY | 0x9C | Absolute_X | 3 | unimplemented |
-| SLO | 0x03, 0x07, 0x0F, 0x13, 0x17, 0x1B, 0x1F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
+| SLO | 0x03, 0x07, 0x0F, 0x13, 0x17, 0x1B, 0x1F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | implemented |
 | SRE | 0x43, 0x47, 0x4F, 0x53, 0x57, 0x5B, 0x5F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | STX | 0x86, 0x8E, 0x96 | Absolute, ZeroPage, ZeroPage_Y | 2, 3 | implemented |
 | STY | 0x84, 0x8C, 0x94 | Absolute, ZeroPage, ZeroPage_X | 2, 3 | implemented |

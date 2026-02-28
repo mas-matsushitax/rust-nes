@@ -50,6 +50,7 @@ mod sax;
 mod sec;
 mod sed;
 mod sbc;
+mod slo;
 mod stx;
 mod sta;
 mod sty;

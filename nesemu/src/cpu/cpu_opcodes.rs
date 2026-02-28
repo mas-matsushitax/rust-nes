@@ -1802,7 +1802,8 @@ impl CPU {
     /// | 0x03 | 2 | 8 | Indirect_X | None |
     /// | 0x13 | 2 | 8 | Indirect_Y | None |
     pub fn slo(&mut self, mode: &AddressingMode) {
-        todo!("slo");
+        self.asl(mode);
+        self.ora(mode);
     }
 
     /// # SRE
