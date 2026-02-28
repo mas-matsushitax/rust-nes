@@ -902,7 +902,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x48 | 1 | 3 | Implied | None |
     pub fn pha(&mut self, mode: &AddressingMode) {
-        todo!("pha");
+        let _ = mode;
+        self.stack_push(self.register_a);
     }
 
     /// # PHP - Push Processor Status
@@ -917,7 +918,11 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x08 | 1 | 3 | Implied | None |
     pub fn php(&mut self, mode: &AddressingMode) {
-        todo!("php");
+        let _ = mode;
+        // PHP はスタックへ押す値に B(Brake) と U(Unused) を立てるのが 6502 の仕様。
+        // CPU内部の status には B が常に反映されるわけではないため、push 時に明示的に OR する。
+        let pushed_status = self.status | (CpuFlag::Break as u8) | (CpuFlag::Unused as u8);
+        self.stack_push(pushed_status);
     }
 
     /// # PLA - Pull Accumulator

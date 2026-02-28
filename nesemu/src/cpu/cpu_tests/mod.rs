@@ -27,6 +27,8 @@ mod ldx;
 mod ldy;
 mod lsr;
 mod nop;
+mod pha;
+mod php;
 mod rts;
 mod sec;
 mod sed;
