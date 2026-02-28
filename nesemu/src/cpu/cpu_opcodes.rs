@@ -584,7 +584,10 @@ impl CPU {
     /// | 0x41 | 2 | 6 | Indirect_X | None |
     /// | 0x51 | 2 | 5 | Indirect_Y | Page |
     pub fn eor(&mut self, mode: &AddressingMode) {
-        todo!("eor");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        self.register_a = self.register_a ^ operand;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # INC - Increment Memory

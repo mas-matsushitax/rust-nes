@@ -14,7 +14,7 @@
 | CLV | 0xB8 | Implied | 1 | implemented |
 | DCP | 0xC3, 0xC7, 0xCF, 0xD3, 0xD7, 0xDB, 0xDF | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | DEY | 0x88 | Implied | 1 | unimplemented |
-| EOR | 0x41, 0x45, 0x49, 0x4D, 0x51, 0x55, 0x59, 0x5D | Absolute, Absolute_X, Absolute_Y, Immediate, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
+| EOR | 0x41, 0x45, 0x49, 0x4D, 0x51, 0x55, 0x59, 0x5D | Absolute, Absolute_X, Absolute_Y, Immediate, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | implemented |
 | INY | 0xC8 | Implied | 1 | unimplemented |
 | ISB | 0xE3, 0xE7, 0xEF, 0xF3, 0xF7, 0xFB, 0xFF | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | JAM | 0x02, 0x12, 0x22, 0x32, 0x42, 0x52, 0x62, 0x72, 0x92, 0xB2, 0xD2, 0xF2 | Implied | 1 | unimplemented |
