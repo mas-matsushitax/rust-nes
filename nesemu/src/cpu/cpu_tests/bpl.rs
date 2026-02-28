@@ -1,31 +1,32 @@
-use crate::enums::{AddressingMode, CpuFlag};
+﻿use crate::enums::{AddressingMode, CpuFlag};
 
 use super::super::CPU;
 use super::helpers::run_program;
 use crate::traits::Mem;
+use super::helpers::INIT_LOAD_ADDR;
 
 #[test]
 fn bpl_taken_sets_pc_to_target_minus_one_for_call_increment() {
     let mut cpu = CPU::new();
     cpu.clear_flag(CpuFlag::Negative);
-    cpu.program_counter = 0x8001;
-    cpu.mem_write(0x8001, 0x02); // relative +2
+    cpu.program_counter = INIT_LOAD_ADDR + 1;
+    cpu.mem_write(INIT_LOAD_ADDR + 1, 0x02); // relative +2
 
     cpu.bpl(&AddressingMode::Relative);
 
-    assert_eq!(cpu.program_counter, 0x8003);
+    assert_eq!(cpu.program_counter, INIT_LOAD_ADDR + 3);
 }
 
 #[test]
 fn bpl_not_taken_keeps_program_counter() {
     let mut cpu = CPU::new();
     cpu.set_flag(CpuFlag::Negative);
-    cpu.program_counter = 0x8001;
-    cpu.mem_write(0x8001, 0x20);
+    cpu.program_counter = INIT_LOAD_ADDR + 1;
+    cpu.mem_write(INIT_LOAD_ADDR + 1, 0x20);
 
     cpu.bpl(&AddressingMode::Relative);
 
-    assert_eq!(cpu.program_counter, 0x8001);
+    assert_eq!(cpu.program_counter, INIT_LOAD_ADDR + 1);
 }
 
 #[test]

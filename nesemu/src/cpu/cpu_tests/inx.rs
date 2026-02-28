@@ -1,4 +1,4 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;

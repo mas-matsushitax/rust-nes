@@ -1,4 +1,5 @@
-use super::super::CPU;
+﻿use super::super::CPU;
+use super::helpers::{attach_rom_with_vectors, INIT_LOAD_ADDR};
 use crate::traits::Mem;
 
 #[test]
@@ -7,6 +8,7 @@ fn stack_pointer_is_initialized_and_reset_to_fd() {
     assert_eq!(cpu.stack_pointer, 0xFD);
 
     cpu.stack_pointer = 0x80;
+    attach_rom_with_vectors(&mut cpu, INIT_LOAD_ADDR, INIT_LOAD_ADDR, INIT_LOAD_ADDR);
     cpu.reset();
 
     assert_eq!(cpu.stack_pointer, 0xFD);

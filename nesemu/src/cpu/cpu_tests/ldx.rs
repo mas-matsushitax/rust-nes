@@ -1,4 +1,4 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
@@ -39,9 +39,9 @@ fn ldx_zero_page_y_loads_from_memory() {
 fn ldx_absolute_y_loads_from_memory() {
     let mut cpu = CPU::new();
     cpu.register_y = 0x04;
-    cpu.mem_write(0x2004, 0x77);
+    cpu.mem_write(0x0204, 0x77);
 
-    run_program(&mut cpu, vec![0xBE, 0x00, 0x20, 0x00]);
+    run_program(&mut cpu, vec![0xBE, 0x00, 0x02, 0x00]);
 
     assert_eq!(cpu.register_x, 0x77);
 }

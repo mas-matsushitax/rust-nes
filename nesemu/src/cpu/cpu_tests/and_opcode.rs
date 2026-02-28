@@ -1,4 +1,4 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
@@ -29,8 +29,8 @@ fn and_zero_page_can_set_zero_flag() {
 fn and_absolute_x_can_set_negative_flag() {
     let mut cpu = CPU::new();
     cpu.register_x = 0x03;
-    cpu.mem_write(0x2003, 0x80);
-    run_program(&mut cpu, vec![0xA9, 0xFF, 0x3D, 0x00, 0x20, 0x00]);
+    cpu.mem_write(0x0203, 0x80);
+    run_program(&mut cpu, vec![0xA9, 0xFF, 0x3D, 0x00, 0x02, 0x00]);
 
     assert_eq!(cpu.register_a, 0x80);
     assert!(!cpu.is_set(CpuFlag::Zero));

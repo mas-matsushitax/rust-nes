@@ -1,4 +1,4 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 
 use super::super::CPU;
 use super::helpers::run_program;
@@ -42,7 +42,7 @@ fn adc_sets_carry_on_unsigned_overflow() {
 #[test]
 fn adc_sets_overflow_on_signed_overflow() {
     let mut cpu = CPU::new();
-    // 0x50(+80) + 0x50(+80) = 0xA0(-96) となり符号付きでオーバーフロー。
+    // 0x50(+80) + 0x50(+80) = 0xA0(-96) なのでオーバーフロー
     run_program(&mut cpu, vec![0xA9, 0x50, 0x69, 0x50, 0x00]);
 
     assert_eq!(cpu.register_a, 0xA0);
