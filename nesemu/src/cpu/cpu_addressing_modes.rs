@@ -104,9 +104,11 @@ impl CPU {
     ///
     /// ---
     ///
-    /// ## Indirect Indexed (Indirect),Y
-    /// - EN: ZeroPage pointer → add Y to resulting 16-bit address.
-    /// - JP: ZeroPageポインタ取得後、Yを加算。
+            /// ## Indirect Indexed (Indirect),Y
+            /// - EN: ZeroPage pointer → add Y to resulting 16-bit address.
+            ///       The high byte is read from (base + 1) within zero page (wraps).
+            /// - JP: ZeroPageポインタ取得後、Yを加算。
+            ///       上位バイトは (base + 1) を ZeroPage 内で読んで構成する。
     ///
     /// Example:
     ///     LDA ($40),Y
@@ -190,7 +192,9 @@ impl CPU {
 
             AddressingMode::Indirect_Y => {
                 let base = self.mem_read(addr);
-                let deref_base = self.mem_read_u16(base as u16);
+                let lo = self.mem_read(base as u16);
+                let hi = self.mem_read(base.wrapping_add(1) as u16);
+                let deref_base = ((hi as u16) << 8) | lo as u16;
                 deref_base.wrapping_add(self.register_y as u16)
             }
 
