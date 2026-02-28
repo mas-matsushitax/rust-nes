@@ -128,7 +128,18 @@ impl CPU {
     /// | 0x0E | 3 | 6 | Absolute | None |
     /// | 0x1E | 3 | 7 | Absolute_X | None |
     pub fn asl(&mut self, mode: &AddressingMode) {
-        todo!("asl");
+        if mode == &AddressingMode::Accumulator {
+            self.set_flag_cond(CpuFlag::Carry, self.register_a & 0x80 != 0);
+            self.register_a = self.register_a << 1;
+            self.update_zero_and_negative_flags(self.register_a);
+        } else {
+            let addr = self.get_operand_address(mode);
+            let operand = self.mem_read(addr);
+            self.set_flag_cond(CpuFlag::Carry, operand & 0x80 != 0);
+            let result = operand << 1;
+            self.mem_write(addr, result);
+            self.update_zero_and_negative_flags(result);
+        }
     }
 
     /// # BCC - Branch if Carry Clear

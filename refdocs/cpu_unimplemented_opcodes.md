@@ -7,7 +7,7 @@
 | ANC | 0x0B, 0x2B | Immediate | 2 | unimplemented |
 | ANE | 0x8B | Immediate | 2 | unimplemented |
 | ARR | 0x6B | Immediate | 2 | unimplemented |
-| ASL | 0x06, 0x0A, 0x0E, 0x16, 0x1E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | unimplemented |
+| ASL | 0x06, 0x0A, 0x0E, 0x16, 0x1E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | implemented |
 | ASR | 0x4B | Immediate | 2 | unimplemented |
 | CLD | 0xD8 | Implied | 1 | implemented |
 | CLI | 0x58 | Implied | 1 | implemented |

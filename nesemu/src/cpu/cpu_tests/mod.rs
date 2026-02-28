@@ -1,5 +1,6 @@
 ﻿mod adc;
 mod and_opcode;
+mod asl;
 mod bcc;
 mod bcs;
 mod beq;
