@@ -33,8 +33,8 @@
 | RTI | 0x40 | Implied | 1 | unimplemented |
 | SAX | 0x83, 0x87, 0x8F, 0x97 | Absolute, Indirect_X, ZeroPage, ZeroPage_Y | 2, 3 | unimplemented |
 | SBX | 0xCB | Immediate | 2 | unimplemented |
-| SED | 0xF8 | Implied | 1 | unimplemented |
-| SEI | 0x78 | Implied | 1 | unimplemented |
+| SED | 0xF8 | Implied | 1 | implemented |
+| SEI | 0x78 | Implied | 1 | implemented |
 | SHA | 0x93, 0x9F | Absolute_Y, Indirect_Y | 2, 3 | unimplemented |
 | SHS | 0x9B | Absolute_Y | 3 | unimplemented |
 | SHX | 0x9E | Absolute_Y | 3 | unimplemented |

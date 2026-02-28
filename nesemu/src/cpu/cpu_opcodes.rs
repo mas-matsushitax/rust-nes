@@ -1173,7 +1173,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xF8 | 1 | 2 | Implied | None |
     pub fn sed(&mut self, mode: &AddressingMode) {
-        todo!("sed");
+        let _ = mode;
+        self.set_flag(CpuFlag::Decimal);
     }
 
     /// # SEI - Set Interrupt Disable
@@ -1192,7 +1193,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x78 | 1 | 2 | Implied | None |
     pub fn sei(&mut self, mode: &AddressingMode) {
-        todo!("sei");
+        let _ = mode;
+        self.set_flag(CpuFlag::InterruptDisable);
     }
 
     /// # STA - Store Accumulator
