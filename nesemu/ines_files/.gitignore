@@ -1,4 +1,5 @@
 *
 !.gitignore
+!snake.nes
 !test_bad_magic.nes
 !test_ok.nes
