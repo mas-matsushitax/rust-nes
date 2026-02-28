@@ -53,6 +53,7 @@ mod sec;
 mod sed;
 mod sbc;
 mod slo;
+mod sre;
 mod stx;
 mod sta;
 mod sty;

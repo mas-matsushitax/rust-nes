@@ -1831,7 +1831,8 @@ impl CPU {
     /// | 0x43 | 2 | 8 | Indirect_X | None |
     /// | 0x53 | 2 | 8 | Indirect_Y | None |
     pub fn sre(&mut self, mode: &AddressingMode) {
-        todo!("sre");
+        self.lsr(mode);
+        self.eor(mode);
     }
 
     /// # SHX
