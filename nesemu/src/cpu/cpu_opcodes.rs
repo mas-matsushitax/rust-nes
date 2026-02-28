@@ -1749,7 +1749,8 @@ impl CPU {
     /// | 0x23 | 2 | 8 | Indirect_X | None |
     /// | 0x33 | 2 | 8 | Indirect_Y | None |
     pub fn rla(&mut self, mode: &AddressingMode) {
-        todo!("rla");
+        self.rol(mode);
+        self.and(mode);
     }
 
     /// # RRA
@@ -1776,7 +1777,8 @@ impl CPU {
     /// | 0x63 | 2 | 8 | Indirect_X | None |
     /// | 0x73 | 2 | 8 | Indirect_Y | None |
     pub fn rra(&mut self, mode: &AddressingMode) {
-        todo!("rra");
+        self.ror(mode);
+        self.adc(mode);
     }
 
     /// # SLO
