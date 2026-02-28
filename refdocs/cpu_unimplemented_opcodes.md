@@ -27,7 +27,7 @@
 | PLA | 0x68 | Implied | 1 | implemented |
 | PLP | 0x28 | Implied | 1 | implemented |
 | RLA | 0x23, 0x27, 0x2F, 0x33, 0x37, 0x3B, 0x3F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
-| ROL | 0x26, 0x2A, 0x2E, 0x36, 0x3E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | unimplemented |
+| ROL | 0x26, 0x2A, 0x2E, 0x36, 0x3E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | implemented |
 | ROR | 0x66, 0x6A, 0x6E, 0x76, 0x7E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | implemented |
 | RRA | 0x63, 0x67, 0x6F, 0x73, 0x77, 0x7B, 0x7F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | RTI | 0x40 | Implied | 1 | implemented |

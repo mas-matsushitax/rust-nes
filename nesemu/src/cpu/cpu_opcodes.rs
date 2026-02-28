@@ -1028,7 +1028,22 @@ impl CPU {
     /// | 0x2E | 3 | 6 | Absolute | None |
     /// | 0x3E | 3 | 7 | Absolute_X | None |
     pub fn rol(&mut self, mode: &AddressingMode) {
-        todo!("rol");
+        let carry = if self.is_set(CpuFlag::Carry) {1u8} else {0u8};
+
+        if mode == &AddressingMode::Accumulator {
+            self.set_flag_cond(CpuFlag::Carry, self.register_a & 0x80 != 0);
+            self.register_a = self.register_a << 1;
+            self.register_a |= carry;
+            self.update_zero_and_negative_flags(self.register_a);
+        } else {
+            let addr = self.get_operand_address(mode);
+            let operand = self.mem_read(addr);
+            self.set_flag_cond(CpuFlag::Carry, operand & 0x80 != 0);
+            let mut result = operand << 1;
+            result |= carry;
+            self.mem_write(addr, result);
+            self.update_zero_and_negative_flags(result);
+        }
     }
 
     /// # ROR - Rotate Right
