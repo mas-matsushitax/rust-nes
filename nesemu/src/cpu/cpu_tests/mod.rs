@@ -44,6 +44,7 @@ mod rts;
 mod rti;
 mod rol;
 mod ror;
+mod sax;
 mod sec;
 mod sed;
 mod sbc;

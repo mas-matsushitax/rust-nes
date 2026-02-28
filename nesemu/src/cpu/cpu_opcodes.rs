@@ -1503,7 +1503,10 @@ impl CPU {
     /// | 0x83 | 2 | 6 | Indirect_X | None |
     /// | 0x8F | 3 | 4 | Absolute | None |
     pub fn sax(&mut self, mode: &AddressingMode) {
-        todo!("sax");
+        let addr = self.get_operand_address(mode);
+        let result = self.register_a & self.register_x;
+        self.mem_write(addr, result);
+        self.update_zero_and_negative_flags(result);
     }
 
     /// # ARR
