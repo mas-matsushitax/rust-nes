@@ -1233,7 +1233,8 @@ impl CPU {
     /// | 0x96 | 2 | 4 | ZeroPage_Y | None |
     /// | 0x8E | 3 | 4 | Absolute | None |
     pub fn stx(&mut self, mode: &AddressingMode) {
-        todo!("stx");
+        let addr = self.get_operand_address(mode);
+        self.mem_write(addr, self.register_x);
     }
 
     /// # STY - Store Y Register
@@ -1251,7 +1252,8 @@ impl CPU {
     /// | 0x94 | 2 | 4 | ZeroPage_X | None |
     /// | 0x8C | 3 | 4 | Absolute | None |
     pub fn sty(&mut self, mode: &AddressingMode) {
-        todo!("sty");
+        let addr = self.get_operand_address(mode);
+        self.mem_write(addr, self.register_y);
     }
 
     /// # TAX - Transfer Accumulator to X
