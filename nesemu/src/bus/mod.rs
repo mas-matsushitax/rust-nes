@@ -1,14 +1,30 @@
-use crate::traits::Mem;
+use crate::{rom::Rom, traits::Mem};
 
 pub struct Bus {
-    cpu_vram: [u8; 2048]
+    cpu_vram: [u8; 2048],
+    rom: Option<Rom>,
 }
 
 impl Bus {
     pub fn new() -> Self {
         Bus {
-            cpu_vram: [0; 2048]
+            cpu_vram: [0; 2048],
+            rom: None,
         }
+    }
+
+    pub fn set_rom(&mut self, rom: Rom) {
+        self.rom = Some(rom);
+    }
+
+    fn read_prg_rom(&self, mut addr: u16) -> u8 {
+        let rom = self.rom.as_ref().expect("ROM is not set");
+        addr -= 0x8000;
+        if rom.prg_rom.len() == 0x4000 && addr >= 0x4000 {
+            // mirror if needed
+            addr = addr % 0x4000;
+        }
+        rom.prg_rom[addr as usize]
     }
 }
 
@@ -30,6 +46,7 @@ impl Mem for Bus {
                 let _mirror_down_addr = addr & 0b00100000_00000111;
                 todo!("PPU is not supported yet")
             }
+            0x8000..=0xFFFF => self.read_prg_rom(addr),
             _ => {
                 println!("Ignoreing mem access at {:#06X}", addr);
                 0
@@ -49,6 +66,9 @@ impl Mem for Bus {
                 let _mirror_down_addr = addr & 0b00100000_00000111;
                 todo!("PPU is not supported yet")
             }
+            0x8000..=0xFFFF => {
+                panic!("Attempt to write to Cartridge ROM space")                
+            },
             _ => {
                 println!("Ignoreing mem write-access at {:#06X}", addr);
             }
