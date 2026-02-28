@@ -105,11 +105,15 @@ fn get_operand_address(cpu: &CPU, mode: &AddressingMode, pc: u16) -> u16 {
         AddressingMode::Indirect_X => {
             let base = cpu.mem_read(pc);
             let ptr = base.wrapping_add(cpu.register_x);
-            cpu.mem_read_u16(ptr as u16)
+            let lo = cpu.mem_read(ptr as u16);
+            let hi = cpu.mem_read(ptr.wrapping_add(1) as u16);
+            ((hi as u16) << 8) | (lo as u16)
         }
         AddressingMode::Indirect_Y => {
             let base = cpu.mem_read(pc);
-            let deref_base = cpu.mem_read_u16(base as u16);
+            let lo = cpu.mem_read(base as u16);
+            let hi = cpu.mem_read(base.wrapping_add(1) as u16);
+            let deref_base = ((hi as u16) << 8) | (lo as u16);
             deref_base.wrapping_add(cpu.register_y as u16)
         }
         AddressingMode::Accumulator | AddressingMode::Implied => 0,
