@@ -20,6 +20,7 @@ struct OpCode {
     code: u8,
     len: u8,
     mnemonic: String,
+    name: String,
     mode: AddressingMode,
 }
 
@@ -34,16 +35,18 @@ fn opcode_map() -> &'static HashMap<u8, OpCode> {
         for def in defs {
             let code = parse_hex_opcode(&def.opcode);
             let mode = parse_addressing_mode(&def.addressing_mode);
+            let name = def.name;
             map.insert(
                 code,
                 OpCode {
                     code,
                     len: def.bytes,
                     mnemonic: if def.undocumented {
-                        format!("*{}", def.name)
+                        format!("*{}", name)
                     } else {
-                        def.name
+                        name.clone()
                     },
+                    name,
                     mode,
                 },
             );
@@ -196,7 +199,13 @@ pub fn trace(cpu: &CPU) -> String {
                         format!("${:04x}", address)
                     }
                 }
-                AddressingMode::Absolute => format!("${:04x} = {:02x}", mem_addr, stored_value),
+                AddressingMode::Absolute => {
+                    if ops.name == "JSR" || ops.name == "JMP" {
+                        format!("${:04x}", mem_addr)
+                    } else {
+                        format!("${:04x} = {:02x}", mem_addr, stored_value)
+                    }
+                }
                 AddressingMode::Absolute_X => format!(
                     "${:04x},X @ {:04x} = {:02x}",
                     address, mem_addr, stored_value
