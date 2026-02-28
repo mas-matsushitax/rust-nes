@@ -4,7 +4,7 @@ import url from 'node:url'
 
 const generateCpuCall = async () => {
   const __dirname = url.fileURLToPath(new URL('.', import.meta.url))
-  const inputPath = path.join(__dirname, "defs", "opscode_defs.json")
+  const inputPath = path.join(__dirname, "..", "refdocs", "opscode_defs.json")
   const outputPath = path.join(__dirname, "..", "nesemu", "src", "cpu", "cpu_call.rs")
   try {
     const rawData = await readFile(inputPath, "utf-8")
@@ -185,7 +185,7 @@ const _mergeCpuOpcodeBodies = (newContent, backupContent) => {
 
 const generateCpuOpcodes = async () => {
   const __dirname = url.fileURLToPath(new URL('.', import.meta.url))
-  const inputPath = path.join(__dirname, "defs", "opscode_defs.json")
+  const inputPath = path.join(__dirname, "..", "refdocs", "opscode_defs.json")
   const outputPath = path.join(__dirname, "..", "nesemu", "src", "cpu", "cpu_opcodes.rs")
   const backupPath = path.join(__dirname, "..", "nesemu", "src", "cpu", "cpu_opcodes_bak.rs")
 
