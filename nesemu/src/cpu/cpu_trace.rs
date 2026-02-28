@@ -11,6 +11,7 @@ struct OpCodeDef {
     name: String,
     opcode: String,
     bytes: u8,
+    undocumented: bool,
     #[serde(rename = "addressingMode")]
     addressing_mode: String,
 }
@@ -38,7 +39,11 @@ fn opcode_map() -> &'static HashMap<u8, OpCode> {
                 OpCode {
                     code,
                     len: def.bytes,
-                    mnemonic: def.name,
+                    mnemonic: if def.undocumented {
+                        format!("*{}", def.name)
+                    } else {
+                        def.name
+                    },
                     mode,
                 },
             );
