@@ -45,5 +45,5 @@
 | STY | 0x84, 0x8C, 0x94 | Absolute, ZeroPage, ZeroPage_X | 2, 3 | implemented |
 | TAY | 0xA8 | Implied | 1 | implemented |
 | TSX | 0xBA | Implied | 1 | implemented |
-| TXS | 0x9A | Implied | 1 | unimplemented |
-| TYA | 0x98 | Implied | 1 | unimplemented |
+| TXS | 0x9A | Implied | 1 | implemented |
+| TYA | 0x98 | Implied | 1 | implemented |

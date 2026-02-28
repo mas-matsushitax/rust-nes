@@ -1386,7 +1386,8 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x9A | 1 | 2 | Implied | None |
     pub fn txs(&mut self, mode: &AddressingMode) {
-        todo!("txs");
+        let _ = mode;
+        self.stack_pointer = self.register_x;
     }
 
     /// # TYA - Transfer Y to Accumulator
@@ -1406,7 +1407,9 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x98 | 1 | 2 | Implied | None |
     pub fn tya(&mut self, mode: &AddressingMode) {
-        todo!("tya");
+        let _ = mode;
+        self.register_a = self.register_y;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # ANC
