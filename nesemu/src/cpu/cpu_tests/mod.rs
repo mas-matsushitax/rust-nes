@@ -39,6 +39,7 @@ mod php;
 mod pla;
 mod plp;
 mod rts;
+mod rti;
 mod sec;
 mod sed;
 mod sbc;

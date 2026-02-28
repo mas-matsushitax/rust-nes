@@ -1069,7 +1069,13 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x40 | 1 | 6 | Implied | None |
     pub fn rti(&mut self, mode: &AddressingMode) {
-        todo!("rti");
+        let _ = mode;
+        let popped = self.stack_pop();
+        // スタックから復元した値のうち、B は 0 にし U は 1 にするのが 6502 の仕様。
+        self.status = (popped & !(CpuFlag::Break as u8)) | (CpuFlag::Unused as u8);
+
+        let return_addr = self.stack_pop_u16();
+        self.program_counter = return_addr;
     }
 
     /// # RTS - Return from Subroutine
