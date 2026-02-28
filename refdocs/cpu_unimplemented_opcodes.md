@@ -43,7 +43,7 @@
 | SRE | 0x43, 0x47, 0x4F, 0x53, 0x57, 0x5B, 0x5F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | STX | 0x86, 0x8E, 0x96 | Absolute, ZeroPage, ZeroPage_Y | 2, 3 | implemented |
 | STY | 0x84, 0x8C, 0x94 | Absolute, ZeroPage, ZeroPage_X | 2, 3 | implemented |
-| TAY | 0xA8 | Implied | 1 | unimplemented |
-| TSX | 0xBA | Implied | 1 | unimplemented |
+| TAY | 0xA8 | Implied | 1 | implemented |
+| TSX | 0xBA | Implied | 1 | implemented |
 | TXS | 0x9A | Implied | 1 | unimplemented |
 | TYA | 0x98 | Implied | 1 | unimplemented |

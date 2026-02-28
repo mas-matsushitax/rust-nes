@@ -1302,6 +1302,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xAA | 1 | 2 | Implied | None |
     pub fn tax(&mut self, mode: &AddressingMode) {
+        let _ = mode;
         self.register_x = self.register_a;
         self.update_zero_and_negative_flags(self.register_x);
     }
@@ -1323,7 +1324,9 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xA8 | 1 | 2 | Implied | None |
     pub fn tay(&mut self, mode: &AddressingMode) {
-        todo!("tay");
+        let _ = mode;
+        self.register_y = self.register_a;
+        self.update_zero_and_negative_flags(self.register_y);
     }
 
     /// # TSX - Transfer Stack Pointer to X
@@ -1343,7 +1346,9 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xBA | 1 | 2 | Implied | None |
     pub fn tsx(&mut self, mode: &AddressingMode) {
-        todo!("tsx");
+        let _ = mode;
+        self.register_x = self.stack_pointer;
+        self.update_zero_and_negative_flags(self.register_x);
     }
 
     /// # TXA - Transfer X to Accumulator
@@ -1363,6 +1368,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x8A | 1 | 2 | Implied | None |
     pub fn txa(&mut self, mode: &AddressingMode) {
+        let _ = mode;
         self.register_a = self.register_x;
         self.update_zero_and_negative_flags(self.register_a);
     }

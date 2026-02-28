@@ -47,6 +47,8 @@ mod sta;
 mod sty;
 mod stack_pointer;
 mod tax;
+mod tay;
+mod tsx;
 mod txa;
 mod sei;
 mod trace;
