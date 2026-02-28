@@ -93,10 +93,11 @@ impl CPU {
     ///
     /// ---
     ///
-    /// ## Indexed Indirect (Indirect,X)
-    /// - EN: (ZeroPage + X) → 16-bit pointer.
-    ///       Zero page wraparound applies.
-    /// - JP: (ZeroPage + X) をポインタとして16bit取得。
+            /// ## Indexed Indirect (Indirect,X)
+            /// - EN: (ZeroPage + X) → 16-bit pointer (wraps within zero page).
+            ///       The high byte is read from (ptr + 1) in zero page.
+            /// - JP: (ZeroPage + X) をポインタとして16bit取得（ZeroPage内でラップ）。
+            ///       上位バイトは (ptr + 1) を ZeroPage 内で読んで構成する。
     ///
     /// Example:
     ///     LDA ($40,X)
@@ -182,7 +183,9 @@ impl CPU {
             AddressingMode::Indirect_X => {
                 let base = self.mem_read(addr);
                 let ptr = base.wrapping_add(self.register_x);
-                self.mem_read_u16(ptr as u16)
+                let lo = self.mem_read(ptr as u16);
+                let hi = self.mem_read(ptr.wrapping_add(1) as u16);
+                ((hi as u16) << 8) | lo as u16
             }
 
             AddressingMode::Indirect_Y => {
