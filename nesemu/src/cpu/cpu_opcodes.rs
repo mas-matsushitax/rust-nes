@@ -1649,7 +1649,8 @@ impl CPU {
     /// | 0xE3 | 2 | 8 | Indirect_X | None |
     /// | 0xF3 | 2 | 8 | Indirect_Y | None |
     pub fn isb(&mut self, mode: &AddressingMode) {
-        todo!("isb");
+        self.inc(mode);
+        self.sbc(mode);
     }
 
     /// # JAM

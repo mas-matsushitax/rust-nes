@@ -26,6 +26,7 @@ mod helpers;
 mod inc;
 mod inx;
 mod iny;
+mod isb;
 mod integration;
 mod jmp;
 mod jsr;
