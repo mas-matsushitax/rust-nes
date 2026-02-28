@@ -2581,8 +2581,8 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Equivalent to DEC value then CMP value.",
-    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
+    "description": "Equivalent to DEC value then CMP value, except supporting more addressing modes. LDA #$FF followed by DCP can be used to check if the decrement underflows, which is useful for multi-byte decrements.",
+    "description_ja": "DEC命令の後にCMP命令を実行することと同等だが、より多くのアドレッシングモードをサポートする。LDA #$FFを実行した後にDCPを使用することで、デクリメント（減算）の結果としてアンダーフローが発生したかどうかを確認でき、マルチバイトの減算処理に役立つ。",
     "affectedFlags": {
       "N": "Set if result bit7 set",
       "Z": "Set if result is zero",

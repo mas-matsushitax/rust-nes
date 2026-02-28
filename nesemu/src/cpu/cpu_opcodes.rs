@@ -1600,10 +1600,10 @@ impl CPU {
 
     /// # DCP
     ///
-    /// Equivalent to DEC value then CMP value.
+    /// Equivalent to DEC value then CMP value, except supporting more addressing modes. LDA #$FF followed by DCP can be used to check if the decrement underflows, which is useful for multi-byte decrements.
     ///
     /// [JA]
-    /// メモリを DEC した後に CMP を行うのと同等。
+    /// DEC命令の後にCMP命令を実行することと同等だが、より多くのアドレッシングモードをサポートする。LDA #$FFを実行した後にDCPを使用することで、デクリメント（減算）の結果としてアンダーフローが発生したかどうかを確認でき、マルチバイトの減算処理に役立つ。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Set if result bit7 set
@@ -1621,7 +1621,8 @@ impl CPU {
     /// | 0xC3 | 2 | 8 | Indirect_X | None |
     /// | 0xD3 | 2 | 8 | Indirect_Y | None |
     pub fn dcp(&mut self, mode: &AddressingMode) {
-        todo!("dcp");
+        self.dec(mode);
+        self.cmp(mode);
     }
 
     /// # ISB
