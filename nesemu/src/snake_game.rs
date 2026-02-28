@@ -1,3 +1,5 @@
+#![allow(unused)]
+
 use rand::Rng;
 use sdl2::EventPump;
 use sdl2::event::Event;
