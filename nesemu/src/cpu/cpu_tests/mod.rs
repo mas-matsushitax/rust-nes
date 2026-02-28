@@ -29,6 +29,7 @@ mod lsr;
 mod nop;
 mod pha;
 mod php;
+mod pla;
 mod rts;
 mod sec;
 mod sed;

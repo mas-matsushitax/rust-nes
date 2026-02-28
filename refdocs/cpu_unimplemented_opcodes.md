@@ -24,7 +24,7 @@
 | ORA | 0x01, 0x05, 0x09, 0x0D, 0x11, 0x15, 0x19, 0x1D | Absolute, Absolute_X, Absolute_Y, Immediate, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | PHA | 0x48 | Implied | 1 | implemented |
 | PHP | 0x08 | Implied | 1 | implemented |
-| PLA | 0x68 | Implied | 1 | unimplemented |
+| PLA | 0x68 | Implied | 1 | implemented |
 | PLP | 0x28 | Implied | 1 | unimplemented |
 | RLA | 0x23, 0x27, 0x2F, 0x33, 0x37, 0x3B, 0x3F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | ROL | 0x26, 0x2A, 0x2E, 0x36, 0x3E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | unimplemented |

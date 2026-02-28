@@ -943,7 +943,10 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x68 | 1 | 4 | Implied | None |
     pub fn pla(&mut self, mode: &AddressingMode) {
-        todo!("pla");
+        let _ = mode;
+        let stack_value = self.stack_pop();
+        self.register_a = stack_value;
+        self.update_zero_and_negative_flags(self.register_a);
     }
 
     /// # PLP - Pull Processor Status
