@@ -39,6 +39,7 @@ mod pha;
 mod php;
 mod pla;
 mod plp;
+mod lax;
 mod rts;
 mod rti;
 mod rol;

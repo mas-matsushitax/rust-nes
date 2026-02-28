@@ -19,7 +19,7 @@
 | ISB | 0xE3, 0xE7, 0xEF, 0xF3, 0xF7, 0xFB, 0xFF | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | JAM | 0x02, 0x12, 0x22, 0x32, 0x42, 0x52, 0x62, 0x72, 0x92, 0xB2, 0xD2, 0xF2 | Implied | 1 | unimplemented |
 | LAE | 0xBB | Absolute_Y | 3 | unimplemented |
-| LAX | 0xA3, 0xA7, 0xAF, 0xB3, 0xB7, 0xBF | Absolute, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_Y | 2, 3 | unimplemented |
+| LAX | 0xA3, 0xA7, 0xAF, 0xB3, 0xB7, 0xBF | Absolute, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_Y | 2, 3 | implemented |
 | LXA | 0xAB | Immediate | 2 | unimplemented |
 | ORA | 0x01, 0x05, 0x09, 0x0D, 0x11, 0x15, 0x19, 0x1D | Absolute, Absolute_X, Absolute_Y, Immediate, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | implemented |
 | PHA | 0x48 | Implied | 1 | implemented |

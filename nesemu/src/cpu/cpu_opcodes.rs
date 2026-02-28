@@ -1725,7 +1725,11 @@ impl CPU {
     /// | 0xA3 | 2 | 6 | Indirect_X | None |
     /// | 0xB3 | 2 | 5 | Indirect_Y | Page |
     pub fn lax(&mut self, mode: &AddressingMode) {
-        todo!("lax");
+        let addr = self.get_operand_address(mode);
+        let operand = self.mem_read(addr);
+        self.register_a = operand;
+        self.register_x = operand;
+        self.update_zero_and_negative_flags(operand);
     }
 
     /// # RLA
