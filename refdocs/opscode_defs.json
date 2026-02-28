@@ -3180,8 +3180,8 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Shortcut for LDA value then TAX.",
-    "description_ja": "LDA の後に TAX を行うのと同等。",
+    "description": "Load accumulator and X register with memory(Shortcut for LDA value then TAX).",
+    "description_ja": "アキュムレータおよびXレジスタにメモリの値をロードする(LDA の後に TAX を行うのと同等)。",
     "affectedFlags": {
       "N": "Set if result bit7 set",
       "Z": "Set if result is zero"

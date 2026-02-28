@@ -1500,7 +1500,6 @@ impl CPU {
         let addr = self.get_operand_address(mode);
         let result = self.register_a & self.register_x;
         self.mem_write(addr, result);
-        self.update_zero_and_negative_flags(result);
     }
 
     /// # ARR
@@ -1699,10 +1698,10 @@ impl CPU {
 
     /// # LAX
     ///
-    /// Shortcut for LDA value then TAX.
+    /// Load accumulator and X register with memory(Shortcut for LDA value then TAX).
     ///
     /// [JA]
-    /// LDA の後に TAX を行うのと同等。
+    /// アキュムレータおよびXレジスタにメモリの値をロードする(LDA の後に TAX を行うのと同等)。
     ///
     /// ## Affected Flags
     /// - **Negative Flag**: Set if result bit7 set

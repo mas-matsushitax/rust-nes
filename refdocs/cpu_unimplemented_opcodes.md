@@ -31,7 +31,7 @@
 | ROR | 0x66, 0x6A, 0x6E, 0x76, 0x7E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | implemented |
 | RRA | 0x63, 0x67, 0x6F, 0x73, 0x77, 0x7B, 0x7F | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | RTI | 0x40 | Implied | 1 | implemented |
-| SAX | 0x83, 0x87, 0x8F, 0x97 | Absolute, Indirect_X, ZeroPage, ZeroPage_Y | 2, 3 | unimplemented |
+| SAX | 0x83, 0x87, 0x8F, 0x97 | Absolute, Indirect_X, ZeroPage, ZeroPage_Y | 2, 3 | implemented |
 | SBX | 0xCB | Immediate | 2 | unimplemented |
 | SED | 0xF8 | Implied | 1 | implemented |
 | SEI | 0x78 | Implied | 1 | implemented |
