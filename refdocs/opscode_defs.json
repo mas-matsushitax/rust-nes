@@ -2401,12 +2401,12 @@
   {
     "name": "ANC",
     "title": "ANC",
-    "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
-    "description_ja": "メモリの1バイトとアキュムレータでANDを取ります。\n結果が負の場合はキャリーをセットします。",
+    "description": "Does AND #i, setting N and Z based on the result. Then it copies N (bit 7) to C.",
+    "description_ja": "AND #i を実行し、結果に応じて N/Z を設定。その後 N(ビット7) を C にコピーする。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Copy of N (bit 7)"
     },
     "undocumented": true,
     "opcode": "0x0B",
@@ -2418,12 +2418,12 @@
   {
     "name": "ANC",
     "title": "ANC",
-    "description": "AND byte with accumulator.\nIf result is negative then carry is set.",
-    "description_ja": "メモリの1バイトとアキュムレータでANDを取ります。\n結果が負の場合はキャリーをセットします。",
+    "description": "Does AND #i, setting N and Z based on the result. Then it copies N (bit 7) to C.",
+    "description_ja": "AND #i を実行し、結果に応じて N/Z を設定。その後 N(ビット7) を C にコピーする。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Copy of N (bit 7)"
     },
     "undocumented": true,
     "opcode": "0x2B",
@@ -2435,12 +2435,9 @@
   {
     "name": "SAX",
     "title": "SAX",
-    "description": "AND X register with accumulator and store result in memory.",
-    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
-    "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
-    },
+    "description": "Stores the bitwise AND of A and X. No flags are affected.",
+    "description_ja": "A と X の AND をメモリに格納。フラグは影響しない。",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x87",
     "bytes": 2,
@@ -2451,12 +2448,9 @@
   {
     "name": "SAX",
     "title": "SAX",
-    "description": "AND X register with accumulator and store result in memory.",
-    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
-    "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
-    },
+    "description": "Stores the bitwise AND of A and X. No flags are affected.",
+    "description_ja": "A と X の AND をメモリに格納。フラグは影響しない。",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x97",
     "bytes": 2,
@@ -2467,12 +2461,9 @@
   {
     "name": "SAX",
     "title": "SAX",
-    "description": "AND X register with accumulator and store result in memory.",
-    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
-    "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
-    },
+    "description": "Stores the bitwise AND of A and X. No flags are affected.",
+    "description_ja": "A と X の AND をメモリに格納。フラグは影響しない。",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x83",
     "bytes": 2,
@@ -2483,12 +2474,9 @@
   {
     "name": "SAX",
     "title": "SAX",
-    "description": "AND X register with accumulator and store result in memory.",
-    "description_ja": "XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。",
-    "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
-    },
+    "description": "Stores the bitwise AND of A and X. No flags are affected.",
+    "description_ja": "A と X の AND をメモリに格納。フラグは影響しない。",
+    "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x8F",
     "bytes": 3,
@@ -2499,13 +2487,13 @@
   {
     "name": "ARR",
     "title": "ARR",
-    "description": "AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V.\nIf both bits are 0: clear C and V.\nIf only bit 5 is 1: set V, clear C.\nIf only bit 6 is 1: set C and V.",
-    "description_ja": "メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右ローテートし、ビット5と6を確認します。両方が1ならCをセットしVをクリアします。\n両方のビットが0ならCとVをクリアします。\nビット5のみが1ならVをセットしCをクリアします。\nビット6のみが1ならCとVをセットします。",
+    "description": "Similar to AND #i then ROR A, except sets the flags differently. N and Z are normal, but C is bit 6 and V is bit 6 xor bit 5.",
+    "description_ja": "AND #i の後に ROR A を行うのに近いが、フラグの扱いが異なる。N/Z は通常通り、C はビット6、V はビット6 XOR ビット5。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 6",
+      "V": "Set to bit6 XOR bit5"
     },
     "undocumented": true,
     "opcode": "0x6B",
@@ -2517,12 +2505,12 @@
   {
     "name": "ASR",
     "title": "ASR",
-    "description": "AND byte with accumulator, then shift right one bit in accumu-lator.",
-    "description_ja": "メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右シフトします。",
+    "description": "Equivalent to AND #i then LSR A.",
+    "description_ja": "AND #i の後に LSR A を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original A"
     },
     "undocumented": true,
     "opcode": "0x4B",
@@ -2576,12 +2564,12 @@
   {
     "name": "SBX",
     "title": "SBX",
-    "description": "AND X register with accumulator and store result in X regis-ter, then subtract byte from X register (without borrow).",
-    "description_ja": "XレジスタとアキュムレータでANDを取り結果をXレジスタへ格納し、その後Xレジスタから1バイトを減算します（ボローなし）。",
+    "description": "Sets X to (A AND X) - #value without borrow, and updates N, Z, C. Also called SBX.",
+    "description_ja": "X = (A AND X) - 即値(借り無し) として計算し、N/Z/C を更新。SBX とも呼ばれる。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow"
     },
     "undocumented": true,
     "opcode": "0xCB",
@@ -2593,10 +2581,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xC7",
@@ -2608,10 +2598,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xD7",
@@ -2623,10 +2615,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xCF",
@@ -2638,10 +2632,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xDF",
@@ -2653,10 +2649,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xDB",
@@ -2668,10 +2666,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xC3",
@@ -2683,10 +2683,12 @@
   {
     "name": "DCP",
     "title": "DCP",
-    "description": "Subtract 1 from memory (without borrow).",
-    "description_ja": "メモリから1を減算します（ボローなし）。",
+    "description": "Equivalent to DEC value then CMP value.",
+    "description_ja": "メモリを DEC した後に CMP を行うのと同等。",
     "affectedFlags": {
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if A >= value"
     },
     "undocumented": true,
     "opcode": "0xD3",
@@ -2698,8 +2700,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x04",
@@ -2711,8 +2713,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x14",
@@ -2724,8 +2726,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x34",
@@ -2737,8 +2739,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x44",
@@ -2750,8 +2752,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x54",
@@ -2763,8 +2765,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x64",
@@ -2776,8 +2778,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x74",
@@ -2789,8 +2791,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads an immediate byte and ignores it (skip byte).",
+    "description_ja": "即値1バイトを読み捨てる(スキップ)。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x80",
@@ -2802,8 +2804,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads an immediate byte and ignores it (skip byte).",
+    "description_ja": "即値1バイトを読み捨てる(スキップ)。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x82",
@@ -2815,8 +2817,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads an immediate byte and ignores it (skip byte).",
+    "description_ja": "即値1バイトを読み捨てる(スキップ)。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x89",
@@ -2828,8 +2830,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads an immediate byte and ignores it (skip byte).",
+    "description_ja": "即値1バイトを読み捨てる(スキップ)。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xC2",
@@ -2841,8 +2843,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xD4",
@@ -2854,8 +2856,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads an immediate byte and ignores it (skip byte).",
+    "description_ja": "即値1バイトを読み捨てる(スキップ)。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xE2",
@@ -2867,8 +2869,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (double NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（ダブルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xF4",
@@ -2880,13 +2882,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xE7",
@@ -2898,13 +2900,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xF7",
@@ -2916,13 +2918,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xEF",
@@ -2934,13 +2936,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xFF",
@@ -2952,13 +2954,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xFB",
@@ -2970,13 +2972,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xE3",
@@ -2988,13 +2990,13 @@
   {
     "name": "ISB",
     "title": "ISB",
-    "description": "Increase memory by one, then subtract memory from accu-mulator (with borrow).",
-    "description_ja": "メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。",
+    "description": "Equivalent to INC value then SBC value.",
+    "description_ja": "メモリを INC した後に SBC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if no borrow",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0xF3",
@@ -3178,11 +3180,11 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Load accumulator and X register with memory.",
-    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
+    "description": "Shortcut for LDA value then TAX.",
+    "description_ja": "LDA の後に TAX を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero"
     },
     "undocumented": true,
     "opcode": "0xA7",
@@ -3194,11 +3196,11 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Load accumulator and X register with memory.",
-    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
+    "description": "Shortcut for LDA value then TAX.",
+    "description_ja": "LDA の後に TAX を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero"
     },
     "undocumented": true,
     "opcode": "0xB7",
@@ -3210,11 +3212,11 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Load accumulator and X register with memory.",
-    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
+    "description": "Shortcut for LDA value then TAX.",
+    "description_ja": "LDA の後に TAX を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero"
     },
     "undocumented": true,
     "opcode": "0xAF",
@@ -3226,11 +3228,11 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Load accumulator and X register with memory.",
-    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
+    "description": "Shortcut for LDA value then TAX.",
+    "description_ja": "LDA の後に TAX を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero"
     },
     "undocumented": true,
     "opcode": "0xBF",
@@ -3242,11 +3244,11 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Load accumulator and X register with memory.",
-    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
+    "description": "Shortcut for LDA value then TAX.",
+    "description_ja": "LDA の後に TAX を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero"
     },
     "undocumented": true,
     "opcode": "0xA3",
@@ -3258,11 +3260,11 @@
   {
     "name": "LAX",
     "title": "LAX",
-    "description": "Load accumulator and X register with memory.",
-    "description_ja": "メモリ値をアキュムレータとXレジスタへ読み込みます。",
+    "description": "Shortcut for LDA value then TAX.",
+    "description_ja": "LDA の後に TAX を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero"
     },
     "undocumented": true,
     "opcode": "0xB3",
@@ -3274,8 +3276,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation",
-    "description_ja": "何もしません。",
+    "description": "No-operation. Does nothing.",
+    "description_ja": "NOP。何もしない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x1A",
@@ -3287,8 +3289,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation",
-    "description_ja": "何もしません。",
+    "description": "No-operation. Does nothing.",
+    "description_ja": "NOP。何もしない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x3A",
@@ -3300,8 +3302,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation",
-    "description_ja": "何もしません。",
+    "description": "No-operation. Does nothing.",
+    "description_ja": "NOP。何もしない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x5A",
@@ -3313,8 +3315,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation",
-    "description_ja": "何もしません。",
+    "description": "No-operation. Does nothing.",
+    "description_ja": "NOP。何もしない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x7A",
@@ -3326,8 +3328,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation",
-    "description_ja": "何もしません。",
+    "description": "No-operation. Does nothing.",
+    "description_ja": "NOP。何もしない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xDA",
@@ -3339,8 +3341,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation",
-    "description_ja": "何もしません。",
+    "description": "No-operation. Does nothing.",
+    "description_ja": "NOP。何もしない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xFA",
@@ -3352,12 +3354,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x27",
@@ -3369,12 +3371,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x37",
@@ -3386,12 +3388,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x2F",
@@ -3403,12 +3405,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x3F",
@@ -3420,12 +3422,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x3B",
@@ -3437,12 +3439,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x23",
@@ -3454,12 +3456,12 @@
   {
     "name": "RLA",
     "title": "RLA",
-    "description": "Rotate one bit left in memory, then AND accumulator with memory.",
-    "description_ja": "メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。",
+    "description": "Equivalent to ROL value then AND value.",
+    "description_ja": "メモリを ROL した後に AND を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x33",
@@ -3471,13 +3473,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x67",
@@ -3489,13 +3491,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x77",
@@ -3507,13 +3509,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x6F",
@@ -3525,13 +3527,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x7F",
@@ -3543,13 +3545,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x7B",
@@ -3561,13 +3563,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x63",
@@ -3579,13 +3581,13 @@
   {
     "name": "RRA",
     "title": "RRA",
-    "description": "Rotate one bit right in memory, then add memory to accumulator (with carry).",
-    "description_ja": "メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。",
+    "description": "Equivalent to ROR value then ADC value.",
+    "description_ja": "メモリを ROR した後に ADC を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set if overflow in bit 7",
+      "V": "Set if sign bit is incorrect"
     },
     "undocumented": true,
     "opcode": "0x73",
@@ -3597,13 +3599,13 @@
   {
     "name": "SBC",
     "title": "SBC",
-    "description": "The same as the legal opcode $E9 (SBC #byte)",
-    "description_ja": "正規オペコード$E9（SBC #byte）と同じです。",
+    "description": "SBC #i (duplicate of official SBC immediate).",
+    "description_ja": "SBC 即値（公式の即値 SBC の重複版）。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "V": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "C": "Set if no borrow",
+      "Z": "Set if A = 0",
+      "V": "Set if sign bit is incorrect",
+      "N": "Set if bit 7 set"
     },
     "undocumented": true,
     "opcode": "0xEB",
@@ -3615,12 +3617,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x07",
@@ -3632,12 +3634,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x17",
@@ -3649,12 +3651,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x0F",
@@ -3666,12 +3668,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x1F",
@@ -3683,12 +3685,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x1B",
@@ -3700,12 +3702,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x03",
@@ -3717,12 +3719,12 @@
   {
     "name": "SLO",
     "title": "SLO",
-    "description": "Shift left one bit in memory, then OR accumulator with memory.",
-    "description_ja": "メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。",
+    "description": "Equivalent to ASL value then ORA value.",
+    "description_ja": "メモリを ASL した後に ORA を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 7 of original value"
     },
     "undocumented": true,
     "opcode": "0x13",
@@ -3734,12 +3736,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x47",
@@ -3751,12 +3753,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x57",
@@ -3768,12 +3770,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x4F",
@@ -3785,12 +3787,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x5F",
@@ -3802,12 +3804,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x5B",
@@ -3819,12 +3821,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x43",
@@ -3836,12 +3838,12 @@
   {
     "name": "SRE",
     "title": "SRE",
-    "description": "Shift right one bit in memory, then EOR accumulator with memory.",
-    "description_ja": "メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。",
+    "description": "Equivalent to LSR value then EOR value.",
+    "description_ja": "メモリを LSR した後に EOR を行うのと同等。",
     "affectedFlags": {
-      "N": "Undocumented",
-      "Z": "Undocumented",
-      "C": "Undocumented"
+      "N": "Set if result bit7 set",
+      "Z": "Set if result is zero",
+      "C": "Set to bit 0 of original value"
     },
     "undocumented": true,
     "opcode": "0x53",
@@ -3853,8 +3855,8 @@
   {
     "name": "SHX",
     "title": "SHX",
-    "description": "AND X register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D X AND HIGH(arg) + 1",
-    "description_ja": "Xレジスタと、引数で示す対象アドレス上位バイト+1をANDします。\n結果をメモリへ格納します。\nM = X AND HIGH(arg) + 1",
+    "description": "Incorrectly-implemented version of STX a,Y. Data written is ANDed with (high byte of literal address + 1).",
+    "description_ja": "STX a,Y の誤実装版。書き込む値は (リテラルアドレス上位バイト+1) とのANDが取られる。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9E",
@@ -3866,8 +3868,8 @@
   {
     "name": "SHY",
     "title": "SHY",
-    "description": "AND Y register with the high byte of the target address of the argument + 1.\nStore the result in memory.\nM =3D Y AND HIGH(arg) + 1",
-    "description_ja": "Yレジスタと、引数で示す対象アドレス上位バイト+1をANDします。\n結果をメモリへ格納します。\nM = Y AND HIGH(arg) + 1",
+    "description": "Incorrectly-implemented version of STY a,X. Data written is ANDed with (high byte of literal address + 1).",
+    "description_ja": "STY a,X の誤実装版。書き込む値は (リテラルアドレス上位バイト+1) とのANDが取られる。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x9C",
@@ -3879,8 +3881,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x0C",
@@ -3892,8 +3894,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x1C",
@@ -3905,8 +3907,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x3C",
@@ -3918,8 +3920,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x5C",
@@ -3931,8 +3933,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0x7C",
@@ -3944,8 +3946,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xDC",
@@ -3957,8 +3959,8 @@
   {
     "name": "NOP",
     "title": "NOP",
-    "description": "No operation (tripple NOP).\nThe argument has no signifi-cance.",
-    "description_ja": "何もしません（トリプルNOP）。\n引数には意味がありません。",
+    "description": "Reads from memory at the specified address and ignores the value. No flags are affected.",
+    "description_ja": "指定アドレスから読み出して値を無視する。フラグは影響しない。",
     "affectedFlags": {},
     "undocumented": true,
     "opcode": "0xFC",

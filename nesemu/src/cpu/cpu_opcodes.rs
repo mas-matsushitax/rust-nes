@@ -1463,17 +1463,15 @@ impl CPU {
 
     /// # ANC
     ///
-    /// AND byte with accumulator.
-    /// If result is negative then carry is set.
+    /// Does AND #i, setting N and Z based on the result. Then it copies N (bit 7) to C.
     ///
     /// [JA]
-    /// メモリの1バイトとアキュムレータでANDを取ります。
-    /// 結果が負の場合はキャリーをセットします。
+    /// AND #i を実行し、結果に応じて N/Z を設定。その後 N(ビット7) を C にコピーする。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Copy of N (bit 7)
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1486,14 +1484,10 @@ impl CPU {
 
     /// # SAX
     ///
-    /// AND X register with accumulator and store result in memory.
+    /// Stores the bitwise AND of A and X. No flags are affected.
     ///
     /// [JA]
-    /// XレジスタとアキュムレータでANDを取り、結果をメモリに格納します。
-    ///
-    /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
+    /// A と X の AND をメモリに格納。フラグは影響しない。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1511,22 +1505,16 @@ impl CPU {
 
     /// # ARR
     ///
-    /// AND byte with accumulator, then rotate one bit right in accu-mulator and check bit 5 and 6: If both bits are 1: set C, clear V.
-    /// If both bits are 0: clear C and V.
-    /// If only bit 5 is 1: set V, clear C.
-    /// If only bit 6 is 1: set C and V.
+    /// Similar to AND #i then ROR A, except sets the flags differently. N and Z are normal, but C is bit 6 and V is bit 6 xor bit 5.
     ///
     /// [JA]
-    /// メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右ローテートし、ビット5と6を確認します。両方が1ならCをセットしVをクリアします。
-    /// 両方のビットが0ならCとVをクリアします。
-    /// ビット5のみが1ならVをセットしCをクリアします。
-    /// ビット6のみが1ならCとVをセットします。
+    /// AND #i の後に ROR A を行うのに近いが、フラグの扱いが異なる。N/Z は通常通り、C はビット6、V はビット6 XOR ビット5。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Overflow Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set to bit 6
+    /// - **Overflow Flag**: Set to bit6 XOR bit5
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1538,15 +1526,15 @@ impl CPU {
 
     /// # ASR
     ///
-    /// AND byte with accumulator, then shift right one bit in accumu-lator.
+    /// Equivalent to AND #i then LSR A.
     ///
     /// [JA]
-    /// メモリの1バイトとアキュムレータでANDを取り、次にアキュムレータを1ビット右シフトします。
+    /// AND #i の後に LSR A を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set to bit 0 of original A
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1593,15 +1581,15 @@ impl CPU {
 
     /// # SBX
     ///
-    /// AND X register with accumulator and store result in X regis-ter, then subtract byte from X register (without borrow).
+    /// Sets X to (A AND X) - #value without borrow, and updates N, Z, C. Also called SBX.
     ///
     /// [JA]
-    /// XレジスタとアキュムレータでANDを取り結果をXレジスタへ格納し、その後Xレジスタから1バイトを減算します（ボローなし）。
+    /// X = (A AND X) - 即値(借り無し) として計算し、N/Z/C を更新。SBX とも呼ばれる。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set if no borrow
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1613,13 +1601,15 @@ impl CPU {
 
     /// # DCP
     ///
-    /// Subtract 1 from memory (without borrow).
+    /// Equivalent to DEC value then CMP value.
     ///
     /// [JA]
-    /// メモリから1を減算します（ボローなし）。
+    /// メモリを DEC した後に CMP を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set if A >= value
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1637,16 +1627,16 @@ impl CPU {
 
     /// # ISB
     ///
-    /// Increase memory by one, then subtract memory from accu-mulator (with borrow).
+    /// Equivalent to INC value then SBC value.
     ///
     /// [JA]
-    /// メモリを1増やし、その後メモリ値をアキュムレータから減算します（ボローあり）。
+    /// メモリを INC した後に SBC を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Overflow Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set if no borrow
+    /// - **Overflow Flag**: Set if sign bit is incorrect
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1709,14 +1699,14 @@ impl CPU {
 
     /// # LAX
     ///
-    /// Load accumulator and X register with memory.
+    /// Shortcut for LDA value then TAX.
     ///
     /// [JA]
-    /// メモリ値をアキュムレータとXレジスタへ読み込みます。
+    /// LDA の後に TAX を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1737,15 +1727,15 @@ impl CPU {
 
     /// # RLA
     ///
-    /// Rotate one bit left in memory, then AND accumulator with memory.
+    /// Equivalent to ROL value then AND value.
     ///
     /// [JA]
-    /// メモリを1ビット左ローテートし、その後アキュムレータとメモリでANDを取ります。
+    /// メモリを ROL した後に AND を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set to bit 7 of original value
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1763,16 +1753,16 @@ impl CPU {
 
     /// # RRA
     ///
-    /// Rotate one bit right in memory, then add memory to accumulator (with carry).
+    /// Equivalent to ROR value then ADC value.
     ///
     /// [JA]
-    /// メモリを1ビット右ローテートし、その後メモリ値をアキュムレータへ加算します（キャリーあり）。
+    /// メモリを ROR した後に ADC を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Overflow Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set if overflow in bit 7
+    /// - **Overflow Flag**: Set if sign bit is incorrect
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1790,15 +1780,15 @@ impl CPU {
 
     /// # SLO
     ///
-    /// Shift left one bit in memory, then OR accumulator with memory.
+    /// Equivalent to ASL value then ORA value.
     ///
     /// [JA]
-    /// メモリを1ビット左シフトし、その後アキュムレータとメモリでORを取ります。
+    /// メモリを ASL した後に ORA を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set to bit 7 of original value
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1816,15 +1806,15 @@ impl CPU {
 
     /// # SRE
     ///
-    /// Shift right one bit in memory, then EOR accumulator with memory.
+    /// Equivalent to LSR value then EOR value.
     ///
     /// [JA]
-    /// メモリを1ビット右シフトし、その後アキュムレータとメモリでEORを取ります。
+    /// メモリを LSR した後に EOR を行うのと同等。
     ///
     /// ## Affected Flags
-    /// - **Negative Flag**: Undocumented
-    /// - **Zero Flag**: Undocumented
-    /// - **Carry Flag**: Undocumented
+    /// - **Negative Flag**: Set if result bit7 set
+    /// - **Zero Flag**: Set if result is zero
+    /// - **Carry Flag**: Set to bit 0 of original value
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1842,14 +1832,10 @@ impl CPU {
 
     /// # SHX
     ///
-    /// AND X register with the high byte of the target address of the argument + 1.
-    /// Store the result in memory.
-    /// M =3D X AND HIGH(arg) + 1
+    /// Incorrectly-implemented version of STX a,Y. Data written is ANDed with (high byte of literal address + 1).
     ///
     /// [JA]
-    /// Xレジスタと、引数で示す対象アドレス上位バイト+1をANDします。
-    /// 結果をメモリへ格納します。
-    /// M = X AND HIGH(arg) + 1
+    /// STX a,Y の誤実装版。書き込む値は (リテラルアドレス上位バイト+1) とのANDが取られる。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
@@ -1861,14 +1847,10 @@ impl CPU {
 
     /// # SHY
     ///
-    /// AND Y register with the high byte of the target address of the argument + 1.
-    /// Store the result in memory.
-    /// M =3D Y AND HIGH(arg) + 1
+    /// Incorrectly-implemented version of STY a,X. Data written is ANDed with (high byte of literal address + 1).
     ///
     /// [JA]
-    /// Yレジスタと、引数で示す対象アドレス上位バイト+1をANDします。
-    /// 結果をメモリへ格納します。
-    /// M = Y AND HIGH(arg) + 1
+    /// STY a,X の誤実装版。書き込む値は (リテラルアドレス上位バイト+1) とのANDが取られる。
     ///
     /// ## Instruction Information
     /// | Opcode | Bytes | Cycles | Addressing Mode | Cycle Calc Mode |
