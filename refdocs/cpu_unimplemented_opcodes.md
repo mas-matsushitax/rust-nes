@@ -9,9 +9,9 @@
 | ARR | 0x6B | Immediate | 2 | unimplemented |
 | ASL | 0x06, 0x0A, 0x0E, 0x16, 0x1E | Absolute, Absolute_X, Accumulator, ZeroPage, ZeroPage_X | 1, 2, 3 | unimplemented |
 | ASR | 0x4B | Immediate | 2 | unimplemented |
-| CLD | 0xD8 | Implied | 1 | unimplemented |
-| CLI | 0x58 | Implied | 1 | unimplemented |
-| CLV | 0xB8 | Implied | 1 | unimplemented |
+| CLD | 0xD8 | Implied | 1 | implemented |
+| CLI | 0x58 | Implied | 1 | implemented |
+| CLV | 0xB8 | Implied | 1 | implemented |
 | DCP | 0xC3, 0xC7, 0xCF, 0xD3, 0xD7, 0xDB, 0xDF | Absolute, Absolute_X, Absolute_Y, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
 | DEY | 0x88 | Implied | 1 | unimplemented |
 | EOR | 0x41, 0x45, 0x49, 0x4D, 0x51, 0x55, 0x59, 0x5D | Absolute, Absolute_X, Absolute_Y, Immediate, Indirect_X, Indirect_Y, ZeroPage, ZeroPage_X | 2, 3 | unimplemented |
