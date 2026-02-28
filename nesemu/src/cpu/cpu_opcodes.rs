@@ -536,6 +536,7 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0xCA | 1 | 2 | Implied | None |
     pub fn dex(&mut self, mode: &AddressingMode) {
+        let _ = mode;
         self.register_x = self.register_x.wrapping_sub(1);
         self.update_zero_and_negative_flags(self.register_x);
     }
@@ -557,7 +558,9 @@ impl CPU {
     /// | --- | --- | --- | --- | --- |
     /// | 0x88 | 1 | 2 | Implied | None |
     pub fn dey(&mut self, mode: &AddressingMode) {
-        todo!("dey");
+        let _ = mode;
+        self.register_y = self.register_y.wrapping_sub(1);
+        self.update_zero_and_negative_flags(self.register_y);
     }
 
     /// # EOR - Exclusive OR
