@@ -15,6 +15,8 @@ pub struct NesPpu {
 
     pub ctrl: ControlRegister, // PPUCTRL(0x2000)
     pub addr: AddrRegister, // PPUADDR/PPUDATA(0x2006, 0x2007)
+
+    pub internal_data_buf: u8
 }
 
 impl NesPpu {
@@ -24,6 +26,33 @@ impl NesPpu {
 
     fn write_to_ppu_addr(&mut self, value: u8) {
         self.addr.update(value);
+    }
+
+    fn increment_vram_addr(&mut self) {
+        self.addr.increment(self.ctrl.vram_addr_increment());
+    }
+
+    fn read_data(&mut self) -> u8 {
+        let addr = self.addr.get();
+        self.increment_vram_addr();
+
+        match addr {
+            // chr_rom (4KB)
+            0..=0x1FFF => {
+                let result = self.internal_data_buf;
+                self.internal_data_buf = self.chr_rom[addr as usize];
+                result
+            }
+            // vram (2KB)
+            0x2000..=0x2FFF => todo!("read from RAM"), // 4KB
+            // vram (2KB)
+            0x3000..=0x3EFF => panic!("addr space 0x3000..0x3EFF is not expected to be used, requested = {addr:#06X}"),
+            // palette (4)
+            0x3F00..=0x3FFF => {
+                self.palette_table[(addr - 0x3F00) as usize]
+            }
+            _ => panic!("unexpected access to mirrored space {addr:#06X}")
+        }
     }
 }
 
