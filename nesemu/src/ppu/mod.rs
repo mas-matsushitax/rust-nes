@@ -1,8 +1,9 @@
 #![allow(dead_code)]
 
-use crate::{enums::Mirroring, ppu::ppu_addr_register::AddrRegister};
+use crate::{enums::Mirroring, ppu::{ppu_addr_register::AddrRegister, ppu_ctrl_register::ControlRegister}};
 
 mod ppu_addr_register;
+mod ppu_ctrl_register;
 
 pub struct NesPpu {
     pub chr_rom: Vec<u8>, // カートリッジに保存されたゲームのビジュアル
@@ -12,10 +13,15 @@ pub struct NesPpu {
 
     pub mirroring: Mirroring,  // ミラーリング種別。カートリッジから提供される
 
-    pub addr: AddrRegister, // アドレスレジスタ(0x2006)
+    pub ctrl: ControlRegister, // PPUCTRL(0x2000)
+    pub addr: AddrRegister, // PPUADDR/PPUDATA(0x2006, 0x2007)
 }
 
 impl NesPpu {
+    fn write_to_ppu_ctrl(&mut self, value: u8) {
+        self.ctrl.update(value);
+    }
+
     fn write_to_ppu_addr(&mut self, value: u8) {
         self.addr.update(value);
     }
