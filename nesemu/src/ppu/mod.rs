@@ -72,6 +72,29 @@ impl NesPpu {
         }
     }
 
+    pub fn write_to_data(&mut self, value: u8) {
+        let addr = self.addr.get();
+
+        match addr {
+            // chr_rom (8KB)
+            0..=0x1fff => println!("Attempt to write to chr rom space {addr:#06X}"), 
+            // vram (4KB)
+            0x2000..=0x2FFF => {
+                self.vram[self.mirror_vram_addr(addr) as usize] = value;
+            }
+            // unused (0x2000..=0x2EFF からのミラー)
+            0x3000..=0x3EFF => panic!("addr space 0x3000..0x3EFF is not expected to be used, requested = {addr:#06X}"),
+            // palette table (256byte) ※実体は0x3F00..0x3F1Fまでの32byte、後はミラー
+            0x3F00..=0x3FFF => {
+                self.palette_table[(addr - 0x3F00) as usize] = value
+            }
+            _ => panic!("unexpected access to mirrored space {addr:#06X}")
+        }
+        
+        // 書き込み時もアドレスレジスタをインクリメントする
+        self.increment_vram_addr();
+    }
+
     // VRAMの実体は1KB+1KBの合計2KB。それをミラーリングして4KBのアドレス空間を確保している。
     // ミラーリングは2種類（Horizontal, Vertical）。図示すると以下のようになる。
     //

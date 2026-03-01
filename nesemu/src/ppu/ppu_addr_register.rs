@@ -3,7 +3,7 @@ pub struct AddrRegister {
     hi_ptr: bool,
 }
 
-// PPUADDR(0x2006)とPPUDATA(0x2007)のread/writeのフロー図
+// PPU readのフロー図（PPUADDR(0x2006)に要求アドレス(以下の場合0x0600)を書き込み、PPUDATA(0x2007)をリードしてデータ取得）
 //
 //    CPU                PPU               CHR ROM
 //     |                  |                   |
