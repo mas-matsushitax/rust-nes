@@ -8,5 +8,6 @@ mod bus;
 mod rom;
 
 fn main() {
-    nestest::run();
+    //nestest::run();
+    snake_game_in_ines::run();
 }

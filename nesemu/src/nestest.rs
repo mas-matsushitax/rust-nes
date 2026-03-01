@@ -1,3 +1,5 @@
+#![allow(unused)]
+
 use crate::{cpu::CPU, rom::utils::create_rom_from_file};
 use crate::cpu::cpu_trace::trace;
 
