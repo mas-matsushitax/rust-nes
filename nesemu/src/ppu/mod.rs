@@ -47,7 +47,7 @@ impl NesPpu {
             0x2000..=0x2FFF => todo!("read from RAM"), // 4KB
             // vram (2KB)
             0x3000..=0x3EFF => panic!("addr space 0x3000..0x3EFF is not expected to be used, requested = {addr:#06X}"),
-            // palette (4)
+            // palette table (256byte) ※実体は0x3F00..0x3F1Fまでの32byte、後はミラー
             0x3F00..=0x3FFF => {
                 self.palette_table[(addr - 0x3F00) as usize]
             }
