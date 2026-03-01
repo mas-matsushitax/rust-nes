@@ -1,4 +1,4 @@
-#![allow(unused)]
+﻿#![allow(unused)]
 
 use rand::Rng;
 use sdl2::EventPump;
@@ -127,7 +127,7 @@ fn color(byte: u8) -> Color {
     }
 }
 
-fn read_screen_state(cpu: &CPU, color_state: &mut [u8; 32 * 32], frame: &mut [u8; 32 * 3 * 32]) -> bool {
+fn read_screen_state(cpu: &mut CPU, color_state: &mut [u8; 32 * 32], frame: &mut [u8; 32 * 3 * 32]) -> bool {
     let mut update = false;
     for (idx, addr) in (0x200u16..0x600u16).enumerate() {
         let color_idx = cpu.mem_read(addr);
@@ -145,3 +145,4 @@ fn read_screen_state(cpu: &CPU, color_state: &mut [u8; 32 * 32], frame: &mut [u8
     }
     update
 }
+

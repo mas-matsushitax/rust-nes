@@ -1,4 +1,4 @@
-use crate::{ppu::NesPpu, rom::Rom, traits::Mem};
+﻿use crate::{ppu::NesPpu, rom::Rom, traits::Mem};
 
 pub struct Bus {
     cpu_vram: [u8; 2048],
@@ -31,7 +31,7 @@ const PPU_REGISTERS: u16 = 0x2000;
 const PPU_REGISTERS_MIRRORS_END: u16 = 0x3FFF;
 
 impl Mem for Bus {
-    fn mem_read(&self, addr: u16) -> u8 {
+    fn mem_read(&mut self, addr: u16) -> u8 {
         match addr {
             RAM ..= RAM_MIRRORS_END => {
                 // NESのRAMの実質有効範囲は11bit(2kb)
@@ -77,3 +77,6 @@ impl Mem for Bus {
 // テストは src/bus/bus_tests/mod.rs で管理
 #[cfg(test)]
 mod bus_tests;
+
+
+

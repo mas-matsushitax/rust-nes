@@ -22,8 +22,9 @@ pub(super) fn build_rom(prg_fill: u8) -> Rom {
 #[test]
 fn prg_rom_read_works_after_setting_rom() {
     let rom = build_rom(0xAB);
-    let bus = Bus::new(rom);
+    let mut bus = Bus::new(rom);
 
     assert_eq!(bus.mem_read(0x8000), 0xAB);
 }
+
 

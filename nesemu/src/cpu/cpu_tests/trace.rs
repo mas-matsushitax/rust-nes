@@ -19,7 +19,7 @@ fn test_format_trace() {
     cpu.register_y = 3;
     cpu.status = 0x24;
 
-    let line0 = trace(&cpu);
+    let line0 = trace(&mut cpu);
     assert_eq!(
         "0064  A2 01     LDX #$01                        A:01 X:02 Y:03 P:24 SP:FD",
         line0
@@ -28,7 +28,7 @@ fn test_format_trace() {
     cpu.program_counter = 0x0066;
     cpu.register_x = 1;
     cpu.status = 0x24;
-    let line1 = trace(&cpu);
+    let line1 = trace(&mut cpu);
     assert_eq!(
         "0066  CA        DEX                             A:01 X:01 Y:03 P:24 SP:FD",
         line1
@@ -37,7 +37,7 @@ fn test_format_trace() {
     cpu.program_counter = 0x0067;
     cpu.register_x = 0;
     cpu.status = 0x26;
-    let line2 = trace(&cpu);
+    let line2 = trace(&mut cpu);
     assert_eq!(
         "0067  88        DEY                             A:01 X:00 Y:03 P:26 SP:FD",
         line2
@@ -63,10 +63,11 @@ fn test_format_mem_access() {
     cpu.register_y = 0;
     cpu.status = 0x24;
 
-    let line0 = trace(&cpu);
+    let line0 = trace(&mut cpu);
     assert_eq!(
         "0064  11 33     ORA ($33),Y = 0400 @ 0400 = AA  A:00 X:00 Y:00 P:24 SP:FD",
         line0
     );
 }
+
 

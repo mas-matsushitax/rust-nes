@@ -79,7 +79,7 @@ fn parse_addressing_mode(mode: &str) -> AddressingMode {
     }
 }
 
-fn get_operand_address(cpu: &CPU, mode: &AddressingMode, pc: u16) -> u16 {
+fn get_operand_address(cpu: &mut CPU, mode: &AddressingMode, pc: u16) -> u16 {
     match mode {
         AddressingMode::Immediate => pc,
         AddressingMode::ZeroPage => cpu.mem_read(pc) as u16,
@@ -120,7 +120,7 @@ fn get_operand_address(cpu: &CPU, mode: &AddressingMode, pc: u16) -> u16 {
     }
 }
 
-pub fn trace(cpu: &CPU) -> String {
+pub fn trace(cpu: &mut CPU) -> String {
     let opscodes = opcode_map();
 
     let code = cpu.mem_read(cpu.program_counter);
