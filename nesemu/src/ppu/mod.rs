@@ -20,19 +20,32 @@ pub struct NesPpu {
 }
 
 impl NesPpu {
-    fn write_to_ppu_ctrl(&mut self, value: u8) {
+    pub fn new(chr_rom: Vec<u8>, mirroring: Mirroring) -> Self {
+        NesPpu {
+            chr_rom,
+            mirroring,
+            vram: [0; 2048],
+            oam_data: [0; 64 * 4],
+            palette_table: [0; 32],
+            ctrl: ControlRegister::new(),
+            addr: AddrRegister::new(),
+            internal_data_buf: 0,
+        }
+    }
+    
+    pub fn write_to_ppu_ctrl(&mut self, value: u8) {
         self.ctrl.update(value);
     }
 
-    fn write_to_ppu_addr(&mut self, value: u8) {
+    pub fn write_to_ppu_addr(&mut self, value: u8) {
         self.addr.update(value);
     }
 
-    fn increment_vram_addr(&mut self) {
+    pub fn increment_vram_addr(&mut self) {
         self.addr.increment(self.ctrl.vram_addr_increment());
     }
 
-    fn read_data(&mut self) -> u8 {
+    pub fn read_data(&mut self) -> u8 {
         let addr = self.addr.get();
         self.increment_vram_addr();
 

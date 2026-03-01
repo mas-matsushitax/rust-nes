@@ -38,7 +38,7 @@ pub enum CpuFlag {
     Negative = 0b1000_0000,
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mirroring {
     Vertical,
     Horizontal,

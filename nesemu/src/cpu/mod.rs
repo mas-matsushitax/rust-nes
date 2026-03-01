@@ -32,7 +32,7 @@ pub struct CPU {
 
 
 impl CPU {
-    pub fn new() -> Self {
+    pub fn new(bus: Bus) -> Self {
         CPU {
             register_a: 0,
             register_x: 0,
@@ -41,7 +41,7 @@ impl CPU {
             stack_pointer: STACK_POINTER_RESET,
             program_counter: 0,
             ignore_brk: false,
-            bus: Bus::new(),
+            bus: bus,
         }
     }
 

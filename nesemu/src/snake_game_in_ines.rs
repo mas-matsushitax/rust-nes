@@ -6,6 +6,7 @@ use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use sdl2::pixels::{Color, PixelFormatEnum};
 
+use crate::bus::Bus;
 use crate::cpu::CPU;
 use crate::rom::utils::create_rom_from_file;
 use crate::traits::Mem;
@@ -36,11 +37,10 @@ pub fn run() {
         .unwrap();
 
     // init cpu & load rom
-    let mut cpu = CPU::new();
-    cpu.ignore_brk = true;
     let rom = create_rom_from_file(snake_rom_path())
         .unwrap_or_else(|err| panic!("failed to load ROM: {}", err));
-    cpu.bus.set_rom(rom);
+    let mut cpu = CPU::new(Bus::new(rom));
+    cpu.ignore_brk = true;
     cpu.reset();
 
     let mut color_state = [0u8; 32 * 32];
