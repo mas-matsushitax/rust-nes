@@ -21,3 +21,7 @@ impl NesPpu {
     }
 }
 
+// テストは src/ppu/ppu_tests/mod.rs で管理
+#[cfg(test)]
+mod ppu_tests;
+

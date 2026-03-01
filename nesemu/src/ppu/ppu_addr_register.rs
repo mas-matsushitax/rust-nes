@@ -47,6 +47,12 @@ impl AddrRegister {
         }
     }
 
+    // PPUSTATUS読出しなどで書き込みラッチを初期化するために使う。
+    // 次のPPUADDR書き込みを「上位バイト」として扱う。
+    pub fn reset_latch(&mut self) {
+        self.hi_ptr = true;
+    }
+
     fn set(&mut self, data: u16) {
         self.value.0 = (data >> 8) as u8;
         self.value.1 = (data & 0xFF) as u8;
