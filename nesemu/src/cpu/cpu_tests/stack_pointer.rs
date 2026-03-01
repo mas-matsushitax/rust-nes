@@ -1,14 +1,13 @@
-﻿use super::super::CPU;
-use super::helpers::{attach_rom_with_vectors, INIT_LOAD_ADDR};
+﻿use super::helpers::{new_cpu, new_cpu_with_vectors, INIT_LOAD_ADDR};
 use crate::traits::Mem;
 
 #[test]
 fn stack_pointer_is_initialized_and_reset_to_fd() {
-    let mut cpu = CPU::new();
+    let cpu = new_cpu();
     assert_eq!(cpu.stack_pointer, 0xFD);
 
+    let mut cpu = new_cpu_with_vectors(INIT_LOAD_ADDR, INIT_LOAD_ADDR, INIT_LOAD_ADDR);
     cpu.stack_pointer = 0x80;
-    attach_rom_with_vectors(&mut cpu, INIT_LOAD_ADDR, INIT_LOAD_ADDR, INIT_LOAD_ADDR);
     cpu.reset();
 
     assert_eq!(cpu.stack_pointer, 0xFD);
@@ -16,7 +15,7 @@ fn stack_pointer_is_initialized_and_reset_to_fd() {
 
 #[test]
 fn stack_push_writes_then_decrements_sp() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0xFF;
 
     cpu.stack_push(0xAB);
@@ -27,7 +26,7 @@ fn stack_push_writes_then_decrements_sp() {
 
 #[test]
 fn stack_pop_increments_then_reads() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0xFE;
     cpu.mem_write(0x01FF, 0xCD);
 
@@ -39,7 +38,7 @@ fn stack_pop_increments_then_reads() {
 
 #[test]
 fn stack_push_and_pop_wrap_around() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0x00;
 
     cpu.stack_push(0x11);
@@ -53,7 +52,7 @@ fn stack_push_and_pop_wrap_around() {
 
 #[test]
 fn stack_push_u16_and_pop_u16_round_trip() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0xFF;
 
     cpu.stack_push_u16(0xABCD);
@@ -66,3 +65,5 @@ fn stack_push_u16_and_pop_u16_round_trip() {
     assert_eq!(value, 0xABCD);
     assert_eq!(cpu.stack_pointer, 0xFF);
 }
+
+

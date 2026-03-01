@@ -1,12 +1,11 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn rla_zero_page_rotates_and_ands() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::Carry);
     cpu.register_a = 0xFF;
     cpu.mem_write(0x0010, 0x40);
@@ -23,7 +22,7 @@ fn rla_zero_page_rotates_and_ands() {
 
 #[test]
 fn rla_sets_carry_from_bit7() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.clear_flag(CpuFlag::Carry);
     cpu.register_a = 0x01;
     cpu.mem_write(0x0010, 0x80);
@@ -36,3 +35,6 @@ fn rla_sets_carry_from_bit7() {
     assert!(cpu.is_set(CpuFlag::Zero));
     assert!(!cpu.is_set(CpuFlag::Negative));
 }
+
+
+

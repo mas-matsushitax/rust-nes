@@ -1,7 +1,8 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
+use super::helpers::new_cpu;
+use crate::cpu::CPU;
 
 fn run_single_implied(cpu: &mut CPU, opcode: u8) {
     let addr = 0x0600;
@@ -14,10 +15,14 @@ fn run_single_implied(cpu: &mut CPU, opcode: u8) {
 
 #[test]
 fn cli_clears_interrupt_disable_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::InterruptDisable);
 
     run_single_implied(&mut cpu, 0x58);
 
     assert!(!cpu.is_set(CpuFlag::InterruptDisable));
 }
+
+
+
+

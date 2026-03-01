@@ -1,13 +1,12 @@
 ﻿use crate::enums::AddressingMode;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 use crate::traits::Mem;
 use super::helpers::INIT_LOAD_ADDR;
 
 #[test]
 fn jmp_absolute_sets_pc_to_target_minus_two_for_call_increment() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.program_counter = INIT_LOAD_ADDR + 1;
     cpu.mem_write(INIT_LOAD_ADDR + 1, 0x34);
     cpu.mem_write(INIT_LOAD_ADDR + 2, 0x12);
@@ -19,7 +18,7 @@ fn jmp_absolute_sets_pc_to_target_minus_two_for_call_increment() {
 
 #[test]
 fn jmp_indirect_sets_pc_to_target_minus_two_for_call_increment() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.program_counter = INIT_LOAD_ADDR + 1;
     cpu.mem_write(INIT_LOAD_ADDR + 1, 0x00);
     cpu.mem_write(INIT_LOAD_ADDR + 2, 0x02); // pointer = 0x0200
@@ -33,7 +32,7 @@ fn jmp_indirect_sets_pc_to_target_minus_two_for_call_increment() {
 
 #[test]
 fn jmp_indirect_emulates_6502_page_boundary_bug() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.program_counter = INIT_LOAD_ADDR + 1;
     cpu.mem_write(INIT_LOAD_ADDR + 1, 0xFF);
     cpu.mem_write(INIT_LOAD_ADDR + 2, 0x12); // pointer = 0x12FF
@@ -49,7 +48,7 @@ fn jmp_indirect_emulates_6502_page_boundary_bug() {
 
 #[test]
 fn jmp_in_program_skips_next_instruction() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     let target = INIT_LOAD_ADDR + 5;
     run_program(
         &mut cpu,
@@ -63,3 +62,7 @@ fn jmp_in_program_skips_next_instruction() {
 
     assert_eq!(cpu.register_a, 0x02);
 }
+
+
+
+

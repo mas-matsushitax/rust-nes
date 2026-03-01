@@ -1,11 +1,10 @@
 ﻿use crate::enums::CpuFlag;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn clc_clears_carry_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::Carry);
 
     run_program(&mut cpu, vec![0x18, 0x00]);
@@ -15,7 +14,7 @@ fn clc_clears_carry_flag() {
 
 #[test]
 fn clc_does_not_change_other_flags() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::Carry);
     cpu.set_flag(CpuFlag::Zero);
     cpu.set_flag(CpuFlag::Negative);
@@ -26,3 +25,6 @@ fn clc_does_not_change_other_flags() {
     assert!(cpu.is_set(CpuFlag::Zero));
     assert!(cpu.is_set(CpuFlag::Negative));
 }
+
+
+

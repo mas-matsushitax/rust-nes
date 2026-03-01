@@ -1,7 +1,8 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
+use super::helpers::new_cpu;
+use crate::cpu::CPU;
 
 fn run_single_implied(cpu: &mut CPU, opcode: u8) {
     let addr = 0x0600;
@@ -14,7 +15,7 @@ fn run_single_implied(cpu: &mut CPU, opcode: u8) {
 
 #[test]
 fn tsx_transfers_sp_to_x_without_popping() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0x10;
     cpu.mem_write(0x0111, 0xAA);
 
@@ -26,7 +27,7 @@ fn tsx_transfers_sp_to_x_without_popping() {
 
 #[test]
 fn tsx_sets_zero_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0x00;
 
     run_single_implied(&mut cpu, 0xBA);
@@ -38,7 +39,7 @@ fn tsx_sets_zero_flag() {
 
 #[test]
 fn tsx_sets_negative_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0x80;
 
     run_single_implied(&mut cpu, 0xBA);
@@ -47,3 +48,7 @@ fn tsx_sets_negative_flag() {
     assert!(!cpu.is_set(CpuFlag::Zero));
     assert!(cpu.is_set(CpuFlag::Negative));
 }
+
+
+
+

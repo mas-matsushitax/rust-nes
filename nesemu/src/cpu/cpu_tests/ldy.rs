@@ -1,12 +1,11 @@
 ﻿use crate::enums::CpuFlag;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 use crate::traits::Mem;
 
 #[test]
 fn ldy_immediate_loads_y_and_updates_flags() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
 
     run_program(&mut cpu, vec![0xA0, 0x05, 0x00]);
     assert_eq!(cpu.register_y, 0x05);
@@ -26,7 +25,7 @@ fn ldy_immediate_loads_y_and_updates_flags() {
 
 #[test]
 fn ldy_zero_page_x_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x03;
     cpu.mem_write(0x0013, 0x66);
 
@@ -37,7 +36,7 @@ fn ldy_zero_page_x_loads_from_memory() {
 
 #[test]
 fn ldy_absolute_x_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x04;
     cpu.mem_write(0x0204, 0x77);
 
@@ -45,3 +44,6 @@ fn ldy_absolute_x_loads_from_memory() {
 
     assert_eq!(cpu.register_y, 0x77);
 }
+
+
+

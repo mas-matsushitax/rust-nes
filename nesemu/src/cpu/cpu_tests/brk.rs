@@ -1,15 +1,13 @@
 ﻿use crate::enums::{AddressingMode, CpuFlag};
 
-use super::super::CPU;
-use super::helpers::{attach_rom_with_vectors, write_program, INIT_LOAD_ADDR};
+use super::helpers::{new_cpu_with_vectors, write_program, INIT_LOAD_ADDR};
 use crate::traits::Mem;
 
 #[test]
 fn brk_pushes_pc_and_status_and_loads_irq_vector() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu_with_vectors(0x0000, 0x0000, 0x1234);
     cpu.program_counter = INIT_LOAD_ADDR + 1; // opcode fetch 後を想定
     cpu.status = CpuFlag::Zero as u8;
-    attach_rom_with_vectors(&mut cpu, 0x0000, 0x0000, 0x1234);
 
     cpu.brk(&AddressingMode::Implied);
 
@@ -30,8 +28,7 @@ fn brk_pushes_pc_and_status_and_loads_irq_vector() {
 
 #[test]
 fn run_stops_on_brk_and_pc_is_loaded_from_vector() {
-    let mut cpu = CPU::new();
-    attach_rom_with_vectors(&mut cpu, 0x0000, 0x0000, 0x0900);
+    let mut cpu = new_cpu_with_vectors(0x0000, 0x0000, 0x0900);
     write_program(&mut cpu, &[0x00]);
 
     cpu.run();
@@ -39,3 +36,4 @@ fn run_stops_on_brk_and_pc_is_loaded_from_vector() {
     assert!(cpu.is_set(CpuFlag::Break));
     assert_eq!(cpu.program_counter, 0x0900);
 }
+

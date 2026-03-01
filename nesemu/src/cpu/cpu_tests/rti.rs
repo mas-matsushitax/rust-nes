@@ -1,7 +1,8 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
+use super::helpers::new_cpu;
+use crate::cpu::CPU;
 
 fn run_single_implied(cpu: &mut CPU, opcode: u8) {
     let addr = 0x0600;
@@ -14,7 +15,7 @@ fn run_single_implied(cpu: &mut CPU, opcode: u8) {
 
 #[test]
 fn rti_restores_status_and_program_counter() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.stack_pointer = 0xFC;
     cpu.mem_write(0x01FD, (CpuFlag::Carry as u8) | (CpuFlag::Break as u8));
     cpu.mem_write(0x01FE, 0x34);
@@ -29,3 +30,7 @@ fn rti_restores_status_and_program_counter() {
     );
     assert_eq!(cpu.stack_pointer, 0xFF);
 }
+
+
+
+

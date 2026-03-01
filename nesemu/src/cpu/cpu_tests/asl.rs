@@ -1,12 +1,11 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn asl_accumulator_sets_carry_and_zero() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     run_program(&mut cpu, vec![0xA9, 0x80, 0x0A, 0x00]);
 
     assert_eq!(cpu.register_a, 0x00);
@@ -17,7 +16,7 @@ fn asl_accumulator_sets_carry_and_zero() {
 
 #[test]
 fn asl_zero_page_sets_negative_without_carry() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.mem_write(0x0010, 0x40);
     run_program(&mut cpu, vec![0x06, 0x10, 0x00]);
 
@@ -29,7 +28,7 @@ fn asl_zero_page_sets_negative_without_carry() {
 
 #[test]
 fn asl_zero_page_sets_carry_and_zero_on_wrap() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.mem_write(0x0010, 0x80);
     run_program(&mut cpu, vec![0x06, 0x10, 0x00]);
 
@@ -38,3 +37,6 @@ fn asl_zero_page_sets_carry_and_zero_on_wrap() {
     assert!(cpu.is_set(CpuFlag::Zero));
     assert!(!cpu.is_set(CpuFlag::Negative));
 }
+
+
+

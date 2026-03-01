@@ -1,12 +1,20 @@
 ﻿use super::super::CPU;
+use crate::bus::Bus;
 use crate::rom::Rom;
 use crate::traits::Mem;
 
 pub(super) const INIT_LOAD_ADDR: u16 = 0x0600;
 
+pub(super) fn new_cpu() -> CPU {
+    new_cpu_with_vectors(0x0000, 0x0000, 0x0000)
+}
+
+pub(super) fn new_cpu_with_vectors(nmi: u16, reset: u16, irq: u16) -> CPU {
+    let rom = build_rom_with_vectors(nmi, reset, irq);
+    CPU::new(Bus::new(rom))
+}
+
 pub(super) fn run_program(cpu: &mut CPU, program: Vec<u8>) {
-    // BRK reads vectors at 0xFFFE, so attach a minimal ROM to avoid panics.
-    attach_rom_with_vectors(cpu, 0x0000, 0x0000, 0x0000);
     write_program(cpu, &program);
     cpu.run();
 }
@@ -18,7 +26,7 @@ pub(super) fn write_program(cpu: &mut CPU, program: &[u8]) {
     cpu.program_counter = INIT_LOAD_ADDR;
 }
 
-pub(super) fn attach_rom_with_vectors(cpu: &mut CPU, nmi: u16, reset: u16, irq: u16) {
+fn build_rom_with_vectors(nmi: u16, reset: u16, irq: u16) -> Rom {
     let mut raw = Vec::new();
     raw.extend_from_slice(&[0x4E, 0x45, 0x53, 0x1A]); // NES<EOF>
     raw.push(1); // PRG pages
@@ -43,6 +51,5 @@ pub(super) fn attach_rom_with_vectors(cpu: &mut CPU, nmi: u16, reset: u16, irq: 
     raw.extend_from_slice(&prg);
     raw.extend_from_slice(&chr);
 
-    let rom = Rom::new(&raw).expect("rom should parse");
-    cpu.bus.set_rom(rom);
+    Rom::new(&raw).expect("rom should parse")
 }

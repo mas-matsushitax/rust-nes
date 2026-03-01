@@ -1,13 +1,11 @@
-use crate::cpu::cpu_trace::trace;
+﻿use crate::cpu::cpu_trace::trace;
 use crate::traits::Mem;
 
-use super::helpers::attach_rom_with_vectors;
-use super::super::CPU;
+use super::helpers::new_cpu;
 
 #[test]
 fn test_format_trace() {
-    let mut cpu = CPU::new();
-    attach_rom_with_vectors(&mut cpu, 0x0000, 0x0000, 0x0000);
+    let mut cpu = new_cpu();
 
     cpu.mem_write(0x0064, 0xA2);
     cpu.mem_write(0x0065, 0x01);
@@ -48,8 +46,7 @@ fn test_format_trace() {
 
 #[test]
 fn test_format_mem_access() {
-    let mut cpu = CPU::new();
-    attach_rom_with_vectors(&mut cpu, 0x0000, 0x0000, 0x0000);
+    let mut cpu = new_cpu();
 
     // ORA ($33),Y
     cpu.mem_write(0x0064, 0x11);
@@ -72,3 +69,4 @@ fn test_format_mem_access() {
         line0
     );
 }
+

@@ -1,13 +1,12 @@
 ﻿use crate::enums::CpuFlag;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 use crate::traits::Mem;
 use super::helpers::INIT_LOAD_ADDR;
 
 #[test]
 fn nop_implied_has_no_side_effects() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x12;
     cpu.register_x = 0x34;
     cpu.register_y = 0x56;
@@ -24,7 +23,7 @@ fn nop_implied_has_no_side_effects() {
 
 #[test]
 fn nop_zeropage_advances_pc_by_operand_size_only() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::Break);
     cpu.mem_write(0x0010, 0xAB);
 
@@ -36,7 +35,7 @@ fn nop_zeropage_advances_pc_by_operand_size_only() {
 
 #[test]
 fn nop_absolute_advances_pc_by_operand_size_only() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::Break);
     cpu.mem_write(0x1234, 0xCD);
 
@@ -45,3 +44,6 @@ fn nop_absolute_advances_pc_by_operand_size_only() {
     assert_eq!(cpu.mem_read(0x1234), 0xCD);
     assert_eq!(cpu.program_counter, INIT_LOAD_ADDR + 3);
 }
+
+
+

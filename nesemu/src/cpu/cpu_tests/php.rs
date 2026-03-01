@@ -1,12 +1,11 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn php_pushes_status_with_break_and_unused_bits_set() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     let base_status = (CpuFlag::Carry as u8) | (CpuFlag::Zero as u8);
     cpu.status = base_status;
 
@@ -15,3 +14,6 @@ fn php_pushes_status_with_break_and_unused_bits_set() {
     let expected = base_status | (CpuFlag::Break as u8) | (CpuFlag::Unused as u8);
     assert_eq!(cpu.mem_read(0x01FD), expected);
 }
+
+
+

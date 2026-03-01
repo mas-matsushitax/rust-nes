@@ -1,11 +1,10 @@
-use crate::traits::Mem;
+﻿use crate::traits::Mem;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn sax_zero_page_stores_a_and_x_anded() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0b1010_1010;
     cpu.register_x = 0b1100_1100;
 
@@ -16,7 +15,7 @@ fn sax_zero_page_stores_a_and_x_anded() {
 
 #[test]
 fn sax_zero_page_y_stores_a_and_x_anded() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0b1111_0000;
     cpu.register_x = 0b0011_1111;
     cpu.register_y = 0x05;
@@ -28,7 +27,7 @@ fn sax_zero_page_y_stores_a_and_x_anded() {
 
 #[test]
 fn sax_indirect_x_stores_a_and_x_anded() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0xF0;
     cpu.register_x = 0x04;
     cpu.mem_write(0x0024, 0x00);
@@ -38,3 +37,6 @@ fn sax_indirect_x_stores_a_and_x_anded() {
 
     assert_eq!(cpu.mem_read(0x0300), 0x00);
 }
+
+
+

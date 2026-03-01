@@ -1,12 +1,11 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn isb_zero_page_increments_and_subtracts() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x50;
     cpu.set_flag(CpuFlag::Carry); // no borrow
     cpu.mem_write(0x0010, 0x10);
@@ -24,7 +23,7 @@ fn isb_zero_page_increments_and_subtracts() {
 
 #[test]
 fn isb_zero_page_sets_zero_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x01;
     cpu.set_flag(CpuFlag::Carry);
     cpu.mem_write(0x0010, 0x00);
@@ -40,7 +39,7 @@ fn isb_zero_page_sets_zero_flag() {
 
 #[test]
 fn isb_zero_page_sets_negative_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x00;
     cpu.set_flag(CpuFlag::Carry);
     cpu.mem_write(0x0010, 0x7F);
@@ -53,3 +52,6 @@ fn isb_zero_page_sets_negative_flag() {
     assert!(!cpu.is_set(CpuFlag::Zero));
     assert!(cpu.is_set(CpuFlag::Negative));
 }
+
+
+

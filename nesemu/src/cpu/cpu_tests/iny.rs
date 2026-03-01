@@ -1,11 +1,10 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn iny_increments_y_and_updates_flags() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_y = 0x01;
 
     run_program(&mut cpu, vec![0xC8, 0x00]);
@@ -17,7 +16,7 @@ fn iny_increments_y_and_updates_flags() {
 
 #[test]
 fn iny_sets_zero_flag_on_wrap() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_y = 0xFF;
 
     run_program(&mut cpu, vec![0xC8, 0x00]);
@@ -29,7 +28,7 @@ fn iny_sets_zero_flag_on_wrap() {
 
 #[test]
 fn iny_sets_negative_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_y = 0x7F;
 
     run_program(&mut cpu, vec![0xC8, 0x00]);
@@ -38,3 +37,6 @@ fn iny_sets_negative_flag() {
     assert!(!cpu.is_set(CpuFlag::Zero));
     assert!(cpu.is_set(CpuFlag::Negative));
 }
+
+
+

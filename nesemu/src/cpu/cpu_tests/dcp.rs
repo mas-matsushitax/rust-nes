@@ -1,12 +1,11 @@
-use crate::enums::CpuFlag;
+﻿use crate::enums::CpuFlag;
 use crate::traits::Mem;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn dcp_zero_page_decrements_and_compares() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x05;
     cpu.mem_write(0x0010, 0x05);
 
@@ -22,7 +21,7 @@ fn dcp_zero_page_decrements_and_compares() {
 
 #[test]
 fn dcp_zero_page_sets_zero_and_carry_when_equal() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x03;
     cpu.mem_write(0x0010, 0x04);
 
@@ -38,7 +37,7 @@ fn dcp_zero_page_sets_zero_and_carry_when_equal() {
 
 #[test]
 fn dcp_zero_page_sets_negative_when_a_less_than_m() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_a = 0x00;
     cpu.mem_write(0x0010, 0x02);
 
@@ -51,3 +50,6 @@ fn dcp_zero_page_sets_negative_when_a_less_than_m() {
     assert!(!cpu.is_set(CpuFlag::Zero));
     assert!(cpu.is_set(CpuFlag::Negative));
 }
+
+
+

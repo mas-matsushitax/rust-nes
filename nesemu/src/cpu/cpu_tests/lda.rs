@@ -1,12 +1,11 @@
 ﻿use crate::enums::CpuFlag;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 use crate::traits::Mem;
 
 #[test]
 fn lda_immediate_sets_register_and_flags() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
 
     run_program(&mut cpu, vec![0xA9, 0x05, 0x00]);
     assert_eq!(cpu.register_a, 0x05);
@@ -26,7 +25,7 @@ fn lda_immediate_sets_register_and_flags() {
 
 #[test]
 fn lda_zero_page_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.mem_write(0x0010, 0x55);
 
     run_program(&mut cpu, vec![0xA5, 0x10, 0x00]);
@@ -36,7 +35,7 @@ fn lda_zero_page_loads_from_memory() {
 
 #[test]
 fn lda_zero_page_x_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x05;
     cpu.mem_write(0x0015, 0x66);
 
@@ -47,7 +46,7 @@ fn lda_zero_page_x_loads_from_memory() {
 
 #[test]
 fn lda_absolute_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.mem_write(0x1234, 0x77);
 
     run_program(&mut cpu, vec![0xAD, 0x34, 0x12, 0x00]);
@@ -57,7 +56,7 @@ fn lda_absolute_loads_from_memory() {
 
 #[test]
 fn lda_absolute_x_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x03;
     cpu.mem_write(0x0203, 0x88);
 
@@ -68,7 +67,7 @@ fn lda_absolute_x_loads_from_memory() {
 
 #[test]
 fn lda_absolute_y_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_y = 0x04;
     cpu.mem_write(0x0304, 0x99);
 
@@ -79,7 +78,7 @@ fn lda_absolute_y_loads_from_memory() {
 
 #[test]
 fn lda_indirect_x_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x04;
     cpu.mem_write(0x0024, 0x34);
     cpu.mem_write(0x0025, 0x12);
@@ -92,7 +91,7 @@ fn lda_indirect_x_loads_from_memory() {
 
 #[test]
 fn lda_indirect_y_loads_from_memory() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_y = 0x03;
     cpu.mem_write(0x0030, 0x00);
     cpu.mem_write(0x0031, 0x02);
@@ -102,3 +101,6 @@ fn lda_indirect_y_loads_from_memory() {
 
     assert_eq!(cpu.register_a, 0xBB);
 }
+
+
+

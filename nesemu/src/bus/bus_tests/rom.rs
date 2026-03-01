@@ -1,8 +1,8 @@
-use crate::bus::Bus;
+﻿use crate::bus::Bus;
 use crate::rom::Rom;
 use crate::traits::Mem;
 
-fn build_rom(prg_fill: u8) -> Rom {
+pub(super) fn build_rom(prg_fill: u8) -> Rom {
     let mut raw = Vec::new();
     raw.extend_from_slice(&[0x4E, 0x45, 0x53, 0x1A]); // NES<EOF>
     raw.push(1); // PRG pages
@@ -21,8 +21,9 @@ fn build_rom(prg_fill: u8) -> Rom {
 
 #[test]
 fn prg_rom_read_works_after_setting_rom() {
-    let mut bus = Bus::new();
-    bus.set_rom(build_rom(0xAB));
+    let rom = build_rom(0xAB);
+    let bus = Bus::new(rom);
 
     assert_eq!(bus.mem_read(0x8000), 0xAB);
 }
+

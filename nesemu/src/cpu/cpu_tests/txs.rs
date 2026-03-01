@@ -1,6 +1,7 @@
-use crate::traits::Mem;
+﻿use crate::traits::Mem;
 
-use super::super::CPU;
+use super::helpers::new_cpu;
+use crate::cpu::CPU;
 
 fn run_single_implied(cpu: &mut CPU, opcode: u8) {
     let addr = 0x0600;
@@ -13,7 +14,7 @@ fn run_single_implied(cpu: &mut CPU, opcode: u8) {
 
 #[test]
 fn txs_transfers_x_to_sp_without_affecting_flags() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x10;
     cpu.status = 0b1010_0101;
 
@@ -22,3 +23,7 @@ fn txs_transfers_x_to_sp_without_affecting_flags() {
     assert_eq!(cpu.stack_pointer, 0x10);
     assert_eq!(cpu.status, 0b1010_0101);
 }
+
+
+
+

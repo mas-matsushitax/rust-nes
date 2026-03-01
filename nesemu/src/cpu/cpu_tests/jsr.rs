@@ -1,12 +1,11 @@
 ﻿use crate::enums::AddressingMode;
 
-use super::super::CPU;
 use crate::traits::Mem;
-use super::helpers::INIT_LOAD_ADDR;
+use super::helpers::{new_cpu, INIT_LOAD_ADDR};
 
 #[test]
 fn jsr_pushes_return_address_and_jumps_to_target() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
 
     // JSR operand at PC=INIT_LOAD_ADDR + 1 (runtime state just after opcode fetch)
     cpu.program_counter = INIT_LOAD_ADDR + 1;
@@ -27,3 +26,4 @@ fn jsr_pushes_return_address_and_jumps_to_target() {
     cpu.program_counter = cpu.program_counter.wrapping_add(2);
     assert_eq!(cpu.program_counter, 0x1234);
 }
+

@@ -1,11 +1,10 @@
 ﻿use crate::enums::CpuFlag;
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 
 #[test]
 fn inx_increments_x() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     run_program(&mut cpu, vec![0xE8, 0x00]);
 
     assert_eq!(cpu.register_x, 1);
@@ -15,7 +14,7 @@ fn inx_increments_x() {
 
 #[test]
 fn inx_wraps_and_sets_zero_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0xFF;
     run_program(&mut cpu, vec![0xE8, 0x00]);
 
@@ -26,7 +25,7 @@ fn inx_wraps_and_sets_zero_flag() {
 
 #[test]
 fn inx_sets_negative_flag() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.register_x = 0x7F;
     run_program(&mut cpu, vec![0xE8, 0x00]);
 
@@ -34,3 +33,6 @@ fn inx_sets_negative_flag() {
     assert!(!cpu.is_set(CpuFlag::Zero));
     assert!(cpu.is_set(CpuFlag::Negative));
 }
+
+
+

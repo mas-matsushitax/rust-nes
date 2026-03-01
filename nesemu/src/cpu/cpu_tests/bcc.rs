@@ -1,13 +1,12 @@
 ﻿use crate::enums::{AddressingMode, CpuFlag};
 
-use super::super::CPU;
-use super::helpers::run_program;
+use super::helpers::{new_cpu, run_program};
 use crate::traits::Mem;
 use super::helpers::INIT_LOAD_ADDR;
 
 #[test]
 fn bcc_taken_sets_pc_to_target_minus_one_for_call_increment() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.clear_flag(CpuFlag::Carry);
     cpu.program_counter = INIT_LOAD_ADDR + 1;
     cpu.mem_write(INIT_LOAD_ADDR + 1, 0x02); // relative +2
@@ -20,7 +19,7 @@ fn bcc_taken_sets_pc_to_target_minus_one_for_call_increment() {
 
 #[test]
 fn bcc_not_taken_keeps_program_counter() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.set_flag(CpuFlag::Carry);
     cpu.program_counter = INIT_LOAD_ADDR + 1;
     cpu.mem_write(INIT_LOAD_ADDR + 1, 0x20);
@@ -32,7 +31,7 @@ fn bcc_not_taken_keeps_program_counter() {
 
 #[test]
 fn bcc_in_program_skips_instruction_when_carry_is_clear() {
-    let mut cpu = CPU::new();
+    let mut cpu = new_cpu();
     cpu.clear_flag(CpuFlag::Carry);
     run_program(
         &mut cpu,
@@ -47,3 +46,7 @@ fn bcc_in_program_skips_instruction_when_carry_is_clear() {
 
     assert_eq!(cpu.register_a, 0x02);
 }
+
+
+
+
