@@ -26,7 +26,7 @@ function Get-TargetFiles {
 }
 
 $pattern = '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]'
-$citePattern = 'cite[^]+'
+$citePattern = "\uE200cite\uE202[^\uE201]+\uE201"
 
 foreach ($p in $Path) {
     foreach ($file in (Get-TargetFiles -InputPath $p -Recurse:$Recurse)) {
