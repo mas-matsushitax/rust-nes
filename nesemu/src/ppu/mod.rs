@@ -1,0 +1,23 @@
+#![allow(dead_code)]
+
+use crate::{enums::Mirroring, ppu::ppu_addr_register::AddrRegister};
+
+mod ppu_addr_register;
+
+pub struct NesPpu {
+    pub chr_rom: Vec<u8>, // カートリッジに保存されたゲームのビジュアル
+    pub palette_table: [u8; 32],  // 画面で使用されるパレットテーブルを保持するための内部メモリ
+    pub vram: [u8; 2048],  // 背景情報を保持するための2KiBのスペースバンク
+    pub oam_data: [u8; 256],  // スプライトの状態を保持するための内部メモリ
+
+    pub mirroring: Mirroring,  // ミラーリング種別。カートリッジから提供される
+
+    pub addr: AddrRegister, // アドレスレジスタ(0x2006)
+}
+
+impl NesPpu {
+    fn write_to_ppu_addr(&mut self, value: u8) {
+        self.addr.update(value);
+    }
+}
+

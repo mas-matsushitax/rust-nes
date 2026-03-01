@@ -6,6 +6,7 @@ mod nestest;
 mod traits;
 mod bus;
 mod rom;
+mod ppu;
 
 fn main() {
     //nestest::run();
